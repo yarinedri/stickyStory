@@ -1,0 +1,50 @@
+﻿# Sticky Town Stories #1 - resident CRAZY101 (closed twist story, ~40s, regular 2D stickman)
+from engine import *
+
+HENRY = {'acc': {'cap': '#f28c28'}}
+CRAZY = {'acc': {'hair': '#ff3b6b', 'glasses': 1}}
+
+STORY = dict(
+    slug="town_crazy101", mood="comedy", tag="STICKY TOWN", speed=1.12,
+    voices={'n': 'bm_george', 'henry': 'am_michael', 'crazy': 'am_puck'},
+    pron={'CRAZY101': 'Crazy one oh one', '#101': 'one oh one', '3AM': 'three A M'},
+    chars={'henry': HENRY, 'crazy': CRAZY},
+    beats=[
+        dict(say="Nobody in Sticky Town sleeps next to house #101.", title="HOUSE #101",
+             bg="hall_out", dark_overlay=0.35, props=[("door", 540, 1540, 1.1), ("sign", 540, 760, 1.0, dict(txt="#101", col="#ffe600"))],
+             sfx=[("boom", 0.1, 0.6)], tension=1, cam=(1.0, 1.15, 540, 1100)),
+        dict(say="Every night at 3AM. Banging. Drilling. Crashing.", title="BANG. DRILL. CRASH.", title_col="#ff3b3b",
+             bg="hall_dark", props=[("door", 540, 1540, 1.1, dict(dark=True))],
+             sfx=[("knock", 0.2), ("knock", 0.9, 0.8), ("boom", 1.6, 0.7)], shake=10, tension=2),
+        dict(say="The house belongs to CRAZY101. And yes, that's really his name.", title="MEET CRAZY101",
+             bg="rays", bgk=dict(col="#2a1030", col2="#3d1746"),
+             actors=[dict(c='crazy', x=540, pose='wave', face='grin', s=1.2, pop=1)], sfx=[("boing", 0.2, 0.6)], tension=0),
+        dict(say=[('henry', "Okay. Tonight, I'm finding out what he does in there.")], bg="bedroom_night",
+             props=[("bed", 540, 1540), ("clock", 880, 1350, 0.8, dict(txt="3:00"))],
+             actors=[dict(c='henry', x=420, y=1520, pose='lie_up', face='angry')], fg=[("blanket", 540, 1540)],
+             tension=1, dark_overlay=0.15),
+        dict(say="Henry knocked.", bg="hall_dark", props=[("door", 640, 1540, 1.1, dict(dark=True))],
+             actors=[dict(c='henry', x=330, pose='knock', face='grumpy')], sfx=[("knock", 0.25), ("knock", 0.7)], tension=2, min=1.8),
+        dict(say="The door flew open. Paint everywhere. Wood everywhere. And a giant banner.", title="WHAT IS THAT?!",
+             bg="living_night", props=[("lamp_glow", 540, 900), ("banner", 540, 700, 0.95, dict(txt="WELCOME", pop=1, at=1.4))],
+             actors=[dict(c='henry', x=260, pose='shock', face='shock'), dict(c='crazy', x=800, pose='hold', face='shock', dir=-1)],
+             sfx=[("door", 0.0), ("whoosh", 1.3, 0.6)], flash=True, tension=2),
+        dict(say=[('crazy', "Henry! You weren't supposed to see this yet!")], bg="living_night",
+             props=[("lamp_glow", 540, 900), ("banner", 540, 700, 0.95, dict(txt="WELCOME"))],
+             actors=[dict(c='crazy', x=620, pose='scared', face='worried', s=1.3, y=1700, dir=-1)], tension=1, cam=(1.15, 1.25, 600, 1100)),
+        dict(say="Every night, CRAZY101 builds a welcome sign. One for every new neighbor who moves into Sticky Town.",
+             title="A SIGN FOR EVERY NEIGHBOR", bg="living_night",
+             props=[("lamp_glow", 540, 900), ("banner", 540, 700, 0.95, dict(txt="WELCOME"))],
+             actors=[dict(c='crazy', x=700, pose='swing', face='happy', dir=-1), dict(c='henry', x=300, pose='stand', face='happy')],
+             sfx=[("knock", 0.6, 0.5), ("knock", 1.2, 0.5)], tension=0, drop=True),
+        dict(say=[('henry', "So who's tonight's sign for?"), ('crazy', "That's the thing.")], bg="living_night",
+             props=[("lamp_glow", 540, 900)],
+             actors=[dict(c='henry', x=320, pose='think', face='neutral'), dict(c='crazy', x=760, pose='shrug', face='smirk', dir=-1)], tension=1),
+        dict(say="He turned the banner around. The name was empty. Still waiting.", title="WELCOME, ____!",
+             bg="living_night", props=[("lamp_glow", 540, 900), ("banner", 540, 700, 0.88, dict(txt="WELCOME ____", pop=1))],
+             actors=[dict(c='crazy', x=540, pose='point', face='grin', dir=-1, s=1.1)], sfx=[("riser", 0.0, 0.5), ("ding", 1.6, 0.6)], tension=2),
+        dict(say="Follow Sticky Town and comment your name. Tomorrow, that sign could be yours.",
+             title="COMMENT YOUR NAME", bg="rays", bgk=dict(col="#0e1626", col2="#16233a"),
+             actors=[dict(c='henry', x=360, pose='wave', face='happy'), dict(c='crazy', x=720, pose='cheer', face='grin', dir=-1)],
+             post=1.2, min=4.0),
+    ])

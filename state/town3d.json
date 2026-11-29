@@ -1,0 +1,24 @@
+{
+  "baseline_subscribers": 7,
+  "note": "Residents = YouTube subscribers - baseline. Day 1 (1.12) is episode 1 (town3d_ep1). Each day appends a row to days.",
+  "playlists": {
+    "growing_the_town": "PLSWL8NASLy1A",
+    "town_stories": "PLAhNFetTKVZA",
+    "bus_213": "PLVdGRs_zvs44",
+    "facts": "PLDEdCLDg-9-s"
+  },
+  "goals": [
+    {"name": "park", "label": "PARK", "followers": 50},
+    {"name": "school", "label": "SCHOOL", "followers": 100},
+    {"name": "townhall", "label": "TOWN HALL", "followers": 250},
+    {"name": "downtown", "label": "DOWNTOWN", "followers": 500},
+    {"name": "stadium", "label": "STADIUM", "followers": 1000}
+  ],
+  "days": [
+    {"day": 1, "date": "2026-12-01", "subscribers": 7, "residents": 0, "new_named": [], "video": "town3d_ep1.mp4", "story": "town_story_crazy101.mp4"}
+  ],
+  "residents": [
+    {"id": 0, "name": "Henry", "founder": true, "joined_day": 0, "story_told": false}
+  ],
+  "guest_stories": ["CRAZY101"]
+}

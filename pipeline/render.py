@@ -52,7 +52,9 @@ def build(story, out_path, preview_frames=None):
         for vk, txt in lines:
             v = voices.get(vk, vk)
             sp = speed * (story.get('vspeed', {}).get(vk, 1.0))
-            y = tts(txt.replace('“', '"').replace('”', '"'), v, sp)
+            spoken = txt
+            for k_, v_ in story.get('pron', {}).items(): spoken = spoken.replace(k_, v_)
+            y = tts(spoken, v, sp)
             vol = story.get('vgain', {}).get(vk, 1.0)
             narr_segments.append((cur, y * vol))
             d = len(y) / SR
