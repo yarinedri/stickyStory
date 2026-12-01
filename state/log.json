@@ -1,1 +1,26 @@
-{"story":{"week":1,"title":"Room 13","episode":1,"options":{"A":"open room 13","B":"call the landlord"}},"uploads":[]}
+{
+  "story": {
+    "week": 1,
+    "title": "Room 13",
+    "episode": 1,
+    "options": {
+      "A": "open room 13",
+      "B": "call the landlord"
+    }
+  },
+  "uploads": [],
+  "town": [
+    {
+      "date": "2026-12-01",
+      "day": 2,
+      "subscribers": 9,
+      "residents": 2,
+      "new_named": [
+        "LeeKerr-yl9dc"
+      ],
+      "growth": "town3d_day2.mp4",
+      "story": "town_story_henry.mp4",
+      "note": "subscriber_count from Windsor without force_refresh (force_refresh timed out)"
+    }
+  ]
+}

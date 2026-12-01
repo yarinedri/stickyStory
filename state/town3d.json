@@ -8,17 +8,79 @@
     "facts": "PLDEdCLDg-9-s"
   },
   "goals": [
-    {"name": "park", "label": "PARK", "followers": 50},
-    {"name": "school", "label": "SCHOOL", "followers": 100},
-    {"name": "townhall", "label": "TOWN HALL", "followers": 250},
-    {"name": "downtown", "label": "DOWNTOWN", "followers": 500},
-    {"name": "stadium", "label": "STADIUM", "followers": 1000}
+    {
+      "name": "park",
+      "label": "PARK",
+      "followers": 50
+    },
+    {
+      "name": "school",
+      "label": "SCHOOL",
+      "followers": 100
+    },
+    {
+      "name": "townhall",
+      "label": "TOWN HALL",
+      "followers": 250
+    },
+    {
+      "name": "downtown",
+      "label": "DOWNTOWN",
+      "followers": 500
+    },
+    {
+      "name": "stadium",
+      "label": "STADIUM",
+      "followers": 1000
+    }
   ],
   "days": [
-    {"day": 1, "date": "2026-11-30", "subscribers": 7, "residents": 0, "new_named": [], "video": "town3d_ep1.mp4", "story": "town_story_crazy101.mp4"}
+    {
+      "day": 1,
+      "date": "2026-11-30",
+      "subscribers": 7,
+      "residents": 0,
+      "new_named": [],
+      "video": "town3d_ep1.mp4",
+      "story": "town_story_crazy101.mp4"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-01",
+      "subscribers": 9,
+      "residents": 2,
+      "new_named": [
+        "LeeKerr-yl9dc"
+      ],
+      "video": "town3d_day2.mp4",
+      "story": "town_story_henry.mp4"
+    }
   ],
   "residents": [
-    {"id": 0, "name": "Henry", "founder": true, "joined_day": 0, "story_told": false}
+    {
+      "id": 0,
+      "name": "Henry",
+      "founder": true,
+      "joined_day": 0,
+      "story_told": true
+    },
+    {
+      "id": 1,
+      "name": "LeeKerr-yl9dc",
+      "say_as": "Lee Kerr",
+      "joined_day": 2,
+      "story_told": false,
+      "source": "YouTube comment 'Lee' 2026-11-30T13:34:15Z"
+    },
+    {
+      "id": 2,
+      "name": null,
+      "joined_day": 2,
+      "story_told": false
+    }
   ],
-  "guest_stories": ["CRAZY101"]
+  "guest_stories": [
+    "CRAZY101"
+  ],
+  "last_comment_checked": "2026-11-30T13:34:58Z"
 }

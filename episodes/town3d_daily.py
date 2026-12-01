@@ -139,4 +139,5 @@ beats += [
 ]
 
 STORY = dict(slug=f"town3d_day{DAY}", mood="warm", tag=f"STICKY TOWN · DAY {DAY}", speed=1.25, music_gain=0.5,
-             population=Y, voices={'n': 'am_fenrir'}, beats=beats)
+             population=Y, voices={'n': 'am_fenrir'}, beats=beats,
+             pron={r['name']: r['say_as'] for r in RES if r.get('name') and r.get('say_as')})
