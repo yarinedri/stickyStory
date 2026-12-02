@@ -31,17 +31,54 @@
   }
  ],
  "guest_stories": [],
- "last_comment_checked": "2026-12-02T12:00:00Z",
+ "last_comment_checked": "2026-12-02T15:00:00+02:00",
  "days": [
   {
    "day": 3,
    "date": "2026-12-02",
-   "subscribers": 54,
-   "residents": 54,
-   "new_named": [],
+   "subscribers": 92,
+   "residents": 92,
+   "new_named": [
+    "lucasbeau.sm",
+    "MHussainB",
+    "galvanimirco",
+    "Sanaya",
+    "langelo.12",
+    "xoxoangie_90",
+    "Tejey",
+    "Axel",
+    "Oss",
+    "Jay Kay",
+    "Larry",
+    "notur.arjun2",
+    "Avraham",
+    "Lallaine",
+    "Yuki",
+    "Luuie",
+    "Jay",
+    "Ami",
+    "Jaidee",
+    "EJ",
+    "_n1kol4s065_",
+    "Naithal",
+    "jaydnn17",
+    "Dilan",
+    "Hailey",
+    "s.hudu_boi",
+    "Preshona",
+    "Andrew",
+    "Brayden",
+    "Sarita",
+    "Srivarshan",
+    "Dwayne",
+    "Unnatii",
+    "Lilly",
+    "Den-workss",
+    "Hazel"
+   ],
    "video": null,
    "story": null,
-   "source": "Metricool IGEV01 2026-12-01"
+   "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-02 ~14:55"
   }
  ],
  "residents": [
@@ -54,219 +91,336 @@
   },
   {
    "id": 1,
-   "name": null,
+   "name": "lucasbeau.sm",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "lucasbeau.sm",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)",
+   "say_as": "Lucas"
   },
   {
    "id": 2,
-   "name": null,
+   "name": "MHussainB",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "muhammadhussain2802",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 3,
-   "name": null,
+   "name": "galvanimirco",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "galvanimirco",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)",
+   "say_as": "Mirco"
   },
   {
    "id": 4,
-   "name": null,
+   "name": "Sanaya",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "sanayakatyal14",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 5,
-   "name": null,
+   "name": "langelo.12",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "langelo.12",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)",
+   "say_as": "Angelo"
   },
   {
    "id": 6,
-   "name": null,
+   "name": "xoxoangie_90",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "xoxoangie_90",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)",
+   "say_as": "Angie"
   },
   {
    "id": 7,
-   "name": null,
+   "name": "Tejey",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "tj_makulet",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 8,
-   "name": null,
+   "name": "Axel",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "axe2real",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 9,
-   "name": null,
+   "name": "Oss",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "oss666gamer",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 10,
-   "name": null,
+   "name": "Jay Kay",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "jaykayjr",
+   "source": "Instagram comment on reel DgXMnWohK35 (read in Chrome 2026-12-02)"
   },
   {
    "id": 11,
-   "name": null,
+   "name": "Larry",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "m.u.s.t.a.f.a2543",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 12,
-   "name": null,
+   "name": "notur.arjun2",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "notur.arjun2",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)",
+   "say_as": "Arjun"
   },
   {
    "id": 13,
-   "name": null,
+   "name": "Avraham",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "nightbluemcd",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 14,
-   "name": null,
+   "name": "Lallaine",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "whosz_laine",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 15,
-   "name": null,
+   "name": "Yuki",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "yukiii_507",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 16,
-   "name": null,
+   "name": "Luuie",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "_.lu1z15",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 17,
-   "name": null,
+   "name": "Jay",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "yousarookie00",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 18,
-   "name": null,
+   "name": "Ami",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "ami305658",
+   "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
   },
   {
    "id": 19,
-   "name": null,
+   "name": "Jaidee",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "heyjaideee",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 20,
-   "name": null,
+   "name": "EJ",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "_vbjayy",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 21,
-   "name": null,
+   "name": "_n1kol4s065_",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "_n1kol4s065_",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)",
+   "say_as": "Nikolas"
   },
   {
    "id": 22,
-   "name": null,
+   "name": "Naithal",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "just_naithal4",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 23,
-   "name": null,
+   "name": "jaydnn17",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "jaydnn17",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)",
+   "say_as": "Jaden"
   },
   {
    "id": 24,
-   "name": null,
+   "name": "Dilan",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "itzz_jonny_29",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 25,
-   "name": null,
+   "name": "Hailey",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "velvette__haileyqq715",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 26,
-   "name": null,
+   "name": "s.hudu_boi",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "s.hudu_boi",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)",
+   "say_as": "Shudu"
   },
   {
    "id": 27,
-   "name": null,
+   "name": "Preshona",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "presho_sss",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 28,
-   "name": null,
+   "name": "Andrew",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "justauserr07",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 29,
-   "name": null,
+   "name": "Brayden",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "theproooogamer",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 30,
-   "name": null,
+   "name": "Sarita",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "sarita_luv.u",
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
   },
   {
    "id": 31,
-   "name": null,
+   "name": "Srivarshan",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "srxvarshan02",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
   },
   {
    "id": 32,
-   "name": null,
+   "name": "Dwayne",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "kiwi_butwelldone",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
   },
   {
    "id": 33,
-   "name": null,
+   "name": "Unnatii",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "radhikaa1023",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
   },
   {
    "id": 34,
-   "name": null,
+   "name": "Lilly",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "lillusiaaaaa",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
   },
   {
    "id": 35,
-   "name": null,
+   "name": "Den-workss",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "tenidodenzel",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)",
+   "say_as": "Den works"
   },
   {
    "id": 36,
-   "name": null,
+   "name": "Hazel",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 3,
+   "ig_user": "hazel._supermacy",
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
   },
   {
    "id": 37,
@@ -375,6 +529,235 @@
    "name": null,
    "joined_day": 3,
    "story_told": false
+  },
+  {
+   "id": 55,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 56,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 57,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 58,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 59,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 60,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 61,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 62,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 63,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 64,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 65,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 66,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 67,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 68,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 69,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 70,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 71,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 72,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 73,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 74,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 75,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 76,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 77,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 78,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 79,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 80,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 81,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 82,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 83,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 84,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 85,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 86,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 87,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 88,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 89,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 90,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 91,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 92,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
   }
- ]
+ ],
+ "comment_source": "Claude in Chrome: instagram.com/stickystory8008 -> each reel /p/<code>/ page text"
 }

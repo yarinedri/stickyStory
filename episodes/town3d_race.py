@@ -26,21 +26,25 @@ def make_town(home_block, side, n, park_block):
     cols = [-42, -28, -14] if side < 0 else [14, 28, 42]
     blocks = [(x, z) for x in cols for z in (-42, -28, -14, 0, 14, 28) if (x, z) != park_block]
     blocks.sort(key=lambda b: (abs(b[0] - hx) + abs(b[1] - hz), -b[1]))
+    four = ((-2.5, 2.5), (2.5, 2.5), (-2.5, -2.5), (2.5, -2.5))
+    nine = [(ox, oz) for oz in (3.2, 0.0, -3.2) for ox in (-3.2, 0.0, 3.2)]
+    pack = n > len(blocks) * 4 - 1          # big town: 9 smaller houses per block (home block stays 4 big lots)
     lots = []
     for bx, bz in blocks:
-        for ox, oz in ((-2.5, 2.5), (2.5, 2.5), (-2.5, -2.5), (2.5, -2.5)):
-            lots.append((bx + ox, bz + oz))
-    lots.remove(house0)
-    return dict(house0=house0, henry=henry_at, lots=lots[:n], free=lots[n:n + 6], park=park_block, n=n)
+        small = pack and (bx, bz) != home_block
+        for ox, oz in (nine if small else four):
+            lots.append((bx + ox, bz + oz, 0.6 if small else 1.0))
+    lots.remove((house0[0], house0[1], 1.0))
+    return dict(house0=house0, henry=henry_at, lots=lots[:n], free=[l[:2] for l in lots[n:n + 6]], park=park_block, n=n)
 
 IGT = make_town((-28, 0), -1, IG, (-14, 0))
 YTT = make_town((28, 0), 1, YT, (14, 0))
 
 def houses_for(T, k0, popfrom=None, bt=0.0, step=0.04):
     out = [(T['house0'][0], T['house0'][1], 1.0, k0)]
-    for i, (x, z) in enumerate(T['lots']):
+    for i, (x, z, sc) in enumerate(T['lots']):
         s = 1.0 if popfrom is None else pop(bt, popfrom + step * i)
-        out.append((x, z, s, k0 + 1 + i))
+        out.append((x, z, s * sc, k0 + 1 + i))
     return out
 
 def park_ghost(T, n):
@@ -134,8 +138,8 @@ def s_best(bt, d, tt):     # slow drift over both towns, next goals as holograms
     return scene(cam, (0, 0, 0), A=henryA('wave', tt), B=henryB('wave', tt), hs=all_houses(), gh=gh, labels=gl, fog=WFOG)
 
 def s_team(bt, d, tt):     # Instagram Henry then YouTube Henry, both waving
-    half = bt < d / 2
-    T = IGT if half else YTT
+    half = False                                   # YouTube-only post: stay on YouTube Henry
+    T = YTT
     c, g = town_cam(T)
     c = (c[0], c[1] * 0.55, T['henry'][1] + c[1] * 0.45)
     g = (T['henry'][0], 1.5, T['henry'][1] - 3)
@@ -187,7 +191,7 @@ beats = [
     # posted on YouTube only: the audience is Team YouTube
     dict(say="Come on, help YouTube Henry catch up!" if IG >= YT else "YouTube Henry is winning! Help him stay ahead!",
          title="TEAM YOUTUBE!", title_col="#ffffff", title_box=YT_COL, scene=s_team, tension=1, min=3.2),
-    dict(say="Subscribe, and write your name in the comments to get your own house!", title="SUBSCRIBE + COMMENT YOUR NAME",
+    dict(say="Subscribe, and write your name in the comments to get your own house!", title="SUBSCRIBE + COMMENT!",
          scene=s_cta, sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.0),
 ]
 

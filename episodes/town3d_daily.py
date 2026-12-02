@@ -18,6 +18,9 @@ RES = [r for r in STATE['residents'] if not r.get('founder')][:Y]
 GHOST_BLOCKS = {(g['x'], g['z']) for g in GHOSTS}
 BLOCKS = [(0, 0), (-14, 0), (0, 14), (-14, 14), (14, 14), (-28, 0), (-28, 14), (-28, -14), (28, 0), (28, 14),
           (0, 28), (-14, 28), (14, 28), (-28, 28), (28, 28), (28, -14), (-28, -28), (-14, -28), (14, -28), (28, -28)]
+# bigger towns (80+ houses): the rest of the city grid, nearest blocks first
+BLOCKS += sorted([(x, z) for x in range(-42, 43, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
+                 key=lambda b: (abs(b[0]) + abs(b[1]), b))
 LOT_ORDER = []
 for bx, bz in BLOCKS:
     if (bx, bz) in GHOST_BLOCKS: continue
