@@ -24,7 +24,7 @@ def make_town(home_block, side, n, park_block):
     house0 = (hx - 2.5, hz + 2.5)
     henry_at = (house0[0], house0[1] + 2.05)
     cols = [-42, -28, -14] if side < 0 else [14, 28, 42]
-    blocks = [(x, z) for x in cols for z in (-28, -14, 0, 14, 28) if (x, z) != park_block]
+    blocks = [(x, z) for x in cols for z in (-42, -28, -14, 0, 14, 28) if (x, z) != park_block]
     blocks.sort(key=lambda b: (abs(b[0] - hx) + abs(b[1] - hz), -b[1]))
     lots = []
     for bx, bz in blocks:
