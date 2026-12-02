@@ -42,9 +42,10 @@ def houses(bt, pop_at=None):
 def name_labels(only_new=False, a=1.0):
     labs = []
     for (x, z), r in zip(RES_LOTS, RES):
-        if only_new and r.get('joined_day') != DAY: continue
+        if only_new and DAY not in (r.get('joined_day'), r.get('named_day')): continue
         nm = r.get('name') or '?'
-        labs.append(((x, 3.9, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=34, s=1.5, a=a)))
+        ly = 6.2 if (x + 2.5) % 14 == 5 else 3.9      # right-hand lots float higher so long names don't overlap
+        labs.append(((x, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=1.4, a=a)))
     return labs
 
 def ghosts_all(alpha=1.0, labels=True, highlight=None):
@@ -109,7 +110,7 @@ def say_names(names):
     if len(names) == 1: return names[0]
     return ", ".join(names[:-1]) + " and " + names[-1]
 
-new_named = [r['name'] for r in RES if r.get('joined_day') == DAY and r.get('name')]
+new_named = [r['name'] for r in RES if r.get('name') and DAY in (r.get('joined_day'), r.get('named_day'))]
 new_mystery = sum(1 for r in RES if r.get('joined_day') == DAY and not r.get('name'))
 
 if Z > 0:

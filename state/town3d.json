@@ -54,6 +54,22 @@
       ],
       "video": "town3d_day2.mp4",
       "story": "town_story_henry.mp4"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-02",
+      "subscribers": 22,
+      "residents": 15,
+      "new_named": [
+        "Vrsongboys",
+        "SytheCraft-f4m",
+        "janelpaul4149",
+        "KhôiNguyên-x6f",
+        "giorgigiorgi-t6j2j",
+        "STRAW-n1n"
+      ],
+      "video": "town3d_day3.mp4",
+      "story": "town_story_lee.mp4"
     }
   ],
   "residents": [
@@ -69,18 +85,114 @@
       "name": "LeeKerr-yl9dc",
       "say_as": "Lee Kerr",
       "joined_day": 2,
-      "story_told": false,
+      "story_told": true,
       "source": "YouTube comment 'Lee' 2026-11-30T13:34:15Z"
     },
     {
       "id": 2,
-      "name": null,
+      "name": "Vrsongboys",
       "joined_day": 2,
+      "story_told": false,
+      "say_as": "V R Song Boys",
+      "named_day": 3,
+      "source": "YouTube comment 'Me plz is Vrsongboys' 2026-12-01T13:17:19Z"
+    },
+    {
+      "id": 3,
+      "name": "SytheCraft-f4m",
+      "joined_day": 3,
+      "story_told": false,
+      "say_as": "Sythe Craft",
+      "named_day": 3,
+      "source": "YouTube comment 'Me please dibeshwortz' 2026-12-01T13:22:15Z"
+    },
+    {
+      "id": 4,
+      "name": "janelpaul4149",
+      "joined_day": 3,
+      "story_told": false,
+      "say_as": "Janel Paul",
+      "named_day": 3,
+      "source": "YouTube comment 'David' 2026-12-01T13:41:13Z"
+    },
+    {
+      "id": 5,
+      "name": "KhôiNguyên-x6f",
+      "joined_day": 3,
+      "story_told": false,
+      "say_as": "Khoi Nguyen",
+      "named_day": 3,
+      "source": "YouTube comment 'Mousery pls' 2026-12-01T13:51:29Z"
+    },
+    {
+      "id": 6,
+      "name": "giorgigiorgi-t6j2j",
+      "joined_day": 3,
+      "story_told": false,
+      "say_as": "Giorgi",
+      "named_day": 3,
+      "source": "YouTube comment 'Giorgi' 2026-12-01T14:00:36Z"
+    },
+    {
+      "id": 7,
+      "name": "STRAW-n1n",
+      "joined_day": 3,
+      "story_told": false,
+      "say_as": "Straw",
+      "named_day": 3,
+      "source": "YouTube comment 'pepsi straw plissss,i subscribe' 2026-12-01T14:13:55Z"
+    },
+    {
+      "id": 8,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 9,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 10,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 11,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 12,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 13,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 14,
+      "name": null,
+      "joined_day": 3,
+      "story_told": false
+    },
+    {
+      "id": 15,
+      "name": null,
+      "joined_day": 3,
       "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-11-30T13:34:58Z"
+  "last_comment_checked": "2026-12-01T19:04:57Z"
 }

@@ -21,6 +21,23 @@
       "growth": "town3d_day2.mp4",
       "story": "town_story_henry.mp4",
       "note": "subscriber_count from Windsor without force_refresh (force_refresh timed out)"
+    },
+    {
+      "date": "2026-12-02",
+      "day": 3,
+      "subscribers": 22,
+      "residents": 15,
+      "new_named": [
+        "Vrsongboys",
+        "SytheCraft-f4m",
+        "janelpaul4149",
+        "KhôiNguyên-x6f",
+        "giorgigiorgi-t6j2j",
+        "STRAW-n1n"
+      ],
+      "growth": "town3d_day3.mp4",
+      "story": "town_story_lee.mp4",
+      "note": "subscriber_count from Windsor (force_refresh timed out; plain read returned 22, matches Metricool snapshot 1.12)"
     }
   ]
 }
