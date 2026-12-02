@@ -14,10 +14,10 @@ uniform vec2 res; uniform float time;
 uniform vec3 camPos; uniform vec3 camTgt; uniform float fl;
 uniform vec3 JA[14]; uniform vec3 JB[14];
 uniform float visA; uniform float visB;
-uniform vec4 houses[64]; uniform int nH;
+uniform vec4 houses[128]; uniform int nH;
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
-uniform float fogk;
+uniform float fogk; uniform float tmax;
 out vec4 frag;
 const vec3 SUN = normalize(vec3(0.55, 0.75, 0.45));
 
@@ -104,7 +104,7 @@ vec2 trees(vec3 p){
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.);
   r=opU(r, trees(p));
-  for(int i=0;i<64;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
+  for(int i=0;i<128;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
   for(int i=0;i<16;i++){ if(i>=nL) break; if(lots[i].z>0.01) r=opU(r,lotSign(p,lots[i])); }
   r=opU(r, figure(p,JA,visA,6.,true));
   r=opU(r, figure(p,JB,visB,16.,false));
@@ -168,7 +168,7 @@ void main(){
   vec3 rd=normalize(uv.x*rt+uv.y*up+fl*fw);
   vec3 ro=camPos;
   float t=0.05, m=-1.;
-  for(int i=0;i<220;i++){ vec2 h=map(ro+rd*t); if(h.x<0.0012*t){ m=h.y; break; } t+=h.x*0.9; if(t>160.) break; }
+  for(int i=0;i<220;i++){ vec2 h=map(ro+rd*t); if(h.x<0.0012*t){ m=h.y; break; } t+=h.x*0.9; if(t>tmax) break; }
   vec3 col;
   if(m<0.){ col=sky(rd); }
   else {
@@ -216,7 +216,7 @@ class GL:
             self.prog[k].value = v
 
     def render(self, sc, tt):
-        self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016)))
+        self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
         self.set('camPos', tuple(sc['cam'])); self.set('camTgt', tuple(sc['tgt'])); self.set('fl', sc.get('fl', 1.35))
         for key, vk in (('A', 'visA'), ('B', 'visB')):
             j = sc.get(key)
@@ -224,8 +224,8 @@ class GL:
                 self.set(vk, 0.0); self.set('J' + key, [(0.0, -50.0, 0.0)] * 14)
             else:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
-        hs = sc.get('houses', [])[:64]
-        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (64 - len(hs)))
+        hs = sc.get('houses', [])[:128]
+        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (128 - len(hs)))
         ls = sc.get('lots', [])[:16]
         self.set('nL', len(ls)); self.set('lots', [tuple(map(float, l)) for l in ls] + [(0.0, 0.0, 0.0, 0.0)] * (16 - len(ls)))
         self.fbo.use(); self.fbo.clear()
@@ -411,7 +411,8 @@ def draw_frame3d(c, story, b, bt, dur, tt, chars):
             E.src(c, "#ffe600"); c.move_to(x - 42, y - 70); c.line_to(x + 42, y - 70); c.line_to(x, y); c.close_path(); c.fill_preserve()
             E.src(c, "#111111"); c.set_line_width(6); c.stroke()
     E.vignette(c, 0.28)
-    hud(c, story.get('population', 0))
+    if story.get('hud_fn'): story['hud_fn'](c, story)
+    else: hud(c, story.get('population', 0))
     if b.get('flash'):
         a = max(0, 1 - bt / 0.25)
         if a > 0: E.rect(c, 0, 0, W, H, (1, 1, 1, a))

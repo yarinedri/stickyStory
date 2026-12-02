@@ -1,0 +1,195 @@
+# Sticky Town RACE: Instagram Henry vs YouTube Henry (3D). Same look as the Henry episodes.
+# Two towns on one map: Instagram town on the west half (x<0), YouTube town on the east half (x>0).
+# 1 follower = 1 house. Numbers come from env IG_FOLLOWERS / YT_FOLLOWERS (defaults below).
+# Run: python town3d.py town3d_race out.mp4 [frame list]
+import os, json, math
+from town3d import stick3d, ez, _lerp
+import engine as E
+from town3d_ep1 import FAR, NEAR, v3, pop, fogmix, logy
+
+STATE = json.load(open(os.environ.get('STICKY_STATE', os.path.join(os.path.dirname(__file__), '..', 'state', 'town3d.json')), encoding='utf-8'))
+IG = int(os.environ.get('IG_FOLLOWERS', 54))
+YT = int(os.environ.get('YT_FOLLOWERS', 22))
+GOALS = STATE['goals']
+DATE = os.environ.get('RACE_DATE', '2026-12-03')
+
+IG_COL, YT_COL = "#d6246e", "#e62117"
+
+def built(n): return [g for g in GOALS if n >= g['followers']]
+def nxt(n): return next((g for g in GOALS if n < g['followers']), GOALS[-1])
+
+# ---------------------------------------------------------------- the two towns
+def make_town(home_block, side, n, park_block):
+    hx, hz = home_block
+    house0 = (hx - 2.5, hz + 2.5)
+    henry_at = (house0[0], house0[1] + 2.05)
+    cols = [-42, -28, -14] if side < 0 else [14, 28, 42]
+    blocks = [(x, z) for x in cols for z in (-28, -14, 0, 14, 28) if (x, z) != park_block]
+    blocks.sort(key=lambda b: (abs(b[0] - hx) + abs(b[1] - hz), -b[1]))
+    lots = []
+    for bx, bz in blocks:
+        for ox, oz in ((-2.5, 2.5), (2.5, 2.5), (-2.5, -2.5), (2.5, -2.5)):
+            lots.append((bx + ox, bz + oz))
+    lots.remove(house0)
+    return dict(house0=house0, henry=henry_at, lots=lots[:n], free=lots[n:n + 6], park=park_block, n=n)
+
+IGT = make_town((-28, 0), -1, IG, (-14, 0))
+YTT = make_town((28, 0), 1, YT, (14, 0))
+
+def houses_for(T, k0, popfrom=None, bt=0.0, step=0.04):
+    out = [(T['house0'][0], T['house0'][1], 1.0, k0)]
+    for i, (x, z) in enumerate(T['lots']):
+        s = 1.0 if popfrom is None else pop(bt, popfrom + step * i)
+        out.append((x, z, s, k0 + 1 + i))
+    return out
+
+def park_ghost(T, n):
+    is_built = n >= GOALS[0]['followers']
+    g = dict(kind='park', x=T['park'][0], z=T['park'][1], sc=0.6, ly=6, p=1.0, a=1.0 if is_built else 0.4)
+    lab = ((g['x'], g['ly'] * g['sc'], g['z']), "PARK BUILT!" if is_built else "PARK · 50",
+           dict(bg="#27ae60" if is_built else "#0b6fa8", size=32, s=2.0))
+    return g, lab
+
+def henryA(pose, t): return stick3d(IGT['henry'][0], IGT['henry'][1], 0.0, pose, t)
+def henryB(pose, t): return stick3d(YTT['henry'][0], YTT['henry'][1], 0.0, pose, t)
+
+def tagA(a=1.0, s=1.6): return ((IGT['henry'][0], 2.7, IGT['henry'][1]), "INSTAGRAM HENRY", dict(bg=IG_COL, size=34, s=s, a=a))
+def tagB(a=1.0, s=1.6): return ((YTT['henry'][0], 2.7, YTT['henry'][1]), "YOUTUBE HENRY", dict(bg=YT_COL, size=34, s=s, a=a))
+
+def scene(cam, tgt, A=None, B=None, hs=None, labels=None, gh=None, fog=FAR, lots=None, arrow=None):
+    return dict(cam=cam, tgt=tgt, A=A, B=B, houses=hs or [], lots=lots or [], labels=labels or [],
+                ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
+
+def all_houses(): return houses_for(IGT, 0) + houses_for(YTT, 3)
+
+def both_ghosts():
+    g1, l1 = park_ghost(IGT, IG); g2, l2 = park_ghost(YTT, YT)
+    return [g1, g2], [l1, l2]
+
+def close(T):
+    hx, hz = T['henry']
+    return (hx + 0.4, 1.75, hz + 4.2), (hx, 1.8, hz - 0.3)
+
+# wide shot: camera west of the map looking almost straight down -> Instagram bottom, YouTube top
+WIDE_CAM, WIDE_TGT = (-14, 175, 0), (0, 0, 0)
+WFOG = 0.000004
+def town_cam(T):
+    cx = sum(p[0] for p in T['lots'] + [T['house0']]) / (len(T['lots']) + 1)
+    cz = sum(p[1] for p in T['lots'] + [T['house0']]) / (len(T['lots']) + 1)
+    sp = 30 + 4 * math.sqrt(max(1, T['n']))
+    return (cx, sp, cz + sp * 0.75), (cx, 0, cz - 2)
+
+# ---------------------------------------------------------------- scenes
+def s_ig_hi(bt, d, tt):
+    c, g = close(IGT); u = ez(bt / d)
+    return scene(v3((c[0], 1.8, c[2] + 0.8), c, u), g, A=henryA('wave', tt), B=henryB('stand', tt),
+                 hs=all_houses(), labels=[tagA(min(1, bt * 3), 1.4)], fog=NEAR)
+
+def s_yt_hi(bt, d, tt):
+    c, g = close(YTT); u = ez(bt / d)
+    return scene(v3((c[0], 1.8, c[2] + 0.8), c, u), g, A=henryA('stand', tt), B=henryB('wave', tt),
+                 hs=all_houses(), labels=[tagB(min(1, bt * 3), 1.4)], fog=NEAR)
+
+def s_race(bt, d, tt):     # rise from YouTube Henry to the wide view of both towns
+    u = ez(min(1, bt / (d * 0.8)))
+    c0, t0 = close(YTT)
+    cam = (_lerp(c0[0], WIDE_CAM[0], u), logy(c0[1], WIDE_CAM[1], u), _lerp(c0[2], WIDE_CAM[2], u))
+    gh, gl = both_ghosts()
+    labs = [((-28, 6, 0), "INSTAGRAM TOWN", dict(bg=IG_COL, size=40, s=2.6, a=max(0, u * 2 - 1))),
+            ((28, 6, 0), "YOUTUBE TOWN", dict(bg=YT_COL, size=40, s=2.6, a=max(0, u * 2 - 1)))]
+    return scene(cam, v3(t0, WIDE_TGT, u), A=henryA('wave', tt), B=henryB('wave', tt), hs=all_houses(),
+                 gh=[dict(g, a=g['a'] * max(0, u * 2 - 1)) for g in gh], labels=labs,
+                 fog=math.exp(_lerp(math.log(NEAR), math.log(WFOG), u)))
+
+def s_ig_town(bt, d, tt):  # Instagram houses pop in, park built
+    c, g = town_cam(IGT)
+    gh, gl = both_ghosts()
+    hs = houses_for(IGT, 0, popfrom=0.2, bt=bt, step=min(0.04, (d * 0.6) / max(1, IG))) + houses_for(YTT, 3)
+    return scene(c, g, A=henryA('cheer', tt), B=henryB('stand', tt), hs=hs, gh=gh,
+                 labels=[gl[0], tagA(s=1.5)] if bt > d * 0.55 else [tagA(s=1.5)])
+
+def s_yt_town(bt, d, tt):
+    c, g = town_cam(YTT)
+    gh, gl = both_ghosts()
+    hs = houses_for(IGT, 0) + houses_for(YTT, 3, popfrom=0.2, bt=bt, step=min(0.06, (d * 0.6) / max(1, YT)))
+    lots = [(x, z, 1.0, 0.0) for (x, z) in YTT['free']]
+    return scene(c, g, A=henryA('stand', tt), B=henryB('shrug' if bt > d * 0.6 else 'stand', tt), hs=hs, gh=gh,
+                 labels=[gl[1], tagB(s=1.5)], lots=lots)
+
+def s_wide(bt, d, tt, poseA='cheer', poseB='stand', zoom=0.0):
+    u = ez(bt / d)
+    gh, gl = both_ghosts()
+    cam = (WIDE_CAM[0], WIDE_CAM[1] * (1 - zoom * 0.25 * u), WIDE_CAM[2])
+    labs = gl + [((-28, 6, 0), f"INSTAGRAM · {IG}", dict(bg=IG_COL, size=40, s=2.6)),
+                 ((28, 6, 0), f"YOUTUBE · {YT}", dict(bg=YT_COL, size=40, s=2.6))]
+    return scene(cam, WIDE_TGT, A=henryA(poseA, tt), B=henryB(poseB, tt), hs=all_houses(), gh=gh, labels=labs, fog=WFOG)
+
+def s_lead(bt, d, tt):
+    return s_wide(bt, d, tt, 'cheer' if IG >= YT else 'sad', 'cheer' if YT > IG else 'sad', zoom=0.6)
+
+def s_best(bt, d, tt):     # slow drift over both towns, next goals as holograms
+    u = ez(bt / d)
+    gh, gl = both_ghosts()
+    cam = v3((-40, 120, 70), (-60, 95, 40), u)
+    return scene(cam, (0, 0, 0), A=henryA('wave', tt), B=henryB('wave', tt), hs=all_houses(), gh=gh, labels=gl, fog=WFOG)
+
+def s_team(bt, d, tt):     # Instagram Henry then YouTube Henry, both waving
+    half = bt < d / 2
+    T = IGT if half else YTT
+    c, g = town_cam(T)
+    c = (c[0], c[1] * 0.55, T['henry'][1] + c[1] * 0.45)
+    g = (T['henry'][0], 1.5, T['henry'][1] - 3)
+    return scene(c, g, A=henryA('cheer', tt), B=henryB('cheer', tt), hs=all_houses(),
+                 labels=[tagA(s=1.8) if half else tagB(s=1.8)], fog=FAR)
+
+def s_cta(bt, d, tt):
+    u = ez(max(0, bt - 0.3) / (d - 0.6))
+    gh, gl = both_ghosts()
+    cam = (WIDE_CAM[0] - 30 * u, WIDE_CAM[1] + 40 * u, WIDE_CAM[2] + 60 * u)
+    labs = gl + [((-28, 6, 0), f"INSTAGRAM · {IG}", dict(bg=IG_COL, size=40, s=2.6)),
+                 ((28, 6, 0), f"YOUTUBE · {YT}", dict(bg=YT_COL, size=40, s=2.6))]
+    return scene(cam, WIDE_TGT, A=henryA('wave', tt), B=henryB('wave', tt), hs=all_houses(), gh=gh, labels=labs, fog=WFOG)
+
+# ---------------------------------------------------------------- scoreboard (replaces POPULATION hud)
+def scoreboard(c, story):
+    for x, txt, col in ((540 - 215, f"INSTAGRAM {IG}", IG_COL), (540 + 215, f"YOUTUBE {YT}", YT_COL)):
+        E.rrect(c, x - 195, 150, 390, 64, 18); E.src(c, col); c.fill_preserve()
+        E.src(c, (1, 1, 1, 0.9)); c.set_line_width(4); c.stroke()
+        E.text(c, txt, x, 182, 34, "#ffffff")
+    E.rrect(c, 540 - 34, 158, 68, 48, 12); E.src(c, (0.05, 0.05, 0.07, 0.95)); c.fill()
+    E.text(c, "VS", 540, 182, 28, "#ffe600")
+
+# ---------------------------------------------------------------- script
+lead = abs(IG - YT)
+leader, trailer = ("Instagram", "YouTube") if IG >= YT else ("YouTube", "Instagram")
+ig_built = built(IG); yt_built = built(YT)
+
+ig_line = f"Instagram Henry has {IG} followers. That's {IG} houses"
+ig_line += f"... and a brand new {ig_built[-1]['label'].lower()}!" if ig_built else "!"
+yt_line = f"YouTube Henry has {YT}" + (f"... and a {yt_built[-1]['label'].lower()}!" if yt_built else ". Can he catch up?")
+
+beats = [
+    dict(say="Meet Instagram Henry...", title="RACER #1", title_col="#ffffff", title_box=IG_COL,
+         scene=s_ig_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.7),
+    dict(say="and YouTube Henry!", title="RACER #2", title_col="#ffffff", title_box=YT_COL,
+         scene=s_yt_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.5),
+    dict(say="They're in a race! Every new follower builds a house in their town.", title="1 FOLLOWER = 1 HOUSE",
+         scene=s_race, sfx=[("whoosh", 0.0, 0.6)], tension=1, min=3.4),
+    dict(say=ig_line, title=f"INSTAGRAM: {IG}", title_col="#ffffff", title_box=IG_COL, scene=s_ig_town,
+         sfx=[("pop", 0.3, 0.5), ("ding", 2.4, 0.5)], tension=1, min=3.6),
+    dict(say=yt_line, title=f"YOUTUBE: {YT}", title_col="#ffffff", title_box=YT_COL, scene=s_yt_town,
+         sfx=[("pop", 0.3, 0.5)], tension=1, min=2.8),
+    dict(say=f"Right now, {leader} is winning by {lead}!" if lead else "Right now, it's a tie!",
+         title=f"{leader.upper()} LEADS BY {lead}" if lead else "IT'S A TIE!", scene=s_lead,
+         sfx=[("ding", 0.2, 0.5)], tension=2, drop=True, min=2.4),
+    dict(say="So... who will build the most beautiful town?", title="WHO BUILDS THE BEST TOWN?", scene=s_best,
+         tension=2, min=2.8),
+    dict(say=f"Watching on YouTube? Help YouTube Henry catch up! On Instagram? Keep Instagram Henry ahead!"
+         if IG >= YT else "Watching on Instagram? Help Instagram Henry catch up! On YouTube? Keep YouTube Henry ahead!",
+         title="PICK YOUR TEAM", scene=s_team, tension=1, min=4.0),
+    dict(say="Follow, and write your name in the comments to get your own house!", title="FOLLOW + COMMENT YOUR NAME",
+         scene=s_cta, sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.0),
+]
+
+STORY = dict(slug=f"henry_race_{DATE}", mood="warm", tag="STICKY TOWN · RACE", speed=1.25, music_gain=0.5,
+             population=IG + YT, voices={'n': 'am_fenrir'}, beats=beats, hud_fn=scoreboard, pron={})
