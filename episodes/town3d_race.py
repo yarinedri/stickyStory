@@ -184,10 +184,10 @@ beats = [
          sfx=[("ding", 0.2, 0.5)], tension=2, drop=True, min=2.4),
     dict(say="So... who will build the most beautiful town?", title="WHO BUILDS THE BEST TOWN?", scene=s_best,
          tension=2, min=2.8),
-    dict(say=f"Watching on YouTube? Help YouTube Henry catch up! On Instagram? Keep Instagram Henry ahead!"
-         if IG >= YT else "Watching on Instagram? Help Instagram Henry catch up! On YouTube? Keep YouTube Henry ahead!",
-         title="PICK YOUR TEAM", scene=s_team, tension=1, min=4.0),
-    dict(say="Follow, and write your name in the comments to get your own house!", title="FOLLOW + COMMENT YOUR NAME",
+    # posted on YouTube only: the audience is Team YouTube
+    dict(say="Come on, help YouTube Henry catch up!" if IG >= YT else "YouTube Henry is winning! Help him stay ahead!",
+         title="TEAM YOUTUBE!", title_col="#ffffff", title_box=YT_COL, scene=s_team, tension=1, min=3.2),
+    dict(say="Subscribe, and write your name in the comments to get your own house!", title="SUBSCRIBE + COMMENT YOUR NAME",
          scene=s_cta, sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.0),
 ]
 

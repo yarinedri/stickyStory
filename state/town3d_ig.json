@@ -1,0 +1,380 @@
+{
+ "platform": "instagram",
+ "account": "stickystory8008",
+ "baseline_subscribers": 0,
+ "note": "Instagram town. Residents = Instagram followers - baseline (0). Names come from Instagram comments only. Day numbers continue the shared days 1-3 (posted to both platforms); from day 4 (2026-12-03) Instagram gets its own videos.",
+ "goals": [
+  {
+   "name": "park",
+   "label": "PARK",
+   "followers": 50
+  },
+  {
+   "name": "school",
+   "label": "SCHOOL",
+   "followers": 100
+  },
+  {
+   "name": "townhall",
+   "label": "TOWN HALL",
+   "followers": 250
+  },
+  {
+   "name": "downtown",
+   "label": "DOWNTOWN",
+   "followers": 500
+  },
+  {
+   "name": "stadium",
+   "label": "STADIUM",
+   "followers": 1000
+  }
+ ],
+ "guest_stories": [],
+ "last_comment_checked": "2026-12-02T12:00:00Z",
+ "days": [
+  {
+   "day": 3,
+   "date": "2026-12-02",
+   "subscribers": 54,
+   "residents": 54,
+   "new_named": [],
+   "video": null,
+   "story": null,
+   "source": "Metricool IGEV01 2026-12-01"
+  }
+ ],
+ "residents": [
+  {
+   "id": 0,
+   "name": "Henry",
+   "founder": true,
+   "joined_day": 0,
+   "story_told": true
+  },
+  {
+   "id": 1,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 2,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 3,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 4,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 5,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 6,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 7,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 8,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 9,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 10,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 11,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 12,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 13,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 14,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 15,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 16,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 17,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 18,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 19,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 20,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 21,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 22,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 23,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 24,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 25,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 26,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 27,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 28,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 29,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 30,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 31,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 32,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 33,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 34,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 35,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 36,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 37,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 38,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 39,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 40,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 41,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 42,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 43,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 44,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 45,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 46,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 47,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 48,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 49,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 50,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 51,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 52,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 53,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 54,
+   "name": null,
+   "joined_day": 3,
+   "story_told": false
+  }
+ ]
+}
