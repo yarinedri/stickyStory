@@ -42,13 +42,14 @@ def houses(bt, pop_at=None):
         hs.append((x, z, s, 1 + i))
     return hs
 
-def name_labels(only_new=False, a=1.0):
+def name_labels(only_new=False, a=1.0, s=1.4):
     labs = []
     for (x, z), r in zip(RES_LOTS, RES):
         if only_new and DAY not in (r.get('joined_day'), r.get('named_day')): continue
+        if only_new and new_mystery > 4 and not r.get('name'): continue      # many newcomers: label only the named ones
         nm = r.get('name') or '?'
-        ly = 6.2 if (x + 2.5) % 14 == 5 else 3.9      # right-hand lots float higher so long names don't overlap
-        labs.append(((x, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=1.4, a=a)))
+        ly = 6.6 if (x + 2.5) % 14 == 5 else 3.9      # right-hand lots float higher so long names don't overlap
+        labs.append(((x, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=s, a=a)))
     return labs
 
 def ghosts_all(alpha=1.0, labels=True, highlight=None):
@@ -58,8 +59,9 @@ def ghosts_all(alpha=1.0, labels=True, highlight=None):
         if labels:
             hl = highlight is not None and g is highlight
             if highlight is not None and not hl: continue
-            labs.append(((g['x'], g['ly'] * g['sc'], g['z']), g['label'],
-                         dict(bg="#e67e22" if hl else "#0b6fa8", size=32, s=2.3 if hl else 1.7, a=alpha)))
+            done = any(q['name'] == g['kind'] and SUBS >= q['followers'] for q in STATE['goals'])     # reached goal: green check
+            labs.append(((g['x'], g['ly'] * g['sc'], g['z']), g['label'].split(' ·')[0] + ' UNLOCKED' if done else g['label'],
+                         dict(bg="#27ae60" if done else "#e67e22" if hl else "#0b6fa8", size=32, s=2.3 if hl else 1.7, a=alpha)))
     return gs, labs
 
 def lots_signs(built):
@@ -89,10 +91,19 @@ def s2(bt, d, tt):   # yesterday vs today: rise up, new houses pop in
     return base(cam, tgt, A=henry('cheer' if Z > 0 and bt > d * 0.55 else 'stand', tt), hs=hs, gh=gh,
                 labels=[henry_tag(min(1, u * 2), s=1.6)], fog=fogmix(u))
 
+def welcome_cam():   # frame the houses that get a label, so no label is pushed to the screen edge
+    pts = [p for p, q in zip(RES_LOTS, RES) if DAY in (q.get('joined_day'), q.get('named_day')) and (q.get('name') or new_mystery <= 4)]
+    if not pts: return MID_CAM, MID_TGT
+    xs, zs = [p[0] for p in pts], [p[1] for p in pts]
+    cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
+    h = max(30, (max(xs) - min(xs) + 10) * 1.75, (max(zs) - min(zs) + 10) * 1.1)
+    return (cx, h, cz + h * 0.75), (cx, 0, cz - 2)
+
 def s3(bt, d, tt):   # welcome the new names
     hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
     gh, _ = ghosts_all(alpha=0.35, labels=False)
-    return base(MID_CAM, MID_TGT, A=henry('wave', tt), hs=hs, gh=gh, labels=name_labels(only_new=True) + [henry_tag(s=1.6)], fog=FAR)
+    cam, tgt = welcome_cam()
+    return base(cam, tgt, A=henry('wave', tt), hs=hs, gh=gh, labels=name_labels(only_new=True, s=1.05 if len(new_named) > 6 else 1.4) + [henry_tag(s=1.6)], fog=FAR)
 
 def s4(bt, d, tt):   # next goal
     u = ez(bt / d)
@@ -138,7 +149,7 @@ if new_named or new_mystery:
 beats += [
     dict(say=f"Next goal: the {GOAL['label'].lower()}, at {GOAL['followers']} followers. Only {TO_GO} to go!",
          title=f"NEXT: {GOAL['label']} · {TO_GO} TO GO", scene=s4, tension=2, min=3.4),
-    dict(say="Follow, comment your name, and help Henry get there!", title="HELP HENRY GET THERE", scene=s5,
+    dict(say=("Follow" if STATE.get('platform') == 'instagram' else "Subscribe") + ", comment your name, and help Henry get there!", title="HELP HENRY GET THERE", scene=s5,
          sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.2),
 ]
 

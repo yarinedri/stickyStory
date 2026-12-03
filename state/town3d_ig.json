@@ -31,7 +31,7 @@
   }
  ],
  "guest_stories": [],
- "last_comment_checked": "2026-12-02T15:00:00+02:00",
+ "last_comment_checked": "2026-12-03T22:00:00+02:00",
  "days": [
   {
    "day": 3,
@@ -79,6 +79,20 @@
    "video": null,
    "story": null,
    "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-02 ~14:55"
+  },
+  {
+   "day": 4,
+   "date": "2026-12-03",
+   "subscribers": 98,
+   "residents": 98,
+   "new_named": [
+    "Janani",
+    "Preston",
+    "Luci",
+    "Cj"
+   ],
+   "video": "town3d_ig_day4.mp4",
+   "story": "town_story_ig_jay.mp4"
   }
  ],
  "residents": [
@@ -242,7 +256,7 @@
    "id": 17,
    "name": "Jay",
    "joined_day": 3,
-   "story_told": false,
+   "story_told": true,
    "named_day": 3,
    "ig_user": "yousarookie00",
    "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
@@ -424,27 +438,40 @@
   },
   {
    "id": 37,
-   "name": null,
+   "name": "Janani",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 4,
+   "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-03)",
+   "ig_user": "midnight_queen_02"
   },
   {
    "id": 38,
-   "name": null,
+   "name": "Preston",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 4,
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-03)",
+   "ig_user": "preston_walkup"
   },
   {
    "id": 39,
-   "name": null,
+   "name": "Luci",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 4,
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-03)",
+   "ig_user": "luc_iah.w"
   },
   {
    "id": 40,
-   "name": null,
+   "name": "Cj",
    "joined_day": 3,
-   "story_told": false
+   "story_told": false,
+   "named_day": 4,
+   "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-03)",
+   "say_as": "See Jay",
+   "ig_user": "thaboyk_"
   },
   {
    "id": 41,
@@ -756,6 +783,42 @@
    "id": 92,
    "name": null,
    "joined_day": 3,
+   "story_told": false
+  },
+  {
+   "id": 93,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 94,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 95,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 96,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 97,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 98,
+   "name": null,
+   "joined_day": 4,
    "story_told": false
   }
  ],

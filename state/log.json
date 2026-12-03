@@ -38,6 +38,46 @@
       "growth": "town3d_day3.mp4",
       "story": "town_story_lee.mp4",
       "note": "subscriber_count from Windsor (force_refresh timed out; plain read returned 22, matches Metricool snapshot 1.12)"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-03",
+      "day": 4,
+      "subscribers": 50,
+      "residents": 43,
+      "new_named": [
+        "ilsevandeputte6719",
+        "PavleStevanovic-p2f",
+        "rexy_only",
+        "CyrusSo-i5m",
+        "NgocThuyTran-g3m",
+        "Well-damn-lol",
+        "LavishMarten",
+        "FELLAGUILAR",
+        "official_oc500le",
+        "Gojira1999-p1t",
+        "shabbirkhan926",
+        "Thebro2013"
+      ],
+      "growth": "town3d_day4.mp4",
+      "story": "town_story_cyrus.mp4",
+      "note": "late run, started 21:54 Israel time, after the planned slots"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-03",
+      "day": 4,
+      "subscribers": 98,
+      "residents": 98,
+      "new_named": [
+        "Janani",
+        "Preston",
+        "Luci",
+        "Cj"
+      ],
+      "growth": "town3d_ig_day4.mp4",
+      "story": "town_story_ig_jay.mp4",
+      "note": "late run, started 21:54 Israel time, after the planned slots"
     }
   ]
 }
