@@ -92,6 +92,16 @@
       ],
       "video": "town3d_day4.mp4",
       "story": "town_story_cyrus.mp4"
+    },
+    {
+      "day": 5,
+      "date": "2026-12-04",
+      "subscribers": 57,
+      "residents": 50,
+      "new_named": [],
+      "video": "town3d_day5.mp4",
+      "story": "town_story_janel.mp4",
+      "source": "Metricool YTEV01 (newest non-null, 2026-12-03); Windsor YouTube quota used up"
     }
   ],
   "residents": [
@@ -132,7 +142,7 @@
       "id": 4,
       "name": "janelpaul4149",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "say_as": "Janel Paul",
       "named_day": 3,
       "source": "YouTube comment 'David' 2026-12-01T13:41:13Z"
@@ -414,6 +424,48 @@
       "id": 43,
       "name": null,
       "joined_day": 4,
+      "story_told": false
+    },
+    {
+      "id": 44,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 45,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 46,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 47,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 48,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 49,
+      "name": null,
+      "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 50,
+      "name": null,
+      "joined_day": 5,
       "story_told": false
     }
   ],
