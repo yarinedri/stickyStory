@@ -49,7 +49,11 @@ def name_labels(only_new=False, a=1.0, s=1.4):
         if only_new and new_mystery > 4 and not r.get('name'): continue      # many newcomers: label only the named ones
         nm = r.get('name') or '?'
         ly = 6.6 if (x + 2.5) % 14 == 5 else 3.9      # right-hand lots float higher so long names don't overlap
-        labs.append(((x, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=s, a=a)))
+        if only_new and (z + 2.5) % 14 == 0: ly += 7.0   # back-row lots float higher still, so front/back pairs don't stack
+        lx = x
+        if only_new and WIDE_WELCOME:   # wide shot: push left/right neighbours' labels apart
+            lx = x + (2.6 if (x + 2.5) % 14 == 5 else -2.6)
+        labs.append(((lx, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=s, a=a)))
     return labs
 
 def ghosts_all(alpha=1.0, labels=True, highlight=None):
@@ -91,19 +95,27 @@ def s2(bt, d, tt):   # yesterday vs today: rise up, new houses pop in
     return base(cam, tgt, A=henry('cheer' if Z > 0 and bt > d * 0.55 else 'stand', tt), hs=hs, gh=gh,
                 labels=[henry_tag(min(1, u * 2), s=1.6)], fog=fogmix(u))
 
+WIDE_WELCOME = False
 def welcome_cam():   # frame the houses that get a label, so no label is pushed to the screen edge
+    global WIDE_WELCOME
     pts = [p for p, q in zip(RES_LOTS, RES) if DAY in (q.get('joined_day'), q.get('named_day')) and (q.get('name') or new_mystery <= 4)]
     if not pts: return MID_CAM, MID_TGT
     xs, zs = [p[0] for p in pts], [p[1] for p in pts]
     cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
-    h = max(30, (max(xs) - min(xs) + 10) * 1.75, (max(zs) - min(zs) + 10) * 1.1)
+    dx, dz = max(xs) - min(xs), max(zs) - min(zs)
+    WIDE_WELCOME = dx > 40
+    if WIDE_WELCOME:   # names spread over the whole city: overview camera + wide lens (see s3)
+        return (0, 95 + span * 0.5, 52), (0, 0, -10)   # same overview as the last shot
+    h = max(30, (dx + 10) * 1.75, (dz + 10) * 1.1)
     return (cx, h, cz + h * 0.75), (cx, 0, cz - 2)
 
 def s3(bt, d, tt):   # welcome the new names
     hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
     gh, _ = ghosts_all(alpha=0.35, labels=False)
     cam, tgt = welcome_cam()
-    return base(cam, tgt, A=henry('wave', tt), hs=hs, gh=gh, labels=name_labels(only_new=True, s=1.05 if len(new_named) > 6 else 1.4) + [henry_tag(s=1.6)], fog=FAR)
+    sc = base(cam, tgt, A=henry('wave', tt), hs=hs, gh=gh, labels=name_labels(only_new=True, s=0.95 if WIDE_WELCOME else 1.05 if len(new_named) > 6 else 1.4) + [henry_tag(s=1.6)], fog=FAR)
+    if WIDE_WELCOME: sc['fl'] = 0.72   # wider lens so names on the far edges of the city stay on screen
+    return sc
 
 def s4(bt, d, tt):   # next goal
     u = ez(bt / d)

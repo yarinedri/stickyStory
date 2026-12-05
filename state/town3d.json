@@ -102,6 +102,16 @@
       "video": "town3d_day5.mp4",
       "story": "town_story_janel.mp4",
       "source": "Metricool YTEV01 (newest non-null, 2026-12-03); Windsor YouTube quota used up"
+    },
+    {
+      "day": 6,
+      "date": "2026-12-05",
+      "subscribers": 62,
+      "residents": 55,
+      "new_named": [],
+      "video": "town3d_day6.mp4",
+      "source": "Metricool YTEV01 (newest non-null, 2026-12-04); Windsor YouTube quota used up",
+      "story": "town_story_vrsongboys.mp4"
     }
   ],
   "residents": [
@@ -124,7 +134,7 @@
       "id": 2,
       "name": "Vrsongboys",
       "joined_day": 2,
-      "story_told": false,
+      "story_told": true,
       "say_as": "V R Song Boys",
       "named_day": 3,
       "source": "YouTube comment 'Me plz is Vrsongboys' 2026-12-01T13:17:19Z"
@@ -466,6 +476,36 @@
       "id": 50,
       "name": null,
       "joined_day": 5,
+      "story_told": false
+    },
+    {
+      "id": 51,
+      "name": null,
+      "joined_day": 6,
+      "story_told": false
+    },
+    {
+      "id": 52,
+      "name": null,
+      "joined_day": 6,
+      "story_told": false
+    },
+    {
+      "id": 53,
+      "name": null,
+      "joined_day": 6,
+      "story_told": false
+    },
+    {
+      "id": 54,
+      "name": null,
+      "joined_day": 6,
+      "story_told": false
+    },
+    {
+      "id": 55,
+      "name": null,
+      "joined_day": 6,
       "story_told": false
     }
   ],
