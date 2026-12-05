@@ -1,1 +1,56 @@
-[{"id":1,"slug":"tickle","fact":"You cannot tickle yourself because the cerebellum predicts self-touch (Blakemore et al., 1998-2000)."}]
+[
+ {
+  "id": 1,
+  "slug": "tickle",
+  "fact": "You cannot tickle yourself because the cerebellum predicts self-touch (Blakemore et al., 1998-2000)."
+ },
+ {
+  "id": 2,
+  "slug": "octopus",
+  "fact": "Octopuses have three hearts (two branchial, one systemic) and blue, copper-based blood; the systemic heart stops while swimming.",
+  "week": 4,
+  "date": "2026-12-06"
+ },
+ {
+  "id": 3,
+  "slug": "venus",
+  "fact": "Venus rotates once in about 243 Earth days but orbits the Sun in about 225, and it spins retrograde.",
+  "week": 4,
+  "date": "2026-12-07"
+ },
+ {
+  "id": 4,
+  "slug": "banana",
+  "fact": "Botanically a banana is a berry; a strawberry is not (its 'seeds' are achenes, each a fruit).",
+  "week": 4,
+  "date": "2026-12-08"
+ },
+ {
+  "id": 5,
+  "slug": "wombat",
+  "fact": "Wombats produce cube-shaped droppings, shaped by stiff and flexible regions of the intestine; they use them to mark territory.",
+  "week": 4,
+  "date": "2026-12-09"
+ },
+ {
+  "id": 6,
+  "slug": "otters",
+  "fact": "Sea otters hold paws while resting so they don't drift apart, and may wrap in kelp; a floating group is a raft.",
+  "week": 4,
+  "date": "2026-12-10"
+ },
+ {
+  "id": 7,
+  "slug": "honey",
+  "fact": "Sealed honey keeps almost indefinitely (low water, acidic, glucose oxidase makes hydrogen peroxide); 3,000+ year-old honey was found in Egyptian tombs.",
+  "week": 4,
+  "date": "2026-12-11"
+ },
+ {
+  "id": 8,
+  "slug": "sharks",
+  "fact": "Sharks appeared ~450 million years ago, before the first trees (~385 million years ago), and survived the dinosaur-ending extinction.",
+  "week": 4,
+  "date": "2026-12-12"
+ }
+]
