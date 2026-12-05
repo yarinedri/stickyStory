@@ -56,15 +56,18 @@ def name_labels(only_new=False, a=1.0, s=1.4):
         labs.append(((lx, ly, z), nm, dict(bg="#2f7cf6" if r.get('name') else "#555a66", size=32, s=s, a=a)))
     return labs
 
+BUILT_KINDS = {q['name'] for q in STATE['goals'] if SUBS >= q['followers']}
+BUILD = {k: 1.0 for k in BUILT_KINDS if k in ('park', 'school')}      # real 3D buildings in the shader
+
 def ghosts_all(alpha=1.0, labels=True, highlight=None):
     gs, labs = [], []
     for g in GHOSTS:
-        gs.append(dict(g, p=1.0, a=alpha))
+        if g['kind'] not in BUILD: gs.append(dict(g, p=1.0, a=alpha))   # built ones are real 3D, no hologram
         if labels:
             hl = highlight is not None and g is highlight
             if highlight is not None and not hl: continue
             done = any(q['name'] == g['kind'] and SUBS >= q['followers'] for q in STATE['goals'])     # reached goal: green check
-            labs.append(((g['x'], g['ly'] * g['sc'], g['z']), g['label'].split(' ·')[0] + ' UNLOCKED' if done else g['label'],
+            labs.append(((g['x'], (8.5 if g['kind'] == 'school' else 5.5) if g['kind'] in BUILD else g['ly'] * g['sc'], g['z']), g['label'].split(' ·')[0] + ': BUILT!' if done else g['label'],
                          dict(bg="#27ae60" if done else "#e67e22" if hl else "#0b6fa8", size=32, s=2.3 if hl else 1.7, a=alpha)))
     return gs, labs
 
@@ -73,7 +76,7 @@ def lots_signs(built):
 
 def base(cam, tgt, A=None, hs=None, labels=None, gh=None, fog=NEAR, arrow=None):
     return dict(cam=cam, tgt=tgt, A=A, B=None, houses=[(HOUSE0[0], HOUSE0[1], 1.0, 0)] + (hs or []),
-                lots=lots_signs([]), labels=labels or [], ghosts=gh or [], fog=fog, arrow=arrow)
+                lots=lots_signs([]), labels=labels or [], ghosts=gh or [], fog=fog, arrow=arrow, build=dict(BUILD))
 
 def henry(pose, t): return stick3d(HX, HZ, 0.0, pose, t)
 

@@ -18,6 +18,7 @@ uniform vec4 houses[128]; uniform int nH;
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
+uniform float parkP; uniform float schoolP;
 out vec4 frag;
 const vec3 SUN = normalize(vec3(0.55, 0.75, 0.45));
 
@@ -101,11 +102,150 @@ vec2 trees(vec3 p){
   }
   return r;
 }
+
+// ---------------------------------------------------------------- real buildings (unlocked goals)
+const vec3 PARK_C=vec3(14.,0.,0.);
+const vec3 SCHOOL_C=vec3(-14.,0.,-14.);
+float sdCylY(vec3 p, float r, float h){ vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r,h); return min(max(d.x,d.y),0.)+length(max(d,0.)); }
+vec2 miniTree(vec3 q, float s){
+  q/=s;
+  float bd=length(q-vec3(0.,1.9,0.))-1.6; if(bd>0.4) return vec2(bd*s,0.);
+  vec2 r=vec2(sdCap(q,vec3(0.),vec3(0.,1.3,0.),0.13),12.);
+  float lv=length(q-vec3(0.,1.85,0.))-0.8;
+  lv=smin(lv,length(q-vec3(0.35,2.35,0.15))-0.58,0.3);
+  lv=smin(lv,length(q-vec3(-0.38,2.2,-0.15))-0.55,0.3);
+  lv+=0.04*sin(7.*q.x)*sin(7.*q.y)*sin(7.*q.z);
+  r=opU(r,vec2(lv*0.8,13.));
+  r.x*=s; return r;
+}
+vec2 bench(vec3 q){   // along x, back rest towards +z
+  vec2 r=vec2(sdRBox(q-vec3(0.,0.42,0.),vec3(0.75,0.045,0.2),0.02),65.);
+  r=opU(r,vec2(sdRBox(q-vec3(0.,0.74,0.19),vec3(0.75,0.13,0.03),0.02),65.));
+  vec3 a=vec3(abs(q.x)-0.6,q.y,q.z);
+  r=opU(r,vec2(sdBox(a-vec3(0.,0.2,0.),vec3(0.045,0.2,0.17)),70.));
+  r=opU(r,vec2(sdBox(a-vec3(0.,0.6,0.19),vec3(0.035,0.25,0.03)),70.));
+  return r;
+}
+vec2 lampPost(vec3 q){
+  vec2 r=vec2(sdCap(q,vec3(0.),vec3(0.,2.2,0.),0.05),70.);
+  r=opU(r,vec2(sdCylY(q-vec3(0.,2.12,0.),0.09,0.03),70.));
+  r=opU(r,vec2(length(q-vec3(0.,2.32,0.))-0.17,71.));
+  return r;
+}
+vec2 park(vec3 p){
+  if(parkP<0.001) return vec2(1e9,0.);
+  vec3 q=p-PARK_C;
+  float bb=sdBox(q-vec3(0.,1.8,0.),vec3(4.9,2.4,4.9)); if(bb>0.5) return vec2(bb,0.);
+  q.y+=(1.-parkP)*3.6;                         // the park rises out of the ground
+  // fountain: basin, water, column, upper bowl, jet
+  float bas=sdCylY(q-vec3(0.,0.24,0.),1.45,0.24);
+  bas=max(bas,-sdCylY(q-vec3(0.,0.5,0.),1.27,0.3));
+  vec2 r=vec2(bas-0.02,64.);
+  r=opU(r,vec2(sdCylY(q-vec3(0.,0.34,0.),1.28,0.04),63.));
+  r=opU(r,vec2(sdCylY(q-vec3(0.,0.85,0.),0.15,0.55),64.));
+  float bowl=max(sdCylY(q-vec3(0.,1.42,0.),0.62,0.08),-sdCylY(q-vec3(0.,1.52,0.),0.52,0.08));
+  r=opU(r,vec2(bowl-0.015,64.));
+  r=opU(r,vec2(sdCylY(q-vec3(0.,1.46,0.),0.53,0.02),63.));
+  r=opU(r,vec2(length(q-vec3(0.,1.62,0.))-0.13,64.));
+  float jet=sdCap(q,vec3(0.,1.65,0.),vec3(0.,2.15+0.06*sin(time*9.),0.),0.05);
+  jet=min(jet,length(q-vec3(0.,2.2+0.06*sin(time*9.),0.))-0.09);
+  r=opU(r,vec2(jet,63.));
+  // hedge around the park with gaps for the four paths
+  float he=sdBox(q-vec3(0.,0.3,0.),vec3(4.55,0.3,4.55));
+  he=max(he,-sdBox(q,vec3(4.15,2.,4.15)));
+  he=max(he,-sdBox(q,vec3(0.8,2.,9.))); he=max(he,-sdBox(q,vec3(9.,2.,0.8)));
+  r=opU(r,vec2(he-0.06+0.03*noise(q.xz*6.+q.y*4.),72.));
+  // four corner trees
+  r=opU(r,miniTree(vec3(abs(q.x)-3.25,q.y,abs(q.z)-3.25),0.95));
+  // benches facing the fountain
+  vec3 bq=vec3(abs(q.x)-1.75,q.y,abs(q.z)-3.35);
+  r=opU(r,bench(bq));
+  // lamp posts at the path entrances
+  r=opU(r,lampPost(vec3(abs(q.x)-1.05,q.y,abs(q.z)-3.9)));
+  // flower bushes beside the side paths
+  vec3 fq=vec3(abs(q.x)-3.55,q.y,abs(q.z)-1.55);
+  float fb=length((fq-vec3(0.,0.15,0.))*vec3(1.,1.5,1.))/1.5-0.42;
+  fb=smin(fb,length((fq-vec3(0.,0.15,-0.55))*vec3(1.,1.5,1.))/1.5-0.34,0.15);
+  r=opU(r,vec2(fb*0.8,73.));
+  return r;
+}
+vec2 school(vec3 p){
+  if(schoolP<0.001) return vec2(1e9,0.);
+  vec3 q=p-SCHOOL_C;
+  float bb=sdBox(q-vec3(0.,3.,0.),vec3(5.,3.4,5.)); if(bb>0.5) return vec2(bb,0.);
+  q.y+=(1.-schoolP)*6.6;                       // the school rises out of the ground
+  // main building (red brick) with white bands
+  vec2 r=vec2(sdBox(q-vec3(0.,1.9,-1.2),vec3(4.2,1.9,2.2)),60.);
+  r=opU(r,vec2(sdRBox(q-vec3(0.,3.86,-1.2),vec3(4.35,0.1,2.35),0.02),61.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.15,-1.2),vec3(4.27,0.15,2.27)),61.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,1.95,-1.2),vec3(4.24,0.05,2.24)),61.));
+  // gable roof, ridge along x
+  { vec3 rq=q-vec3(0.,3.95,-1.2); float w=2.45, hh=1.15, L=sqrt(w*w+hh*hh);
+    float sR=(abs(rq.z)*hh+rq.y*w-w*hh)/L; r=opU(r,vec2(max(max(sR,-rq.y),abs(rq.x)-4.45)-0.02,62.)); }
+  // entrance tower with pediment roof, clock, door and steps
+  r=opU(r,vec2(sdBox(q-vec3(0.,2.65,1.25),vec3(1.15,2.65,0.42)),60.));
+  r=opU(r,vec2(sdRBox(q-vec3(0.,5.33,1.25),vec3(1.27,0.1,0.54),0.02),61.));
+  { vec3 rq=q-vec3(0.,5.42,1.25); float w=1.3, hh=0.85, L=sqrt(w*w+hh*hh);
+    float sR=(abs(rq.x)*hh+rq.y*w-w*hh)/L; r=opU(r,vec2(max(max(sR,-rq.y),abs(rq.z)-0.56)-0.02,62.)); }
+  { vec3 cq=q-vec3(0.,4.35,1.69);
+    r=opU(r,vec2(max(length(cq.xy)-0.48,abs(cq.z)-0.03),69.));
+    r=opU(r,vec2(max(abs(length(cq.xy)-0.5)-0.05,abs(cq.z)-0.06),10.));
+    float a1=-time*0.35, a2=-time*2.2;
+    float hd=sdCap(cq,vec3(0.,0.,0.05),vec3(0.24*sin(a1),0.24*cos(a1),0.05),0.035);
+    hd=min(hd,sdCap(cq,vec3(0.,0.,0.06),vec3(0.38*sin(a2),0.38*cos(a2),0.06),0.025));
+    r=opU(r,vec2(hd,9.)); }
+  r=opU(r,vec2(sdRBox(q-vec3(0.,0.78,1.68),vec3(0.5,0.78,0.04),0.02),3.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.8,1.73),vec3(0.015,0.72,0.02)),70.));
+  r=opU(r,vec2(sdRBox(q-vec3(0.,1.85,1.69),vec3(0.95,0.22,0.035),0.02),74.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.07,2.0),vec3(0.95,0.07,0.35)),61.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.17,1.85),vec3(0.85,0.07,0.2)),61.));
+  // tower window
+  r=opU(r,vec2(sdRBox(q-vec3(0.,3.0,1.67),vec3(0.36,0.5,0.04),0.02),61.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,3.0,1.69),vec3(0.28,0.42,0.04)),4.));
+  // front windows: 3 per side, 2 floors
+  { float lx=abs(q.x)-2.75; lx-=clamp(floor(lx/0.95+0.5),-1.,1.)*0.95;
+    float ly=q.y-1.0; ly-=clamp(floor(ly/1.85+0.5),0.,1.)*1.85;
+    vec3 wq=vec3(lx,ly,q.z-1.0);
+    r=opU(r,vec2(sdBox(wq,vec3(0.34,0.48,0.05)),61.));
+    r=opU(r,vec2(sdBox(wq,vec3(0.27,0.4,0.06)),4.));
+    float mu=min(sdBox(wq,vec3(0.27,0.02,0.075)),sdBox(wq,vec3(0.02,0.4,0.075)));
+    r=opU(r,vec2(mu,61.));
+    r=opU(r,vec2(sdBox(wq-vec3(0.,-0.5,0.05),vec3(0.4,0.04,0.08)),61.)); }
+  // side windows (both ends)
+  { float lz=q.z+1.2; lz-=clamp(floor(lz/1.3+0.5),-1.,1.)*1.3;
+    float ly=q.y-1.0; ly-=clamp(floor(ly/1.85+0.5),0.,1.)*1.85;
+    vec3 wq=vec3(abs(q.x)-4.2,ly,lz);
+    r=opU(r,vec2(sdBox(wq,vec3(0.05,0.48,0.34)),61.));
+    r=opU(r,vec2(sdBox(wq,vec3(0.06,0.4,0.27)),4.)); }
+  // bushes along the facade
+  r=opU(r,vec2((sdCap(vec3(abs(q.x),q.y,q.z),vec3(1.65,0.2,1.45),vec3(3.95,0.2,1.45),0.32)+0.03*noise(q.xz*7.))*0.9,73.));
+  // flag pole with a waving flag
+  r=opU(r,vec2(sdCap(q,vec3(3.4,0.,3.4),vec3(3.4,5.4,3.4),0.05),61.));
+  r=opU(r,vec2(length(q-vec3(3.4,5.47,3.4))-0.1,10.));
+  { vec3 fq=q-vec3(3.95,4.95,3.4); float k=clamp((fq.x+0.55)/1.1,0.,1.);
+    fq.z+=0.16*sin(fq.x*4.5-time*7.)*k; fq.y+=0.05*sin(fq.x*3.-time*5.)*k;
+    r=opU(r,vec2(sdBox(fq,vec3(0.55,0.34,0.015))*0.8,68.)); }
+  // yellow school bus in the yard
+  { vec3 sq=q-vec3(-2.35,0.,3.65);
+    vec2 bu=vec2(sdRBox(sq-vec3(0.,1.0,0.),vec3(1.75,0.6,0.62),0.16),67.);
+    bu=opU(bu,vec2(sdRBox(sq-vec3(-1.95,0.72,0.),vec3(0.35,0.32,0.58),0.1),67.));
+    bu=opU(bu,vec2(sdBox(sq-vec3(0.05,1.22,0.),vec3(1.55,0.2,0.63)),4.));
+    bu=opU(bu,vec2(sdBox(sq-vec3(0.,0.78,0.),vec3(1.76,0.035,0.635)),9.));
+    { float px=sq.x-0.05; px-=clamp(floor(px/0.52+0.5),-3.,3.)*0.52; bu=opU(bu,vec2(sdBox(vec3(px,sq.y-1.22,sq.z),vec3(0.035,0.21,0.64)),67.)); }
+    vec3 wh=vec3(abs(sq.x+0.25)-1.05,sq.y-0.3,abs(sq.z)-0.55);
+    bu=opU(bu,vec2(max(length(wh.xy)-0.29,abs(wh.z)-0.1),9.));
+    r=opU(r,bu); }
+  r=opU(r,miniTree(q-vec3(3.95,0.,1.95),0.8));
+  r=opU(r,miniTree(q-vec3(-4.0,0.,1.6),0.75));
+  return r;
+}
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.);
   r=opU(r, trees(p));
   for(int i=0;i<128;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
   for(int i=0;i<16;i++){ if(i>=nL) break; if(lots[i].z>0.01) r=opU(r,lotSign(p,lots[i])); }
+  r=opU(r, park(p));
+  r=opU(r, school(p));
   r=opU(r, figure(p,JA,visA,6.,true));
   r=opU(r, figure(p,JB,visB,16.,false));
   return r;
@@ -124,6 +264,25 @@ vec3 sky(vec3 rd){
 }
 vec3 albedo(float m, vec3 p, out float sp){
   sp=0.;
+  if(m>59.5){
+    if(m<60.5){ vec2 bp=vec2((p.x+p.z)*4.,p.y*8.); bp.x+=0.5*mod(floor(bp.y),2.);
+      vec3 bc=vec3(0.74,0.28,0.2)*(0.85+0.25*hash(floor(bp)));
+      if(fract(bp.y)<0.13 || fract(bp.x)<0.06) bc=vec3(0.86,0.82,0.76); return bc; }
+    if(m<61.5){ sp=0.25; return vec3(0.96,0.94,0.89); }
+    if(m<62.5){ sp=0.15; return vec3(0.27,0.32,0.42)*(0.82+0.18*step(0.5,fract(p.y*7.))); }
+    if(m<63.5){ sp=1.0; return vec3(0.25,0.6,0.88)*(0.9+0.15*sin(length(p.xz-PARK_C.xz)*12.-time*5.)); }
+    if(m<64.5) return vec3(0.8,0.78,0.74)*(0.88+0.12*noise(p.xz*5.+p.y*3.));
+    if(m<65.5) return vec3(0.62,0.38,0.19)*(0.9+0.1*noise(p.xz*20.));
+    if(m<67.5){ sp=0.55; return vec3(1.0,0.75,0.08); }
+    if(m<68.5){ sp=0.1; vec3 fc=vec3(0.98,0.48,0.08); if(abs(fract(p.y*1.5)-0.5)<0.12) fc=vec3(1.,0.98,0.94); return fc; }
+    if(m<69.5) return vec3(0.99,0.98,0.93);
+    if(m<70.5){ sp=0.6; return vec3(0.16,0.17,0.2); }
+    if(m<71.5) return vec3(1.6,1.45,1.0);
+    if(m<72.5) return vec3(0.17,0.43,0.15)*(0.85+0.3*noise(p.xz*4.+p.y*3.));
+    if(m<73.5){ float n=noise(p.xz*9.+p.y*7.); if(n>0.72) return vec3(0.98,0.42,0.62); if(n<0.16) return vec3(1.,0.86,0.25);
+      return vec3(0.2,0.5,0.17)*(0.85+0.3*noise(p.xz*5.)); }
+    return vec3(0.1,0.28,0.18);
+  }
   if(m<1.5){
     vec3 g=vec3(0.25,0.55,0.18)*(0.7+0.5*fbm(p.xz*0.12))*(0.88+0.2*noise(p.xz*2.5));
     // city: 14m blocks, roads at block edges, sidewalks, 2x2 lots per block
@@ -141,6 +300,27 @@ vec3 albedo(float m, vec3 p, out float sp){
           float hh=hash(floor((p.xz+7.)/14.)*3.7+sign(l)*1.3);
           if(hh<0.7) g=vec3(0.58,0.43,0.29)*(0.85+0.15*noise(p.xz*4.));
         }
+      }
+    }
+    // unlocked buildings: park lawn + paths, school yard
+    { vec2 lp=p.xz-PARK_C.xz;
+      if(parkP>0.001 && max(abs(lp.x),abs(lp.y))<4.85){
+        float rr=length(lp);
+        vec3 pg=vec3(0.3,0.64,0.2)*(0.88+0.12*step(0.5,fract((lp.x+lp.y)*0.35)))*(0.9+0.2*noise(lp*3.));
+        bool path=(rr>1.55 && rr<2.35) || ((abs(lp.x)<0.7 || abs(lp.y)<0.7) && rr>2.0);
+        if(path) pg=vec3(0.86,0.78,0.6)*(0.9+0.1*noise(lp*8.));
+        if(rr<1.55) pg=vec3(0.8,0.78,0.74);
+        g=mix(g,pg,smoothstep(0.,0.35,parkP));
+      }
+      vec2 sp2=p.xz-SCHOOL_C.xz;
+      if(schoolP>0.001 && max(abs(sp2.x),abs(sp2.y))<4.85){
+        vec3 sg=vec3(0.3,0.6,0.22)*(0.9+0.2*noise(sp2*3.));
+        if(sp2.y>1.0 || abs(sp2.x)<1.0){
+          sg=vec3(0.8,0.78,0.74)*(0.93+0.07*noise(sp2*5.));
+          vec2 tl=abs(fract(sp2*0.8)-0.5); if(min(tl.x,tl.y)<0.02) sg*=0.9;
+          float cr=abs(length(sp2-vec2(1.6,3.2))-0.9); if(cr<0.05) sg=vec3(0.98,0.85,0.25);
+        }
+        g=mix(g,sg,smoothstep(0.,0.35,schoolP));
       }
     }
     return g;
@@ -216,6 +396,7 @@ class GL:
             self.prog[k].value = v
 
     def render(self, sc, tt):
+        bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0)))
         self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
         self.set('camPos', tuple(sc['cam'])); self.set('camTgt', tuple(sc['tgt'])); self.set('fl', sc.get('fl', 1.35))
         for key, vk in (('A', 'visA'), ('B', 'visB')):
@@ -410,6 +591,7 @@ def draw_frame3d(c, story, b, bt, dur, tt, chars):
             x, y = pr[0], pr[1] - 30 - 18 * abs(math.sin(tt * 8))
             E.src(c, "#ffe600"); c.move_to(x - 42, y - 70); c.line_to(x + 42, y - 70); c.line_to(x, y); c.close_path(); c.fill_preserve()
             E.src(c, "#111111"); c.set_line_width(6); c.stroke()
+    if sc.get('overlay'): sc['overlay'](c, sc, bt, tt)
     E.vignette(c, 0.28)
     if story.get('hud_fn'): story['hud_fn'](c, story)
     else: hud(c, story.get('population', 0))

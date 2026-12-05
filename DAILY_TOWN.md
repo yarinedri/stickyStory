@@ -35,3 +35,10 @@ YouTube playlists: growth → `PLSWL8NASLy1A`, stories → `PLAhNFetTKVZA`.
    Instagram: REEL, showReelOnFeed true, isAiGenerated true. First comment: "Comment your name to move in! 🏡".
 8. **Playlists.** Add yesterday's YouTube videos to their playlists with Windsor `add_video_to_playlist`.
 9. **Log** in `state/log.json`. Never post to Facebook. Never invent subscriber numbers or names.
+
+## Buildings (goals)
+Reached goals are real 3D buildings in the map (shader `park()` / `school()`, set by `build` in the scene), not
+holograms. When a town crosses a goal for the first time, also make a milestone video:
+`$env:MILESTONE="park|school"; ... town3d.py town3d_milestone E:\tmp\ss\out\town3d[_ig]_milestone_<kind>.mp4`
+(it refuses to run if the follower count has not really reached the goal). YouTube: add `$env:RIVAL_STATE="..state	own3d_ig.json"` for the "let's beat Instagram" scoreboard. Town hall, downtown and stadium are
+still holograms: build them in the shader before the town reaches 250.

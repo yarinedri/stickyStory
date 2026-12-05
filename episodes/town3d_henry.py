@@ -22,7 +22,7 @@ def built_labels():
     out = []
     for g in GHOSTS:
         if any(b['name'] == g['kind'] for b in BUILT):
-            out.append(((g['x'], g['ly'] * g['sc'], g['z']), f"{g['kind'].upper()} ✓", dict(bg="#27ae60", size=32, s=2.0)))
+            out.append(((g['x'], (8.5 if g['kind'] == 'school' else 5.5) if g['kind'] in D.BUILD else g['ly'] * g['sc'], g['z']), f"{g['kind'].upper()}: BUILT!", dict(bg="#27ae60", size=32, s=2.0)))
     return out
 
 def s_houses(bt, d, tt):     # all houses + every name, built buildings highlighted
