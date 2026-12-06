@@ -19,6 +19,7 @@ uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
 uniform float parkP; uniform float schoolP;
+uniform float night; uniform vec4 glowP; uniform vec4 crack; uniform float bDark;
 out vec4 frag;
 const vec3 SUN = normalize(vec3(0.55, 0.75, 0.45));
 
@@ -54,7 +55,7 @@ vec2 figure(vec3 p, vec3 J[14], float vis, float bodyMat, bool cap){
   res=opU(res, vec2(length(p-hp)-0.29, bodyMat+1.));
   vec3 e1=hp+fw*0.255+side*0.1+vec3(0.,0.04,0.);
   vec3 e2=hp+fw*0.255-side*0.1+vec3(0.,0.04,0.);
-  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052, 9.));
+  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052, (bodyMat>15.5 && bDark>0.5)?18.:9.));
   if(cap){
     float cd=max(length(p-hp)-0.315, -(p.y-(hp.y+0.07)));
     vec3 q=p-(hp+fw*0.25+vec3(0.,0.08,0.));
@@ -260,6 +261,10 @@ vec3 sky(vec3 rd){
   vec3 c=mix(vec3(0.78,0.9,1.0), vec3(0.3,0.56,0.95), clamp(rd.y*1.7,0.,1.));
   float s=max(dot(rd,SUN),0.); c+=vec3(1.,0.9,0.7)*pow(s,500.)*4.+vec3(1.,0.85,0.6)*pow(s,6.)*0.2;
   if(rd.y>0.01){ vec2 uv=rd.xz/rd.y*0.5+vec2(time*0.015,0.); float cl=smoothstep(0.5,0.8,fbm(uv)); c=mix(c,vec3(1.),cl*0.85*clamp(rd.y*4.,0.,1.)); }
+  if(night>0.){ vec3 nc=mix(vec3(0.02,0.025,0.06), vec3(0.005,0.006,0.02), clamp(rd.y*1.5,0.,1.));
+    if(rd.y>0.02){ vec2 sg=floor(rd.xz/rd.y*90.); float st=step(0.994,hash(sg)); nc+=vec3(0.9)*st*clamp(rd.y*3.,0.,1.); }
+    nc+=vec3(0.9,0.92,1.)*pow(max(dot(rd,normalize(vec3(-0.4,0.35,-0.8))),0.),900.)*3.;
+    c=mix(c,nc,night); }
   return c;
 }
 vec3 albedo(float m, vec3 p, out float sp){
@@ -337,8 +342,9 @@ vec3 albedo(float m, vec3 p, out float sp){
   if(m<12.5) return vec3(0.42,0.27,0.15);
   if(m<13.5) return vec3(0.27,0.6,0.24)*(0.85+0.3*noise(p.xy*3.));
   if(m<14.5) return vec3(0.38,0.62,0.3);
-  if(m<16.5) { sp=0.3; return vec3(0.62,0.68,0.82); }
-  if(m<17.5) { sp=0.45; return vec3(0.66,0.72,0.86); }
+  if(m<16.5) { sp=0.3; return bDark>0.5?vec3(0.012):vec3(0.62,0.68,0.82); }
+  if(m<17.5) { sp=0.45; return bDark>0.5?vec3(0.012):vec3(0.66,0.72,0.86); }
+  if(m<18.5) return vec3(1.);
   if(m<39.5) { sp=0.05; return hcol[int(m-20.+0.5)]; }
   return mix(vec3(0.62,0.2,0.14), hcol[int(m-40.+0.5)]*0.55, 0.3);
 }
@@ -359,13 +365,24 @@ void main(){
     vec3 lin=dif*sh*vec3(1.3,1.17,1.0)*1.25;
     lin+=(0.55+0.45*n.y)*vec3(0.5,0.64,0.9)*0.55*a;
     lin+=clamp(dot(n,normalize(vec3(-SUN.x,0.,-SUN.z))),0.,1.)*vec3(0.4,0.35,0.25)*0.22*a;
+    lin*=mix(1.,0.07,night);
+    lin+=night*(0.55+0.45*n.y)*vec3(0.22,0.28,0.55)*0.28*a;
+    if(glowP.w>0.){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=glowP.w*vec3(1.,0.12,0.06)*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.12); }
     col=alb*lin;
+    if(m>17.5 && m<18.5) col=vec3(6.,0.06,0.03);
+    if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55;
+    if(m<1.5 && crack.w>0.){ vec2 q=p.xz-crack.xz; float rr=length(q); float ang=atan(q.y,q.x);
+      float ray=abs(sin(ang*4.+noise(q*0.45)*3.5)); float wd=0.16*clamp(1.-rr/crack.w,0.,1.);
+      float cm=(1.-smoothstep(wd*0.6,wd,ray))*step(0.3,rr);
+      float br=abs(noise(q*0.9+7.)-0.5); cm=max(cm,(1.-smoothstep(0.012,0.025,br))*step(rr,crack.w*0.8));
+      cm=max(cm,1.-smoothstep(crack.w*0.1,crack.w*0.1+0.4,rr));
+      col=mix(col,vec3(3.,0.3,0.08)*(0.8+0.2*sin(time*9.)),clamp(cm,0.,1.)); }
     vec3 hv=normalize(SUN-rd); col+=sp*pow(clamp(dot(n,hv),0.,1.),48.)*sh*0.9;
     col+=alb*pow(1.-clamp(dot(n,-rd),0.,1.),3.)*0.18*a;
     float fog=1.-exp(-fogk*t*t);
     col=mix(col, sky(rd)*0.95, fog);
   }
-  col*=0.6; col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);
+  col*=0.6*mix(1.,0.72,night); col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);
   col=pow(clamp(col,0.,1.), vec3(1./2.2));
   col=clamp(mix(vec3(dot(col,vec3(0.299,0.587,0.114))), col, 1.3),0.,1.);
   frag=vec4(col,1.);
@@ -397,6 +414,8 @@ class GL:
 
     def render(self, sc, tt):
         bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0)))
+        self.set('night', float(sc.get('night', 0.0))); self.set('glowP', tuple(map(float, sc.get('glow', (0, 0, 0, 0)))))
+        self.set('crack', tuple(map(float, sc.get('crack', (0, 0, 0, 0))))); self.set('bDark', float(sc.get('bdark', 0.0)))
         self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
         self.set('camPos', tuple(sc['cam'])); self.set('camTgt', tuple(sc['tgt'])); self.set('fl', sc.get('fl', 1.35))
         for key, vk in (('A', 'visA'), ('B', 'visB')):
