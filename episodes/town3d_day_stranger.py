@@ -9,7 +9,7 @@ from town3d import stick3d, ez, _lerp
 import engine as E
 import town3d_daily as D
 from town3d_daily import base, henry, RES_LOTS, STATE, span, DAY, MID_CAM, MID_TGT, henry_tag
-from town3d_ep1 import v3, FAR, NEAR, HX, HZ
+from town3d_ep1 import v3, FAR, NEAR, HX, HZ, CLOSE_CAM, CLOSE_TGT
 from town3d_hype_mystery import SX, SZ, shake, stranger, red_pulse, darken
 
 IG = STATE.get('platform') == 'instagram'
@@ -50,15 +50,16 @@ def note250(c, sc, bt, tt):
     c.restore()
 
 # ---------------------------------------------------------------- the event
-def e1(bt, d, tt):   # top-down over the whole town: the light drains away
+def e1(bt, d, tt):   # right after "day 8": the darkness falls on Henry, in the same close shot
     u = ez(bt / d)
-    cam = v3((CX, 62 + span, CZ + 6), (CX, 54 + span * 0.8, CZ + 4), u)
-    return sc_(cam, (CX, 0, CZ), n=ez((bt - 0.5) / (d - 0.8)), A=henry('stand', tt), fog=FAR)
+    cam = v3(CLOSE_CAM, (HX + 0.5, 1.55, HZ + 3.6), u)
+    return sc_(cam, CLOSE_TGT, n=ez((bt - 0.2) / (d * 0.7)), A=henry('stand' if bt < 0.6 else 'shrug', tt))
 
-def e2(bt, d, tt):   # closer top view over Henry's block: completely dark, the windows light up
+def e2(bt, d, tt):   # close-up from above on Henry, rising until the whole town is dark
     u = ez(bt / d)
-    cam = v3((HX + 0.5, 18, HZ + 6), (HX + 0.3, 10, HZ + 5), u)
-    return sc_(cam, (HX, 0.5, HZ - 0.5), n=1.0, A=stick3d(HX, HZ, 0.0, 'shrug', tt), overlay=darken(0.2 * (1 - u)))
+    cam = (_lerp(HX + 0.3, CX, u), 10 * ((62 + span) / 10) ** u, _lerp(HZ + 5, CZ + 6, u))
+    tgt = v3((HX, 0.5, HZ - 0.5), (CX, 0, CZ), u)
+    return sc_(cam, tgt, n=1.0, A=stick3d(HX, HZ, 0.0, 'shrug', tt), fog=FAR)
 
 def e3(bt, d, tt):   # earthquake
     q = 0.9 * math.exp(-max(0, bt - 0.1) * 0.6) if bt > 0.1 else 0
@@ -119,8 +120,8 @@ tail = [
 
 beats = [
     opening,
-    dict(say="But then... the lights went out.", title="WAIT...", scene=e1, sfx=[("hiss", 0.6, 0.5)], tension=2, min=3.0),
-    dict(say="Darkness fell over the whole town.", scene=e2, sfx=[("heartbeat", 0.2, 0.6)], tension=2, min=2.6),
+    dict(say=[('henry', "Wait... what is that?")], title="WAIT... WHAT IS IT?", scene=e1, sfx=[("hiss", 0.2, 0.5)], tension=2, min=2.6),
+    dict(say="Darkness fell over the whole town.", scene=e2, sfx=[("heartbeat", 0.2, 0.6)], tension=2, min=3.2),
     dict(say="Then... the ground started shaking.", title="EARTHQUAKE!", title_at=0.3, scene=e3,
          sfx=[("boom", 0.1, 0.9), ("boom", 0.9, 0.7), ("riser", 0.0, 0.4)], tension=2, flash=True, min=3.2),
     dict(say=[('henry', "What is happening?!")], scene=e4, sfx=[("boom", 0.2, 0.5)], tension=2, min=2.0),
@@ -137,4 +138,4 @@ beats = [
 ]
 
 STORY = dict(D.STORY, slug=f"town3d_{'ig_' if IG else ''}day{DAY}_stranger", mood="thriller", speed=1.2, music_gain=0.55,
-             voices={'n': 'am_fenrir', 'henry': 'am_michael', 'x': 'bm_george'}, beats=beats)
+             voices={'n': 'am_puck', 'henry': 'am_michael', 'x': 'bm_george'}, vspeed={'n': 1.08}, vgain={'n': 1.15}, beats=beats)
