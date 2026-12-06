@@ -107,6 +107,9 @@ def welcome_cam():   # frame the houses that get a label, so no label is pushed 
     cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
     dx, dz = max(xs) - min(xs), max(zs) - min(zs)
     WIDE_WELCOME = dx > 40
+    if WIDE_WELCOME and dz <= 20:   # wide but shallow band of names (e.g. all in the back rows): aim at the band, closer
+        h = (dx + 10) * 0.95
+        return (cx, h, cz + h * 0.75), (cx, 0, cz - 2)
     if WIDE_WELCOME:   # names spread over the whole city: overview camera + wide lens (see s3)
         return (0, 95 + span * 0.5, 52), (0, 0, -10)   # same overview as the last shot
     h = max(30, (dx + 10) * 1.75, (dz + 10) * 1.1)

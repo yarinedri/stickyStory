@@ -112,6 +112,16 @@
       "video": "town3d_day6.mp4",
       "source": "Metricool YTEV01 (newest non-null, 2026-12-04); Windsor YouTube quota used up",
       "story": "town_story_vrsongboys.mp4"
+    },
+    {
+      "day": 7,
+      "date": "2026-12-06",
+      "subscribers": 78,
+      "residents": 71,
+      "new_named": [],
+      "video": "town3d_day7.mp4",
+      "source": "Metricool YTEV01 (newest non-null, 2026-12-05); Windsor YouTube quota used up",
+      "story": "town_story_lavishmarten.mp4"
     }
   ],
   "residents": [
@@ -242,7 +252,7 @@
       "id": 14,
       "name": "LavishMarten",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 4,
       "source": "YouTube comment 'I'll move in.' 2026-12-02T12:36:49Z",
       "say_as": "Lavish Marten"
@@ -506,6 +516,102 @@
       "id": 55,
       "name": null,
       "joined_day": 6,
+      "story_told": false
+    },
+    {
+      "id": 56,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 57,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 58,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 59,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 60,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 61,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 62,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 63,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 64,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 65,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 66,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 67,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 68,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 69,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 70,
+      "name": null,
+      "joined_day": 7,
+      "story_told": false
+    },
+    {
+      "id": 71,
+      "name": null,
+      "joined_day": 7,
       "story_told": false
     }
   ],
