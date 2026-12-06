@@ -1,622 +1,642 @@
 {
-  "baseline_subscribers": 7,
-  "note": "Residents = YouTube subscribers - baseline. Day 1 (30.11, 15:00 + 22:00) is episode 1 (town3d_ep1). Each day appends a row to days.",
-  "playlists": {
-    "growing_the_town": "PLSWL8NASLy1A",
-    "town_stories": "PLAhNFetTKVZA",
-    "bus_213": "PLVdGRs_zvs44",
-    "facts": "PLDEdCLDg-9-s"
+ "baseline_subscribers": 7,
+ "note": "Residents = YouTube subscribers - baseline. Day 1 (30.11, 15:00 + 22:00) is episode 1 (town3d_ep1). Each day appends a row to days.",
+ "playlists": {
+  "growing_the_town": "PLSWL8NASLy1A",
+  "town_stories": "PLAhNFetTKVZA",
+  "bus_213": "PLVdGRs_zvs44",
+  "facts": "PLDEdCLDg-9-s"
+ },
+ "goals": [
+  {
+   "name": "park",
+   "label": "PARK",
+   "followers": 50
   },
-  "goals": [
-    {
-      "name": "park",
-      "label": "PARK",
-      "followers": 50
-    },
-    {
-      "name": "school",
-      "label": "SCHOOL",
-      "followers": 100
-    },
-    {
-      "name": "townhall",
-      "label": "TOWN HALL",
-      "followers": 250
-    },
-    {
-      "name": "downtown",
-      "label": "DOWNTOWN",
-      "followers": 500
-    },
-    {
-      "name": "stadium",
-      "label": "STADIUM",
-      "followers": 1000
-    }
-  ],
-  "days": [
-    {
-      "day": 1,
-      "date": "2026-11-30",
-      "subscribers": 7,
-      "residents": 0,
-      "new_named": [],
-      "video": "town3d_ep1.mp4",
-      "story": "town_story_crazy101.mp4"
-    },
-    {
-      "day": 2,
-      "date": "2026-12-01",
-      "subscribers": 9,
-      "residents": 2,
-      "new_named": [
-        "LeeKerr-yl9dc"
-      ],
-      "video": "town3d_day2.mp4",
-      "story": "town_story_henry.mp4"
-    },
-    {
-      "day": 3,
-      "date": "2026-12-02",
-      "subscribers": 22,
-      "residents": 15,
-      "new_named": [
-        "Vrsongboys",
-        "SytheCraft-f4m",
-        "janelpaul4149",
-        "KhôiNguyên-x6f",
-        "giorgigiorgi-t6j2j",
-        "STRAW-n1n"
-      ],
-      "video": "town3d_day3.mp4",
-      "story": "town_story_lee.mp4"
-    },
-    {
-      "day": 4,
-      "date": "2026-12-03",
-      "subscribers": 50,
-      "residents": 43,
-      "new_named": [
-        "ilsevandeputte6719",
-        "PavleStevanovic-p2f",
-        "rexy_only",
-        "CyrusSo-i5m",
-        "NgocThuyTran-g3m",
-        "Well-damn-lol",
-        "LavishMarten",
-        "FELLAGUILAR",
-        "official_oc500le",
-        "Gojira1999-p1t",
-        "shabbirkhan926",
-        "Thebro2013"
-      ],
-      "video": "town3d_day4.mp4",
-      "story": "town_story_cyrus.mp4"
-    },
-    {
-      "day": 5,
-      "date": "2026-12-04",
-      "subscribers": 57,
-      "residents": 50,
-      "new_named": [],
-      "video": "town3d_day5.mp4",
-      "story": "town_story_janel.mp4",
-      "source": "Metricool YTEV01 (newest non-null, 2026-12-03); Windsor YouTube quota used up"
-    },
-    {
-      "day": 6,
-      "date": "2026-12-05",
-      "subscribers": 62,
-      "residents": 55,
-      "new_named": [],
-      "video": "town3d_day6.mp4",
-      "source": "Metricool YTEV01 (newest non-null, 2026-12-04); Windsor YouTube quota used up",
-      "story": "town_story_vrsongboys.mp4"
-    },
-    {
-      "day": 7,
-      "date": "2026-12-06",
-      "subscribers": 78,
-      "residents": 71,
-      "new_named": [],
-      "video": "town3d_day7.mp4",
-      "source": "Metricool YTEV01 (newest non-null, 2026-12-05); Windsor YouTube quota used up",
-      "story": "town_story_lavishmarten.mp4"
-    }
-  ],
-  "residents": [
-    {
-      "id": 0,
-      "name": "Henry",
-      "founder": true,
-      "joined_day": 0,
-      "story_told": true
-    },
-    {
-      "id": 1,
-      "name": "LeeKerr-yl9dc",
-      "say_as": "Lee Kerr",
-      "joined_day": 2,
-      "story_told": true,
-      "source": "YouTube comment 'Lee' 2026-11-30T13:34:15Z"
-    },
-    {
-      "id": 2,
-      "name": "Vrsongboys",
-      "joined_day": 2,
-      "story_told": true,
-      "say_as": "V R Song Boys",
-      "named_day": 3,
-      "source": "YouTube comment 'Me plz is Vrsongboys' 2026-12-01T13:17:19Z"
-    },
-    {
-      "id": 3,
-      "name": "SytheCraft-f4m",
-      "joined_day": 3,
-      "story_told": false,
-      "say_as": "Sythe Craft",
-      "named_day": 3,
-      "source": "YouTube comment 'Me please dibeshwortz' 2026-12-01T13:22:15Z"
-    },
-    {
-      "id": 4,
-      "name": "janelpaul4149",
-      "joined_day": 3,
-      "story_told": true,
-      "say_as": "Janel Paul",
-      "named_day": 3,
-      "source": "YouTube comment 'David' 2026-12-01T13:41:13Z"
-    },
-    {
-      "id": 5,
-      "name": "KhôiNguyên-x6f",
-      "joined_day": 3,
-      "story_told": false,
-      "say_as": "Khoi Nguyen",
-      "named_day": 3,
-      "source": "YouTube comment 'Mousery pls' 2026-12-01T13:51:29Z"
-    },
-    {
-      "id": 6,
-      "name": "giorgigiorgi-t6j2j",
-      "joined_day": 3,
-      "story_told": false,
-      "say_as": "Giorgi",
-      "named_day": 3,
-      "source": "YouTube comment 'Giorgi' 2026-12-01T14:00:36Z"
-    },
-    {
-      "id": 7,
-      "name": "STRAW-n1n",
-      "joined_day": 3,
-      "story_told": false,
-      "say_as": "Straw",
-      "named_day": 3,
-      "source": "YouTube comment 'pepsi straw plissss,i subscribe' 2026-12-01T14:13:55Z"
-    },
-    {
-      "id": 8,
-      "name": "ilsevandeputte6719",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'can i join make my house gamer house' 2026-12-02T12:04:50Z",
-      "say_as": "Ilse"
-    },
-    {
-      "id": 9,
-      "name": "PavleStevanovic-p2f",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Can I join' 2026-12-02T12:06:32Z",
-      "say_as": "Pavle"
-    },
-    {
-      "id": 10,
-      "name": "rexy_only",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Please rexy_only' 2026-12-02T12:17:30Z",
-      "say_as": "Rexy only"
-    },
-    {
-      "id": 11,
-      "name": "CyrusSo-i5m",
-      "joined_day": 3,
-      "story_told": true,
-      "named_day": 4,
-      "source": "YouTube comment 'Cyrus_15m pls ( nickname)' 2026-12-02T12:30:14Z",
-      "say_as": "Cyrus So"
-    },
-    {
-      "id": 12,
-      "name": "NgocThuyTran-g3m",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Henry is my name' 2026-12-02T12:34:34Z",
-      "say_as": "Ngoc Thuy Tran"
-    },
-    {
-      "id": 13,
-      "name": "Well-damn-lol",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Can i have a house my name is damn' 2026-12-02T12:34:52Z",
-      "say_as": "Well damn lol"
-    },
-    {
-      "id": 14,
-      "name": "LavishMarten",
-      "joined_day": 3,
-      "story_told": true,
-      "named_day": 4,
-      "source": "YouTube comment 'I'll move in.' 2026-12-02T12:36:49Z",
-      "say_as": "Lavish Marten"
-    },
-    {
-      "id": 15,
-      "name": "FELLAGUILAR",
-      "joined_day": 3,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Hi can I join tlsticky town my name is bob' 2026-12-02T12:59:58Z",
-      "say_as": "Fell Aguilar"
-    },
-    {
-      "id": 16,
-      "name": "official_oc500le",
-      "joined_day": 4,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'can u do official_oc500le?' 2026-12-02T13:10:35Z",
-      "say_as": "Official O C 500 L E"
-    },
-    {
-      "id": 17,
-      "name": "Gojira1999-p1t",
-      "joined_day": 4,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Add me gojira' 2026-12-02T13:29:06Z",
-      "say_as": "Gojira"
-    },
-    {
-      "id": 18,
-      "name": "shabbirkhan926",
-      "joined_day": 4,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'pls put my name as Zayd' 2026-12-02T13:37:51Z",
-      "say_as": "Shabbir Khan"
-    },
-    {
-      "id": 19,
-      "name": "Thebro2013",
-      "joined_day": 4,
-      "story_told": false,
-      "named_day": 4,
-      "source": "YouTube comment 'Theodor' 2026-12-03T18:58:41Z",
-      "say_as": "The bro twenty thirteen"
-    },
-    {
-      "id": 20,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 21,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 22,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 23,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 24,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 25,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 26,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 27,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 28,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 29,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 30,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 31,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 32,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 33,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 34,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 35,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 36,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 37,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 38,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 39,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 40,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 41,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 42,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 43,
-      "name": null,
-      "joined_day": 4,
-      "story_told": false
-    },
-    {
-      "id": 44,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 45,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 46,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 47,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 48,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 49,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 50,
-      "name": null,
-      "joined_day": 5,
-      "story_told": false
-    },
-    {
-      "id": 51,
-      "name": null,
-      "joined_day": 6,
-      "story_told": false
-    },
-    {
-      "id": 52,
-      "name": null,
-      "joined_day": 6,
-      "story_told": false
-    },
-    {
-      "id": 53,
-      "name": null,
-      "joined_day": 6,
-      "story_told": false
-    },
-    {
-      "id": 54,
-      "name": null,
-      "joined_day": 6,
-      "story_told": false
-    },
-    {
-      "id": 55,
-      "name": null,
-      "joined_day": 6,
-      "story_told": false
-    },
-    {
-      "id": 56,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 57,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 58,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 59,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 60,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 61,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 62,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 63,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 64,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 65,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 66,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 67,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 68,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 69,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 70,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    },
-    {
-      "id": 71,
-      "name": null,
-      "joined_day": 7,
-      "story_told": false
-    }
-  ],
-  "guest_stories": [
-    "CRAZY101"
-  ],
-  "last_comment_checked": "2026-12-03T18:58:41Z"
+  {
+   "name": "school",
+   "label": "SCHOOL",
+   "followers": 100
+  },
+  {
+   "name": "townhall",
+   "label": "TOWN HALL",
+   "followers": 250
+  },
+  {
+   "name": "downtown",
+   "label": "DOWNTOWN",
+   "followers": 500
+  },
+  {
+   "name": "stadium",
+   "label": "STADIUM",
+   "followers": 1000
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-11-30",
+   "subscribers": 7,
+   "residents": 0,
+   "new_named": [],
+   "video": "town3d_ep1.mp4",
+   "story": "town_story_crazy101.mp4"
+  },
+  {
+   "day": 2,
+   "date": "2026-12-01",
+   "subscribers": 9,
+   "residents": 2,
+   "new_named": [
+    "LeeKerr-yl9dc"
+   ],
+   "video": "town3d_day2.mp4",
+   "story": "town_story_henry.mp4"
+  },
+  {
+   "day": 3,
+   "date": "2026-12-02",
+   "subscribers": 22,
+   "residents": 15,
+   "new_named": [
+    "Vrsongboys",
+    "SytheCraft-f4m",
+    "janelpaul4149",
+    "KhôiNguyên-x6f",
+    "giorgigiorgi-t6j2j",
+    "STRAW-n1n"
+   ],
+   "video": "town3d_day3.mp4",
+   "story": "town_story_lee.mp4"
+  },
+  {
+   "day": 4,
+   "date": "2026-12-03",
+   "subscribers": 50,
+   "residents": 43,
+   "new_named": [
+    "ilsevandeputte6719",
+    "PavleStevanovic-p2f",
+    "rexy_only",
+    "CyrusSo-i5m",
+    "NgocThuyTran-g3m",
+    "Well-damn-lol",
+    "LavishMarten",
+    "FELLAGUILAR",
+    "official_oc500le",
+    "Gojira1999-p1t",
+    "shabbirkhan926",
+    "Thebro2013"
+   ],
+   "video": "town3d_day4.mp4",
+   "story": "town_story_cyrus.mp4"
+  },
+  {
+   "day": 5,
+   "date": "2026-12-04",
+   "subscribers": 57,
+   "residents": 50,
+   "new_named": [],
+   "video": "town3d_day5.mp4",
+   "story": "town_story_janel.mp4",
+   "source": "Metricool YTEV01 (newest non-null, 2026-12-03); Windsor YouTube quota used up"
+  },
+  {
+   "day": 6,
+   "date": "2026-12-05",
+   "subscribers": 62,
+   "residents": 55,
+   "new_named": [],
+   "video": "town3d_day6.mp4",
+   "source": "Metricool YTEV01 (newest non-null, 2026-12-04); Windsor YouTube quota used up",
+   "story": "town_story_vrsongboys.mp4"
+  },
+  {
+   "day": 7,
+   "date": "2026-12-06",
+   "subscribers": 78,
+   "residents": 71,
+   "new_named": [],
+   "video": "town3d_day7.mp4",
+   "source": "Metricool YTEV01 (newest non-null, 2026-12-05); Windsor YouTube quota used up",
+   "story": "town_story_lavishmarten.mp4"
+  },
+  {
+   "day": 8,
+   "date": "2026-12-06",
+   "subscribers": 81,
+   "residents": 74,
+   "new_named": [],
+   "note": "evening extra: stranger event episode (town3d_day_stranger), posted 2026-12-06 ~23:20"
+  }
+ ],
+ "residents": [
+  {
+   "id": 0,
+   "name": "Henry",
+   "founder": true,
+   "joined_day": 0,
+   "story_told": true
+  },
+  {
+   "id": 1,
+   "name": "LeeKerr-yl9dc",
+   "say_as": "Lee Kerr",
+   "joined_day": 2,
+   "story_told": true,
+   "source": "YouTube comment 'Lee' 2026-11-30T13:34:15Z"
+  },
+  {
+   "id": 2,
+   "name": "Vrsongboys",
+   "joined_day": 2,
+   "story_told": true,
+   "say_as": "V R Song Boys",
+   "named_day": 3,
+   "source": "YouTube comment 'Me plz is Vrsongboys' 2026-12-01T13:17:19Z"
+  },
+  {
+   "id": 3,
+   "name": "SytheCraft-f4m",
+   "joined_day": 3,
+   "story_told": false,
+   "say_as": "Sythe Craft",
+   "named_day": 3,
+   "source": "YouTube comment 'Me please dibeshwortz' 2026-12-01T13:22:15Z"
+  },
+  {
+   "id": 4,
+   "name": "janelpaul4149",
+   "joined_day": 3,
+   "story_told": true,
+   "say_as": "Janel Paul",
+   "named_day": 3,
+   "source": "YouTube comment 'David' 2026-12-01T13:41:13Z"
+  },
+  {
+   "id": 5,
+   "name": "KhôiNguyên-x6f",
+   "joined_day": 3,
+   "story_told": false,
+   "say_as": "Khoi Nguyen",
+   "named_day": 3,
+   "source": "YouTube comment 'Mousery pls' 2026-12-01T13:51:29Z"
+  },
+  {
+   "id": 6,
+   "name": "giorgigiorgi-t6j2j",
+   "joined_day": 3,
+   "story_told": false,
+   "say_as": "Giorgi",
+   "named_day": 3,
+   "source": "YouTube comment 'Giorgi' 2026-12-01T14:00:36Z"
+  },
+  {
+   "id": 7,
+   "name": "STRAW-n1n",
+   "joined_day": 3,
+   "story_told": false,
+   "say_as": "Straw",
+   "named_day": 3,
+   "source": "YouTube comment 'pepsi straw plissss,i subscribe' 2026-12-01T14:13:55Z"
+  },
+  {
+   "id": 8,
+   "name": "ilsevandeputte6719",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'can i join make my house gamer house' 2026-12-02T12:04:50Z",
+   "say_as": "Ilse"
+  },
+  {
+   "id": 9,
+   "name": "PavleStevanovic-p2f",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Can I join' 2026-12-02T12:06:32Z",
+   "say_as": "Pavle"
+  },
+  {
+   "id": 10,
+   "name": "rexy_only",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Please rexy_only' 2026-12-02T12:17:30Z",
+   "say_as": "Rexy only"
+  },
+  {
+   "id": 11,
+   "name": "CyrusSo-i5m",
+   "joined_day": 3,
+   "story_told": true,
+   "named_day": 4,
+   "source": "YouTube comment 'Cyrus_15m pls ( nickname)' 2026-12-02T12:30:14Z",
+   "say_as": "Cyrus So"
+  },
+  {
+   "id": 12,
+   "name": "NgocThuyTran-g3m",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Henry is my name' 2026-12-02T12:34:34Z",
+   "say_as": "Ngoc Thuy Tran"
+  },
+  {
+   "id": 13,
+   "name": "Well-damn-lol",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Can i have a house my name is damn' 2026-12-02T12:34:52Z",
+   "say_as": "Well damn lol"
+  },
+  {
+   "id": 14,
+   "name": "LavishMarten",
+   "joined_day": 3,
+   "story_told": true,
+   "named_day": 4,
+   "source": "YouTube comment 'I'll move in.' 2026-12-02T12:36:49Z",
+   "say_as": "Lavish Marten"
+  },
+  {
+   "id": 15,
+   "name": "FELLAGUILAR",
+   "joined_day": 3,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Hi can I join tlsticky town my name is bob' 2026-12-02T12:59:58Z",
+   "say_as": "Fell Aguilar"
+  },
+  {
+   "id": 16,
+   "name": "official_oc500le",
+   "joined_day": 4,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'can u do official_oc500le?' 2026-12-02T13:10:35Z",
+   "say_as": "Official O C 500 L E"
+  },
+  {
+   "id": 17,
+   "name": "Gojira1999-p1t",
+   "joined_day": 4,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Add me gojira' 2026-12-02T13:29:06Z",
+   "say_as": "Gojira"
+  },
+  {
+   "id": 18,
+   "name": "shabbirkhan926",
+   "joined_day": 4,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'pls put my name as Zayd' 2026-12-02T13:37:51Z",
+   "say_as": "Shabbir Khan"
+  },
+  {
+   "id": 19,
+   "name": "Thebro2013",
+   "joined_day": 4,
+   "story_told": false,
+   "named_day": 4,
+   "source": "YouTube comment 'Theodor' 2026-12-03T18:58:41Z",
+   "say_as": "The bro twenty thirteen"
+  },
+  {
+   "id": 20,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 21,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 22,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 23,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 24,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 25,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 26,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 27,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 28,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 29,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 30,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 31,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 32,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 33,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 34,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 35,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 36,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 37,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 38,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 39,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 40,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 41,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 42,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 43,
+   "name": null,
+   "joined_day": 4,
+   "story_told": false
+  },
+  {
+   "id": 44,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 45,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 46,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 47,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 48,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 49,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 50,
+   "name": null,
+   "joined_day": 5,
+   "story_told": false
+  },
+  {
+   "id": 51,
+   "name": null,
+   "joined_day": 6,
+   "story_told": false
+  },
+  {
+   "id": 52,
+   "name": null,
+   "joined_day": 6,
+   "story_told": false
+  },
+  {
+   "id": 53,
+   "name": null,
+   "joined_day": 6,
+   "story_told": false
+  },
+  {
+   "id": 54,
+   "name": null,
+   "joined_day": 6,
+   "story_told": false
+  },
+  {
+   "id": 55,
+   "name": null,
+   "joined_day": 6,
+   "story_told": false
+  },
+  {
+   "id": 56,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 57,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 58,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 59,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 60,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 61,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 62,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 63,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 64,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 65,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 66,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 67,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 68,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 69,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 70,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "id": 71,
+   "name": null,
+   "joined_day": 7,
+   "story_told": false
+  },
+  {
+   "name": null,
+   "joined_day": 8
+  },
+  {
+   "name": null,
+   "joined_day": 8
+  },
+  {
+   "name": null,
+   "joined_day": 8
+  }
+ ],
+ "guest_stories": [
+  "CRAZY101"
+ ],
+ "last_comment_checked": "2026-12-03T18:58:41Z"
 }
