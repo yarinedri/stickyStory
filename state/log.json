@@ -8,7 +8,50 @@
    "B": "call the landlord"
   }
  },
- "uploads": [],
+ "uploads": [
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "file": "fact_003_venus.mp4",
+   "video_id": "bvM7pD4kOWI",
+   "publish": "public now (09:00 slot passed)",
+   "via": "Windsor upload_video"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "file": "town3d_day9.mp4",
+   "video_id": "zlB_5YWETj0",
+   "publish": "2026-12-07T13:00+02:00",
+   "via": "Windsor upload_video"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "file": "story_w4_e2.mp4",
+   "video_id": "32GV7d5O4Gs",
+   "publish": "2026-12-07T17:00+02:00",
+   "via": "Windsor upload_video"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "file": "town_story_gojira.mp4",
+   "video_id": "JR9fyn8_zvg",
+   "publish": "2026-12-07T21:00+02:00",
+   "via": "Windsor upload_video"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "note": "playlists: growth PLSWL8NASLy1A += zHQHfIS_yv4 (day 7), ECrQlfQVeA0 (day 8); stories PLAhNFetTKVZA += k6fcJbcBqjY (LavishMarten), AdKxb_vMamU (Vrsongboys, missed on 6.12)"
+  },
+  {
+   "platform": "instagram",
+   "date": "2026-12-07",
+   "note": "NOT scheduled: Chrome file_upload refused the sticky-ig-upload folder (session not allowed to read it); town3d_ig_day9.mp4 + town_story_ig_sky.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
+  }
+ ],
  "town": [
   {
    "date": "2026-12-01",
