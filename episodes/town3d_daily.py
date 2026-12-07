@@ -112,7 +112,7 @@ def welcome_cam():   # frame the houses that get a label, so no label is pushed 
         return (cx, h, cz + h * 0.75), (cx, 0, cz - 2)
     if WIDE_WELCOME:   # names spread over the whole city: overview camera + wide lens (see s3)
         return (0, 95 + span * 0.5, 52), (0, 0, -10)   # same overview as the last shot
-    h = max(30, (dx + 10) * 1.75, (dz + 10) * 1.1)
+    h = max(30, (dx + 10) * 1.75, (dz + 10) * 1.1) * float(os.environ.get('WELCOME_ZOOM', '1'))   # >1 pulls the camera back
     return (cx, h, cz + h * 0.75), (cx, 0, cz - 2)
 
 def s3(bt, d, tt):   # welcome the new names
@@ -142,6 +142,7 @@ def say_names(names):
     if len(names) == 1: return names[0]
     return ", ".join(names[:-1]) + " and " + names[-1]
 
+SAY = {r['name']: r['say_as'] for r in RES if r.get('name') and r.get('say_as')}
 new_named = [r['name'] for r in RES if r.get('name') and DAY in (r.get('joined_day'), r.get('named_day'))]
 new_mystery = sum(1 for r in RES if r.get('joined_day') == DAY and not r.get('name'))
 
@@ -161,9 +162,10 @@ beats = [
 ]
 if new_named or new_mystery:
     parts = []
-    if new_named: parts.append(f"Welcome to the town, {say_names(new_named)}!")
+    if new_named: parts.append(f"Welcome to the town, {say_names([SAY.get(n, n) for n in new_named])}!")   # friendly names keep the subtitles short
     if new_mystery: parts.append(f"And {new_mystery} mystery neighbor{'s' if new_mystery > 1 else ''}. Comment your name to put it on your house!")
-    beats.append(dict(say=" ".join(parts), title="WELCOME!", scene=s3, sfx=[("ding", 0.2, 0.5)], tension=1, min=2.4))
+    beats.append(dict(say=" ".join(parts), title="WELCOME!", scene=s3, sfx=[("ding", 0.2, 0.5)], tension=1, min=2.4,
+                      title_y=int(os.environ.get('WELCOME_TITLE_Y', '330'))))   # move the title off the name labels if needed
 beats += [
     dict(say=f"Next goal: the {GOAL['label'].lower()}, at {GOAL['followers']} followers. Only {TO_GO} to go!",
          title=f"NEXT: {GOAL['label']} · {TO_GO} TO GO", scene=s4, tension=2, min=3.4),

@@ -130,6 +130,24 @@
    "residents": 74,
    "new_named": [],
    "note": "evening extra: stranger event episode (town3d_day_stranger), posted 2026-12-06 ~23:20"
+  },
+  {
+   "day": 9,
+   "date": "2026-12-07",
+   "subscribers": 81,
+   "residents": 74,
+   "new_named": [
+    "storm_intercepz",
+    "redlight2254",
+    "Amjdscotor",
+    "HunterMoore-c4t",
+    "AndrijHnatyk",
+    "Random_kkid",
+    "EliasMarteniuk-w1x"
+   ],
+   "video": "town3d_day9.mp4",
+   "source": "Metricool YTEV01 (newest non-null, 2026-12-07); Windsor subscriber_count returned no rows (cache only), comments read from Windsor",
+   "story": "town_story_gojira.mp4"
   }
  ],
  "residents": [
@@ -287,7 +305,7 @@
    "id": 17,
    "name": "Gojira1999-p1t",
    "joined_day": 4,
-   "story_told": false,
+   "story_told": true,
    "named_day": 4,
    "source": "YouTube comment 'Add me gojira' 2026-12-02T13:29:06Z",
    "say_as": "Gojira"
@@ -312,45 +330,66 @@
   },
   {
    "id": 20,
-   "name": null,
+   "name": "storm_intercepz",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Storm",
+   "source": "YouTube comment 'Please add me' 2026-12-03T22:21:53Z"
   },
   {
    "id": 21,
-   "name": null,
+   "name": "redlight2254",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Red light",
+   "source": "YouTube comment 'I want to exist (redlight2254' 2026-12-03T23:44:12Z"
   },
   {
    "id": 22,
-   "name": null,
+   "name": "Amjdscotor",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Amjad",
+   "source": "YouTube comment 'Add me bro my name is Amjad scooter' 2026-12-04T00:01:01Z"
   },
   {
    "id": 23,
-   "name": null,
+   "name": "HunterMoore-c4t",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Hunter",
+   "source": "YouTube comment 'hunter' 2026-12-04T07:45:25Z"
   },
   {
    "id": 24,
-   "name": null,
+   "name": "AndrijHnatyk",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Andrew",
+   "source": "YouTube comment 'Andrew' 2026-12-04T08:12:29Z"
   },
   {
    "id": 25,
-   "name": null,
+   "name": "Random_kkid",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Random kid",
+   "source": "YouTube comment 'Jason duval' 2026-12-05T12:15:15Z"
   },
   {
    "id": 26,
-   "name": null,
+   "name": "EliasMarteniuk-w1x",
    "joined_day": 4,
-   "story_told": false
+   "story_told": false,
+   "named_day": 9,
+   "say_as": "Elias",
+   "source": "YouTube comment 'I want to live in this town too' 2026-12-06T13:22:35Z"
   },
   {
    "id": 27,
@@ -624,19 +663,25 @@
   },
   {
    "name": null,
-   "joined_day": 8
+   "joined_day": 8,
+   "id": 72,
+   "story_told": false
   },
   {
    "name": null,
-   "joined_day": 8
+   "joined_day": 8,
+   "id": 73,
+   "story_told": false
   },
   {
    "name": null,
-   "joined_day": 8
+   "joined_day": 8,
+   "id": 74,
+   "story_told": false
   }
  ],
  "guest_stories": [
   "CRAZY101"
  ],
- "last_comment_checked": "2026-12-03T18:58:41Z"
+ "last_comment_checked": "2026-12-06T18:18:33Z"
 }

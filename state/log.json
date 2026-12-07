@@ -214,6 +214,25 @@
    "growth": "town3d_ig_day9.mp4",
    "story": "town_story_ig_sky.mp4",
    "note": "follower count and comments read in Chrome ~09:40; compared with day-8 stranger row (193); day-8 resident rows got missing ids; stranger not shown (town3d_daily has no stranger support, reveal only at 250)"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-07",
+   "day": 9,
+   "subscribers": 81,
+   "residents": 74,
+   "new_named": [
+    "storm_intercepz",
+    "redlight2254",
+    "Amjdscotor",
+    "HunterMoore-c4t",
+    "AndrijHnatyk",
+    "Random_kkid",
+    "EliasMarteniuk-w1x"
+   ],
+   "growth": "town3d_day9.mp4",
+   "story": "town_story_gojira.mp4",
+   "note": "count from Metricool YTEV01 2026-12-07 (Windsor subscriber_count empty); comments from Windsor after the 10:00 quota reset; rendered with WELCOME_ZOOM=1.7 WELCOME_TITLE_Y=1480; welcome line now speaks say_as names"
   }
  ]
 }
