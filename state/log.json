@@ -186,6 +186,34 @@
    "growth": "town3d_ig_day7.mp4",
    "story": "town_story_ig_moses.mp4",
    "note": "follower count and comments read in Chrome ~09:35; welcome shot aims at the back-row band of new names (new wide-but-shallow camera case)"
+  },
+  {
+   "platform": "instagram",
+   "date": "2026-12-07",
+   "day": 9,
+   "subscribers": 203,
+   "residents": 203,
+   "new_named": [
+    "Nics",
+    "Cindy",
+    "Raani",
+    "Kitana",
+    "perkins.damari",
+    "Jaz",
+    "Maryam",
+    "Sky",
+    "Jason",
+    "Mia",
+    "Piper",
+    "Sede",
+    "Ethan",
+    "Lyric",
+    "Karyna",
+    "Juliana"
+   ],
+   "growth": "town3d_ig_day9.mp4",
+   "story": "town_story_ig_sky.mp4",
+   "note": "follower count and comments read in Chrome ~09:40; compared with day-8 stranger row (193); day-8 resident rows got missing ids; stranger not shown (town3d_daily has no stranger support, reveal only at 250)"
   }
  ]
 }
