@@ -14,7 +14,7 @@ uniform vec2 res; uniform float time;
 uniform vec3 camPos; uniform vec3 camTgt; uniform float fl;
 uniform vec3 JA[14]; uniform vec3 JB[14];
 uniform float visA; uniform float visB;
-uniform vec4 houses[128]; uniform int nH;
+uniform vec4 houses[384]; uniform int nH;
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
@@ -243,7 +243,7 @@ vec2 school(vec3 p){
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.);
   r=opU(r, trees(p));
-  for(int i=0;i<128;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
+  for(int i=0;i<384;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
   for(int i=0;i<16;i++){ if(i>=nL) break; if(lots[i].z>0.01) r=opU(r,lotSign(p,lots[i])); }
   r=opU(r, park(p));
   r=opU(r, school(p));
@@ -424,8 +424,8 @@ class GL:
                 self.set(vk, 0.0); self.set('J' + key, [(0.0, -50.0, 0.0)] * 14)
             else:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
-        hs = sc.get('houses', [])[:128]
-        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (128 - len(hs)))
+        hs = sc.get('houses', [])[:384]
+        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (384 - len(hs)))
         ls = sc.get('lots', [])[:16]
         self.set('nL', len(ls)); self.set('lots', [tuple(map(float, l)) for l in ls] + [(0.0, 0.0, 0.0, 0.0)] * (16 - len(ls)))
         self.fbo.use(); self.fbo.clear()

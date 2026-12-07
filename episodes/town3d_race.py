@@ -28,12 +28,15 @@ def make_town(home_block, side, n, park_block):
     blocks.sort(key=lambda b: (abs(b[0] - hx) + abs(b[1] - hz), -b[1]))
     four = ((-2.5, 2.5), (2.5, 2.5), (-2.5, -2.5), (2.5, -2.5))
     nine = [(ox, oz) for oz in (3.2, 0.0, -3.2) for ox in (-3.2, 0.0, 3.2)]
+    sixteen = [(ox, oz) for oz in (3.6, 1.2, -1.2, -3.6) for ox in (-3.6, -1.2, 1.2, 3.6)]
     pack = n > len(blocks) * 4 - 1          # big town: 9 smaller houses per block (home block stays 4 big lots)
+    dense = n > 3 + (len(blocks) - 1) * 9   # very big town: 16 tiny houses per block
+    small_lay, small_sc = (sixteen, 0.45) if dense else (nine, 0.6)
     lots = []
     for bx, bz in blocks:
         small = pack and (bx, bz) != home_block
-        for ox, oz in (nine if small else four):
-            lots.append((bx + ox, bz + oz, 0.6 if small else 1.0))
+        for ox, oz in (small_lay if small else four):
+            lots.append((bx + ox, bz + oz, small_sc if small else 1.0))
     lots.remove((house0[0], house0[1], 1.0))
     return dict(house0=house0, henry=henry_at, lots=lots[:n], free=[l[:2] for l in lots[n:n + 6]], park=park_block, n=n)
 
@@ -129,7 +132,7 @@ def s_wide(bt, d, tt, poseA='cheer', poseB='stand', zoom=0.0):
     return scene(cam, WIDE_TGT, A=henryA(poseA, tt), B=henryB(poseB, tt), hs=all_houses(), gh=gh, labels=labs, fog=WFOG)
 
 def s_lead(bt, d, tt):
-    return s_wide(bt, d, tt, 'cheer' if IG >= YT else 'sad', 'cheer' if YT > IG else 'sad', zoom=0.6)
+    return s_wide(bt, d, tt, 'cheer' if IG >= YT else 'sad', 'cheer' if YT > IG else 'sad', zoom=0.25)
 
 def s_best(bt, d, tt):     # slow drift over both towns, next goals as holograms
     u = ez(bt / d)
