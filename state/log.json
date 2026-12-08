@@ -50,6 +50,24 @@
    "platform": "instagram",
    "date": "2026-12-07",
    "note": "NOT scheduled: Chrome file_upload refused the sticky-ig-upload folder (session not allowed to read it); town3d_ig_day9.mp4 + town_story_ig_sky.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-08",
+   "file": "fact_004_banana.mp4",
+   "video_id": "z9j2O1YS50M",
+   "publish": "public now (09:00 slot passed)",
+   "via": "Windsor upload_video"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-08",
+   "note": "Windsor now limits the team to 1 YouTube upload a day: story_w4_e3.mp4, town3d_day10.mp4, town_story_sythe.mp4 NOT uploaded (need manual upload or tomorrow)"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-08",
+   "note": "playlists: growth PLSWL8NASLy1A += zlB_5YWETj0 (day 9); stories PLAhNFetTKVZA += JR9fyn8_zvg (Gojira)"
   }
  ],
  "town": [
@@ -276,6 +294,33 @@
    "growth": "town3d_day9.mp4",
    "story": "town_story_gojira.mp4",
    "note": "count from Metricool YTEV01 2026-12-07 (Windsor subscriber_count empty); comments from Windsor after the 10:00 quota reset; rendered with WELCOME_ZOOM=1.7 WELCOME_TITLE_Y=1480; welcome line now speaks say_as names"
+  },
+  {
+   "platform": "youtube",
+   "date": "2026-12-08",
+   "day": 10,
+   "subscribers": 85,
+   "residents": 78,
+   "new_named": [
+    "rachelhartlebury8767",
+    "Oldfish-f1w"
+   ],
+   "growth": "town3d_day10.mp4",
+   "story": "town_story_sythe.mp4",
+   "note": "count from Metricool YTEV01 2026-12-08 (Windsor subscriber_count empty, cache only)"
+  },
+  {
+   "platform": "instagram",
+   "date": "2026-12-08",
+   "day": 10,
+   "subscribers": 203,
+   "residents": 203,
+   "new_named": [
+    "Princer"
+   ],
+   "growth": "town3d_ig_day10.mp4",
+   "story": "town_story_ig_washington.mp4",
+   "note": "follower count and comments read in Chrome ~09:45; residents trimmed 204->203 (newest unnamed removed)"
   }
  ]
 }
