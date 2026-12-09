@@ -73,6 +73,24 @@
       "platform": "instagram",
       "date": "2026-12-08",
       "note": "NOT scheduled: Chrome file_upload refused both the sticky-ig-upload folder and the session folder (session not allowed to read them); in-page fetch of the raw GitHub URL blocked by Business Suite CSP. town3d_ig_day10.mp4 (compressed) + town_story_ig_washington.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-09",
+      "file": "town3d_day11.mp4",
+      "video_id": "jWFVYdrqnWw",
+      "publish": "2026-12-09T13:00+02:00",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-09",
+      "note": "Windsor daily limit (1 upload/day) reached: town_story_jack.mp4 (21:00), fact_005_wombat.mp4 (09:00), story_w4_e4.mp4 (17:00) NOT uploaded; also still waiting from 8.12: story_w4_e3, town3d_day10, town_story_sythe. Playlists: nothing new from 8.12 to add"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-09",
+      "note": "NOT scheduled: Claude in Chrome not connected. town3d_ig_day11.mp4 + town_story_ig_sophia.mp4 copied to sticky-ig-upload for manual scheduling 13:30 / 21:30"
     }
   ],
   "town": [
