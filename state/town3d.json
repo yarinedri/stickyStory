@@ -161,6 +161,22 @@
       "video": "town3d_day10.mp4",
       "source": "Metricool YTEV01 (newest non-null, 2026-12-08); Windsor subscriber_count returned no rows (cache only), comments read from Windsor",
       "story": "town_story_sythe.mp4"
+    },
+    {
+      "day": 11,
+      "date": "2026-12-09",
+      "subscribers": 92,
+      "residents": 85,
+      "new_named": [
+        "ceyarovandijck2161",
+        "LFAFirefly",
+        "Temo-6464",
+        "Ozonecollegefootball",
+        "TANKDELL-r2e"
+      ],
+      "video": "town3d_day11.mp4",
+      "source": "Metricool YTEV01 (newest non-null, 2026-12-08 = 92); Windsor subscriber_count returned no rows (cache only), comments read from Windsor",
+      "story": "town_story_jack.mp4"
     }
   ],
   "residents": [
@@ -408,7 +424,7 @@
       "id": 27,
       "name": "rachelhartlebury8767",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "named_day": 10,
       "say_as": "Jack",
       "source": "YouTube comment 'Jack' / 'Where's my house' 2026-12-07T20:45:29Z"
@@ -424,33 +440,48 @@
     },
     {
       "id": 29,
-      "name": null,
+      "name": "ceyarovandijck2161",
       "joined_day": 4,
-      "story_told": false
+      "story_told": false,
+      "named_day": 11,
+      "say_as": "Ceyaro",
+      "source": "YouTube comment 'Me pls day 100 of asking' 2026-12-08T08:30:53Z"
     },
     {
       "id": 30,
-      "name": null,
+      "name": "LFAFirefly",
       "joined_day": 4,
-      "story_told": false
+      "story_told": false,
+      "named_day": 11,
+      "say_as": "Firefly",
+      "source": "YouTube comment 'me pick me!' 2026-12-08T11:03:27Z"
     },
     {
       "id": 31,
-      "name": null,
+      "name": "Temo-6464",
       "joined_day": 4,
-      "story_told": false
+      "story_told": false,
+      "named_day": 11,
+      "say_as": "Temo",
+      "source": "YouTube comment 'Meee' 2026-12-08T13:18:29Z"
     },
     {
       "id": 32,
-      "name": null,
+      "name": "Ozonecollegefootball",
       "joined_day": 4,
-      "story_told": false
+      "story_told": false,
+      "named_day": 11,
+      "say_as": "Oliver",
+      "source": "YouTube comment 'Oliver' 2026-12-08T22:29:17Z"
     },
     {
       "id": 33,
-      "name": null,
+      "name": "TANKDELL-r2e",
       "joined_day": 4,
-      "story_told": false
+      "story_told": false,
+      "named_day": 11,
+      "say_as": "Tank Dell",
+      "source": "YouTube comment 'can i have a house' 2026-12-08T23:20:19Z"
     },
     {
       "id": 34,
@@ -715,10 +746,52 @@
       "name": null,
       "joined_day": 10,
       "story_told": false
+    },
+    {
+      "id": 78,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 79,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 80,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 81,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 82,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 83,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 84,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-07T21:21:21Z"
+  "last_comment_checked": "2026-12-08T23:20:19Z"
 }

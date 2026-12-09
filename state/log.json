@@ -1,331 +1,359 @@
 {
- "story": {
-  "week": 1,
-  "title": "Room 13",
-  "episode": 1,
-  "options": {
-   "A": "open room 13",
-   "B": "call the landlord"
-  }
- },
- "uploads": [
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "file": "fact_003_venus.mp4",
-   "video_id": "bvM7pD4kOWI",
-   "publish": "public now (09:00 slot passed)",
-   "via": "Windsor upload_video"
+  "story": {
+    "week": 1,
+    "title": "Room 13",
+    "episode": 1,
+    "options": {
+      "A": "open room 13",
+      "B": "call the landlord"
+    }
   },
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "file": "town3d_day9.mp4",
-   "video_id": "zlB_5YWETj0",
-   "publish": "2026-12-07T13:00+02:00",
-   "via": "Windsor upload_video"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "file": "story_w4_e2.mp4",
-   "video_id": "32GV7d5O4Gs",
-   "publish": "2026-12-07T17:00+02:00",
-   "via": "Windsor upload_video"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "file": "town_story_gojira.mp4",
-   "video_id": "JR9fyn8_zvg",
-   "publish": "2026-12-07T21:00+02:00",
-   "via": "Windsor upload_video"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "note": "playlists: growth PLSWL8NASLy1A += zHQHfIS_yv4 (day 7), ECrQlfQVeA0 (day 8); stories PLAhNFetTKVZA += k6fcJbcBqjY (LavishMarten), AdKxb_vMamU (Vrsongboys, missed on 6.12)"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-07",
-   "note": "NOT scheduled: Chrome file_upload refused the sticky-ig-upload folder (session not allowed to read it); town3d_ig_day9.mp4 + town_story_ig_sky.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-08",
-   "file": "fact_004_banana.mp4",
-   "video_id": "z9j2O1YS50M",
-   "publish": "public now (09:00 slot passed)",
-   "via": "Windsor upload_video"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-08",
-   "note": "Windsor now limits the team to 1 YouTube upload a day: story_w4_e3.mp4, town3d_day10.mp4, town_story_sythe.mp4 NOT uploaded (need manual upload or tomorrow)"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-08",
-   "note": "playlists: growth PLSWL8NASLy1A += zlB_5YWETj0 (day 9); stories PLAhNFetTKVZA += JR9fyn8_zvg (Gojira)"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-08",
-   "note": "NOT scheduled: Chrome file_upload refused both the sticky-ig-upload folder and the session folder (session not allowed to read them); in-page fetch of the raw GitHub URL blocked by Business Suite CSP. town3d_ig_day10.mp4 (compressed) + town_story_ig_washington.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
-  }
- ],
- "town": [
-  {
-   "date": "2026-12-01",
-   "day": 2,
-   "subscribers": 9,
-   "residents": 2,
-   "new_named": [
-    "LeeKerr-yl9dc"
-   ],
-   "growth": "town3d_day2.mp4",
-   "story": "town_story_henry.mp4",
-   "note": "subscriber_count from Windsor without force_refresh (force_refresh timed out)"
-  },
-  {
-   "date": "2026-12-02",
-   "day": 3,
-   "subscribers": 22,
-   "residents": 15,
-   "new_named": [
-    "Vrsongboys",
-    "SytheCraft-f4m",
-    "janelpaul4149",
-    "KhôiNguyên-x6f",
-    "giorgigiorgi-t6j2j",
-    "STRAW-n1n"
-   ],
-   "growth": "town3d_day3.mp4",
-   "story": "town_story_lee.mp4",
-   "note": "subscriber_count from Windsor (force_refresh timed out; plain read returned 22, matches Metricool snapshot 1.12)"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-03",
-   "day": 4,
-   "subscribers": 50,
-   "residents": 43,
-   "new_named": [
-    "ilsevandeputte6719",
-    "PavleStevanovic-p2f",
-    "rexy_only",
-    "CyrusSo-i5m",
-    "NgocThuyTran-g3m",
-    "Well-damn-lol",
-    "LavishMarten",
-    "FELLAGUILAR",
-    "official_oc500le",
-    "Gojira1999-p1t",
-    "shabbirkhan926",
-    "Thebro2013"
-   ],
-   "growth": "town3d_day4.mp4",
-   "story": "town_story_cyrus.mp4",
-   "note": "late run, started 21:54 Israel time, after the planned slots"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-03",
-   "day": 4,
-   "subscribers": 98,
-   "residents": 98,
-   "new_named": [
-    "Janani",
-    "Preston",
-    "Luci",
-    "Cj"
-   ],
-   "growth": "town3d_ig_day4.mp4",
-   "story": "town_story_ig_jay.mp4",
-   "note": "late run, started 21:54 Israel time, after the planned slots"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-04",
-   "day": 5,
-   "subscribers": 57,
-   "residents": 50,
-   "new_named": [],
-   "growth": "town3d_day5.mp4",
-   "story": "town_story_janel.mp4",
-   "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-03 value), comments not read, last_comment_checked unchanged"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-04",
-   "day": 5,
-   "subscribers": 114,
-   "residents": 114,
-   "new_named": [
-    "Kiri",
-    "Kenzaan",
-    "Adam",
-    "Obryan",
-    "Boika",
-    "sometimeslakshya",
-    "Aayushi",
-    "Dhavnn",
-    "Yahel",
-    "Mari",
-    "thee_messi2431",
-    "Janna",
-    "Ahmed"
-   ],
-   "growth": "town3d_ig_day5.mp4",
-   "story": "town_story_ig_axel.mp4",
-   "note": "follower count and comments read in Chrome ~09:45"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-05",
-   "day": 6,
-   "subscribers": 62,
-   "residents": 55,
-   "new_named": [],
-   "growth": "town3d_day6.mp4",
-   "story": "town_story_vrsongboys.mp4",
-   "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-04 value), comments not read, last_comment_checked unchanged, playlists not updated"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-05",
-   "day": 6,
-   "subscribers": 147,
-   "residents": 147,
-   "new_named": [
-    "Mason",
-    "susannah_grg4",
-    "Moses",
-    "Darnell",
-    "Duron",
-    "Sofija",
-    "Molly",
-    "maybe.mas0n",
-    "Sandleen",
-    "Lost",
-    "Audreylin"
-   ],
-   "growth": "town3d_ig_day6.mp4",
-   "story": "town_story_ig_yahel.mp4",
-   "note": "follower count and comments read in Chrome ~09:40; welcome shot uses wide lens because new names are spread over the whole city"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-06",
-   "day": 7,
-   "subscribers": 78,
-   "residents": 71,
-   "new_named": [],
-   "growth": "town3d_day7.mp4",
-   "story": "town_story_lavishmarten.mp4",
-   "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-05 value), comments not read, last_comment_checked unchanged, playlists not updated"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-06",
-   "day": 7,
-   "subscribers": 165,
-   "residents": 165,
-   "new_named": [
-    "Veru",
-    "Anderdingus",
-    "Samik",
-    "Ruby",
-    "Sophia",
-    "Washington",
-    "Halei",
-    "Low-key",
-    "Keshawn",
-    "Grace",
-    "Brenda",
-    "Glemar",
-    "Vivv",
-    "Kira",
-    "Binath"
-   ],
-   "growth": "town3d_ig_day7.mp4",
-   "story": "town_story_ig_moses.mp4",
-   "note": "follower count and comments read in Chrome ~09:35; welcome shot aims at the back-row band of new names (new wide-but-shallow camera case)"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-07",
-   "day": 9,
-   "subscribers": 203,
-   "residents": 203,
-   "new_named": [
-    "Nics",
-    "Cindy",
-    "Raani",
-    "Kitana",
-    "perkins.damari",
-    "Jaz",
-    "Maryam",
-    "Sky",
-    "Jason",
-    "Mia",
-    "Piper",
-    "Sede",
-    "Ethan",
-    "Lyric",
-    "Karyna",
-    "Juliana"
-   ],
-   "growth": "town3d_ig_day9.mp4",
-   "story": "town_story_ig_sky.mp4",
-   "note": "follower count and comments read in Chrome ~09:40; compared with day-8 stranger row (193); day-8 resident rows got missing ids; stranger not shown (town3d_daily has no stranger support, reveal only at 250)"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-07",
-   "day": 9,
-   "subscribers": 81,
-   "residents": 74,
-   "new_named": [
-    "storm_intercepz",
-    "redlight2254",
-    "Amjdscotor",
-    "HunterMoore-c4t",
-    "AndrijHnatyk",
-    "Random_kkid",
-    "EliasMarteniuk-w1x"
-   ],
-   "growth": "town3d_day9.mp4",
-   "story": "town_story_gojira.mp4",
-   "note": "count from Metricool YTEV01 2026-12-07 (Windsor subscriber_count empty); comments from Windsor after the 10:00 quota reset; rendered with WELCOME_ZOOM=1.7 WELCOME_TITLE_Y=1480; welcome line now speaks say_as names"
-  },
-  {
-   "platform": "youtube",
-   "date": "2026-12-08",
-   "day": 10,
-   "subscribers": 85,
-   "residents": 78,
-   "new_named": [
-    "rachelhartlebury8767",
-    "Oldfish-f1w"
-   ],
-   "growth": "town3d_day10.mp4",
-   "story": "town_story_sythe.mp4",
-   "note": "count from Metricool YTEV01 2026-12-08 (Windsor subscriber_count empty, cache only)"
-  },
-  {
-   "platform": "instagram",
-   "date": "2026-12-08",
-   "day": 10,
-   "subscribers": 203,
-   "residents": 203,
-   "new_named": [
-    "Princer"
-   ],
-   "growth": "town3d_ig_day10.mp4",
-   "story": "town_story_ig_washington.mp4",
-   "note": "follower count and comments read in Chrome ~09:45; residents trimmed 204->203 (newest unnamed removed)"
-  }
- ]
+  "uploads": [
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "file": "fact_003_venus.mp4",
+      "video_id": "bvM7pD4kOWI",
+      "publish": "public now (09:00 slot passed)",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "file": "town3d_day9.mp4",
+      "video_id": "zlB_5YWETj0",
+      "publish": "2026-12-07T13:00+02:00",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "file": "story_w4_e2.mp4",
+      "video_id": "32GV7d5O4Gs",
+      "publish": "2026-12-07T17:00+02:00",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "file": "town_story_gojira.mp4",
+      "video_id": "JR9fyn8_zvg",
+      "publish": "2026-12-07T21:00+02:00",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "note": "playlists: growth PLSWL8NASLy1A += zHQHfIS_yv4 (day 7), ECrQlfQVeA0 (day 8); stories PLAhNFetTKVZA += k6fcJbcBqjY (LavishMarten), AdKxb_vMamU (Vrsongboys, missed on 6.12)"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-07",
+      "note": "NOT scheduled: Chrome file_upload refused the sticky-ig-upload folder (session not allowed to read it); town3d_ig_day9.mp4 + town_story_ig_sky.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-08",
+      "file": "fact_004_banana.mp4",
+      "video_id": "z9j2O1YS50M",
+      "publish": "public now (09:00 slot passed)",
+      "via": "Windsor upload_video"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-08",
+      "note": "Windsor now limits the team to 1 YouTube upload a day: story_w4_e3.mp4, town3d_day10.mp4, town_story_sythe.mp4 NOT uploaded (need manual upload or tomorrow)"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-08",
+      "note": "playlists: growth PLSWL8NASLy1A += zlB_5YWETj0 (day 9); stories PLAhNFetTKVZA += JR9fyn8_zvg (Gojira)"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-08",
+      "note": "NOT scheduled: Chrome file_upload refused both the sticky-ig-upload folder and the session folder (session not allowed to read them); in-page fetch of the raw GitHub URL blocked by Business Suite CSP. town3d_ig_day10.mp4 (compressed) + town_story_ig_washington.mp4 wait in sticky-ig-upload for manual scheduling 13:30 / 21:30"
+    }
+  ],
+  "town": [
+    {
+      "date": "2026-12-01",
+      "day": 2,
+      "subscribers": 9,
+      "residents": 2,
+      "new_named": [
+        "LeeKerr-yl9dc"
+      ],
+      "growth": "town3d_day2.mp4",
+      "story": "town_story_henry.mp4",
+      "note": "subscriber_count from Windsor without force_refresh (force_refresh timed out)"
+    },
+    {
+      "date": "2026-12-02",
+      "day": 3,
+      "subscribers": 22,
+      "residents": 15,
+      "new_named": [
+        "Vrsongboys",
+        "SytheCraft-f4m",
+        "janelpaul4149",
+        "KhôiNguyên-x6f",
+        "giorgigiorgi-t6j2j",
+        "STRAW-n1n"
+      ],
+      "growth": "town3d_day3.mp4",
+      "story": "town_story_lee.mp4",
+      "note": "subscriber_count from Windsor (force_refresh timed out; plain read returned 22, matches Metricool snapshot 1.12)"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-03",
+      "day": 4,
+      "subscribers": 50,
+      "residents": 43,
+      "new_named": [
+        "ilsevandeputte6719",
+        "PavleStevanovic-p2f",
+        "rexy_only",
+        "CyrusSo-i5m",
+        "NgocThuyTran-g3m",
+        "Well-damn-lol",
+        "LavishMarten",
+        "FELLAGUILAR",
+        "official_oc500le",
+        "Gojira1999-p1t",
+        "shabbirkhan926",
+        "Thebro2013"
+      ],
+      "growth": "town3d_day4.mp4",
+      "story": "town_story_cyrus.mp4",
+      "note": "late run, started 21:54 Israel time, after the planned slots"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-03",
+      "day": 4,
+      "subscribers": 98,
+      "residents": 98,
+      "new_named": [
+        "Janani",
+        "Preston",
+        "Luci",
+        "Cj"
+      ],
+      "growth": "town3d_ig_day4.mp4",
+      "story": "town_story_ig_jay.mp4",
+      "note": "late run, started 21:54 Israel time, after the planned slots"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-04",
+      "day": 5,
+      "subscribers": 57,
+      "residents": 50,
+      "new_named": [],
+      "growth": "town3d_day5.mp4",
+      "story": "town_story_janel.mp4",
+      "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-03 value), comments not read, last_comment_checked unchanged"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-04",
+      "day": 5,
+      "subscribers": 114,
+      "residents": 114,
+      "new_named": [
+        "Kiri",
+        "Kenzaan",
+        "Adam",
+        "Obryan",
+        "Boika",
+        "sometimeslakshya",
+        "Aayushi",
+        "Dhavnn",
+        "Yahel",
+        "Mari",
+        "thee_messi2431",
+        "Janna",
+        "Ahmed"
+      ],
+      "growth": "town3d_ig_day5.mp4",
+      "story": "town_story_ig_axel.mp4",
+      "note": "follower count and comments read in Chrome ~09:45"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-05",
+      "day": 6,
+      "subscribers": 62,
+      "residents": 55,
+      "new_named": [],
+      "growth": "town3d_day6.mp4",
+      "story": "town_story_vrsongboys.mp4",
+      "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-04 value), comments not read, last_comment_checked unchanged, playlists not updated"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-05",
+      "day": 6,
+      "subscribers": 147,
+      "residents": 147,
+      "new_named": [
+        "Mason",
+        "susannah_grg4",
+        "Moses",
+        "Darnell",
+        "Duron",
+        "Sofija",
+        "Molly",
+        "maybe.mas0n",
+        "Sandleen",
+        "Lost",
+        "Audreylin"
+      ],
+      "growth": "town3d_ig_day6.mp4",
+      "story": "town_story_ig_yahel.mp4",
+      "note": "follower count and comments read in Chrome ~09:40; welcome shot uses wide lens because new names are spread over the whole city"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-06",
+      "day": 7,
+      "subscribers": 78,
+      "residents": 71,
+      "new_named": [],
+      "growth": "town3d_day7.mp4",
+      "story": "town_story_lavishmarten.mp4",
+      "note": "Windsor YouTube quota used up: count from Metricool YTEV01 (2026-12-05 value), comments not read, last_comment_checked unchanged, playlists not updated"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-06",
+      "day": 7,
+      "subscribers": 165,
+      "residents": 165,
+      "new_named": [
+        "Veru",
+        "Anderdingus",
+        "Samik",
+        "Ruby",
+        "Sophia",
+        "Washington",
+        "Halei",
+        "Low-key",
+        "Keshawn",
+        "Grace",
+        "Brenda",
+        "Glemar",
+        "Vivv",
+        "Kira",
+        "Binath"
+      ],
+      "growth": "town3d_ig_day7.mp4",
+      "story": "town_story_ig_moses.mp4",
+      "note": "follower count and comments read in Chrome ~09:35; welcome shot aims at the back-row band of new names (new wide-but-shallow camera case)"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-07",
+      "day": 9,
+      "subscribers": 203,
+      "residents": 203,
+      "new_named": [
+        "Nics",
+        "Cindy",
+        "Raani",
+        "Kitana",
+        "perkins.damari",
+        "Jaz",
+        "Maryam",
+        "Sky",
+        "Jason",
+        "Mia",
+        "Piper",
+        "Sede",
+        "Ethan",
+        "Lyric",
+        "Karyna",
+        "Juliana"
+      ],
+      "growth": "town3d_ig_day9.mp4",
+      "story": "town_story_ig_sky.mp4",
+      "note": "follower count and comments read in Chrome ~09:40; compared with day-8 stranger row (193); day-8 resident rows got missing ids; stranger not shown (town3d_daily has no stranger support, reveal only at 250)"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-07",
+      "day": 9,
+      "subscribers": 81,
+      "residents": 74,
+      "new_named": [
+        "storm_intercepz",
+        "redlight2254",
+        "Amjdscotor",
+        "HunterMoore-c4t",
+        "AndrijHnatyk",
+        "Random_kkid",
+        "EliasMarteniuk-w1x"
+      ],
+      "growth": "town3d_day9.mp4",
+      "story": "town_story_gojira.mp4",
+      "note": "count from Metricool YTEV01 2026-12-07 (Windsor subscriber_count empty); comments from Windsor after the 10:00 quota reset; rendered with WELCOME_ZOOM=1.7 WELCOME_TITLE_Y=1480; welcome line now speaks say_as names"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-08",
+      "day": 10,
+      "subscribers": 85,
+      "residents": 78,
+      "new_named": [
+        "rachelhartlebury8767",
+        "Oldfish-f1w"
+      ],
+      "growth": "town3d_day10.mp4",
+      "story": "town_story_sythe.mp4",
+      "note": "count from Metricool YTEV01 2026-12-08 (Windsor subscriber_count empty, cache only)"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-08",
+      "day": 10,
+      "subscribers": 203,
+      "residents": 203,
+      "new_named": [
+        "Princer"
+      ],
+      "growth": "town3d_ig_day10.mp4",
+      "story": "town_story_ig_washington.mp4",
+      "note": "follower count and comments read in Chrome ~09:45; residents trimmed 204->203 (newest unnamed removed)"
+    },
+    {
+      "platform": "youtube",
+      "date": "2026-12-09",
+      "day": 11,
+      "subscribers": 92,
+      "residents": 85,
+      "new_named": [
+        "ceyarovandijck2161",
+        "LFAFirefly",
+        "Temo-6464",
+        "Ozonecollegefootball",
+        "TANKDELL-r2e"
+      ],
+      "growth": "town3d_day11.mp4",
+      "story": "town_story_jack.mp4",
+      "note": "count from Metricool YTEV01 2026-12-08 (Windsor subscriber_count empty, cache only); comments from Windsor; WELCOME_ZOOM=1.7 WELCOME_TITLE_Y=1480"
+    },
+    {
+      "platform": "instagram",
+      "date": "2026-12-09",
+      "day": 11,
+      "subscribers": 203,
+      "residents": 203,
+      "new_named": [],
+      "growth": "town3d_ig_day11.mp4",
+      "story": "town_story_ig_sophia.mp4",
+      "note": "Claude in Chrome not connected: count from Metricool IGEV01 fallback (2026-12-08), comments not read, last_comment_checked unchanged"
+    }
+  ]
 }

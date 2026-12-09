@@ -212,6 +212,16 @@
       "video": "town3d_ig_day10.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-08 ~10:00",
       "story": "town_story_ig_washington.mp4"
+    },
+    {
+      "day": 11,
+      "date": "2026-12-09",
+      "subscribers": 203,
+      "residents": 203,
+      "new_named": [],
+      "video": "town3d_ig_day11.mp4",
+      "source": "Metricool IGEV01 fallback (newest non-null 2026-12-08 = 203); Claude in Chrome not connected, comments not read, last_comment_checked unchanged",
+      "story": "town_story_ig_sophia.mp4"
     }
   ],
   "residents": [
@@ -854,7 +864,7 @@
       "id": 69,
       "name": "Sophia",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "ig_user": "sophia142229",
       "named_day": 7,
       "source": "Instagram comment on reel DgkLYs4OE9h (read in Chrome 2026-12-06)"
