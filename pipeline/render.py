@@ -39,7 +39,10 @@ def words_of(text):
     return text.split()
 
 def build(story, out_path, preview_frames=None):
-    voices = story['voices']; speed = story.get('speed', 1.08)
+    voices = dict(story['voices']); speed = story.get('speed', 1.08)
+    # House standard (user, 2026-12-09): the narrator is a natural young male voice at a normal pace, in every video.
+    if not story.get('keep_voice'):
+        voices['n'] = 'am_puck'; speed = min(speed, 1.1)
     chars = story.get('chars', {})
     beats = story['beats']
     # ---- audio per beat
