@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v4 (2026-12-09): one clear story: 1 follower = 1 house -> a stranger moved in -> at 250 we see his face -> follow.
+# Natural voice (af_heart, no pitch shift), normal pace, few words on screen.
 # v3 (2026-12-09): fixed opening (town + goal + population + 1 follower = 1 house + goals), fast and weird,
 # no follower names on screen, the stranger stands on the 250 (town hall) lot, younger voice (am_puck, pitch up).
 # v2 (2026-12-09): hook first ("every follower = a house"), the hooded stranger is the main tension,
@@ -37,38 +39,27 @@ def s_houses(bt, d, tt):     # all houses + every name, built buildings highligh
     return base(MID_CAM, MID_TGT, A=henry('cheer', tt), hs=hs, gh=gh,
                 labels=built_labels() + [henry_tag(s=1.6)], fog=FAR)
 
-people_word = "person" if PEOPLE == 1 else "people"
-goal_say = ", ".join(f"{b['label'].lower()}, done" for b in BUILT)
-goal_title = (" + ".join(b['label'] for b in BUILT) + ": DONE") if BUILT else ""
-if NEXT:
-    goal_say = (goal_say + "! " if goal_say else "") + f"Next... the {NEXT['label'].lower()}, at {NEXT['followers']:,}."
-    goal_title = (goal_title + " · " if goal_title else "") + f"NEXT: {NEXT['label']} {NEXT['followers']:,}"
+to_go = (NEXT['followers'] - SUBS) if NEXT else 0
+
+def s_end(bt, d, tt):        # second half of the CTA zoom-out only (its start flies through a roof)
+    return s5(d * 0.5 + bt * 0.5, d, tt)
 
 beats = [
-    # fixed opening for every Henry video: the town, its goal, the population, the rule, the goals
-    dict(say="This is Sticky Town!", title="STICKY TOWN", scene=s1, sfx=[("pop", 0.1, 0.4)], tension=1, min=1.3),
-    dict(say="Our goal? Grow the town as big as we can!", title="GOAL: GROW THE TOWN", scene=s2,
-         sfx=[("whoosh", 0.0, 0.5)], tension=1, min=2.0),
-    dict(say=f"Right now, {PEOPLE} {people_word} live here.", title=f"POPULATION: {PEOPLE}", scene=s_houses,
-         sfx=[("pop", 0.2, 0.4)], tension=1, min=1.8),
-    dict(say=f"And every new {FOL1} adds a house!", title=f"+1 {FOL1.upper()} = +1 HOUSE", scene=s2,
-         sfx=[("ding", 0.3, 0.5)], tension=1, min=1.8),
-    dict(say=goal_say, title=goal_title, scene=with_stranger(s4), sfx=[("pop", 0.2, 0.4)], tension=1, min=2.6),
-    # the stranger on the 250 lot
-    dict(say="Wait... who is THAT?", title="WAIT... WHO IS THAT?", scene=e7, sfx=[("boom", 0.0, 0.6), ("heartbeat", 0.4, 0.7)],
-         tension=2, min=1.8),
-    dict(say="Nobody knows. He just showed up... right where the town hall goes.", title="NO NAME. NO FACE.", scene=e11,
-         sfx=[("hiss", 0.2, 0.5)], tension=2, min=2.6),
+    dict(say=f"In Sticky Town, every new {FOL1} gets a house.", title=f"1 {FOL1.upper()} = 1 HOUSE", scene=s2,
+         sfx=[("pop", 0.6, 0.4), ("pop", 1.4, 0.4)], tension=1, min=3.0),
+    dict(say=f"{PEOPLE} people live here now.", title=f"{PEOPLE} HOUSES", scene=s_houses, sfx=[("ding", 0.3, 0.5)],
+         tension=1, min=2.4),
+    dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=e7,
+         sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7)], tension=2, pre=0.3, min=3.4),
+    dict(say="Nobody knows who he is.", title="WHO IS HE?", scene=e11, sfx=[("hiss", 0.2, 0.5)], tension=2, min=2.6),
+    dict(say=f"He left one note. At 250 {FOL}... we see his face.", title="250 = WE SEE HIS FACE", scene=e8,
+         sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.4),
+    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go.", title=f"{SUBS} / 250", scene=with_stranger(s4), tension=2, min=3.0),
+    dict(say=f"{FOLLOW} to get your house... and to see who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS", scene=with_stranger(s_end),
+         sfx=[("whoosh", 0.3, 0.6)], tension=1, post=1.2, min=3.6),
 ]
-if NEXT and NEXT['followers'] == 250:
-    beats.append(dict(say="At 250, the whole town changes... and we see his face!", title="250 = EVERYTHING CHANGES",
-                      scene=e8, sfx=[("scratch", 0.2, 0.5)], tension=2, min=3.0))
-    beats.append(dict(say=f"{250 - SUBS} to go! {FOLLOW} and get your house!", title=f"{250 - SUBS} TO GO · {FOLLOW.upper()}!",
-                      scene=with_stranger(s5), sfx=[("whoosh", 0.3, 0.6)], tension=1, post=1.0, min=2.6))
-else:
-    beats.append(dict(say=f"{FOLLOW} and get your house!", title=f"{FOLLOW.upper()} = YOUR HOUSE",
-                      scene=with_stranger(s5), sfx=[("whoosh", 0.3, 0.6)], tension=1, post=1.0, min=2.4))
+if SUBS >= 250:
+    raise SystemExit("250 reached: the stranger reveal is a milestone video, not this script")
 
 STORY = dict(D.STORY, slug=f"henry_video_{TODAY['date']}", tag="STICKY TOWN", population=PEOPLE, beats=beats,
-             voices={'n': os.environ.get('HENRY_VOICE', 'am_puck')}, speed=float(os.environ.get('HENRY_SPEED', '1.15')),
-             pitch=float(os.environ.get('HENRY_PITCH', '1.25')))
+             voices={'n': os.environ.get('HENRY_VOICE', 'af_heart')}, speed=float(os.environ.get('HENRY_SPEED', '1.0')))
