@@ -16,12 +16,13 @@ def kokoro():
         _kok = Kokoro('/tmp/ss/models/kokoro.onnx', '/tmp/ss/models/voices.bin')
     return _kok
 
-def tts(text, voice, speed):
-    key = hashlib.md5(f"{voice}|{speed}|{text}".encode()).hexdigest()
+def tts(text, voice, speed, pitch=1.0):
+    # pitch > 1: higher, younger voice. Generated slower by `pitch`, then time-compressed by `pitch`, so tempo stays `speed`.
+    key = hashlib.md5((f"{voice}|{speed}|{text}" + (f"|p{pitch}" if pitch != 1.0 else "")).encode()).hexdigest()
     p = f"{CACHE}/{key}.npy"
     if os.path.exists(p):
         return np.load(p)
-    s, sr = kokoro().create(text, voice=voice, speed=speed, lang='en-us')
+    s, sr = kokoro().create(text, voice=voice, speed=speed / pitch, lang='en-us')
     s = np.asarray(s, dtype=np.float64)
     # trim silence
     thr = 0.01 * np.max(np.abs(s))
@@ -29,8 +30,8 @@ def tts(text, voice, speed):
     if len(nz): s = s[max(0, nz[0] - 600): nz[-1] + 1200]
     # resample to 48k
     x = np.arange(len(s)) / sr
-    xn = np.arange(int(len(s) / sr * SR)) / SR
-    y = np.interp(xn, x, s)
+    xn = np.arange(int(len(s) / sr * SR / pitch)) / SR
+    y = np.interp(xn * pitch, x, s)
     np.save(p, y)
     return y
 
@@ -54,7 +55,7 @@ def build(story, out_path, preview_frames=None):
             sp = speed * (story.get('vspeed', {}).get(vk, 1.0))
             spoken = txt
             for k_, v_ in story.get('pron', {}).items(): spoken = spoken.replace(k_, v_)
-            y = tts(spoken, v, sp)
+            y = tts(spoken, v, sp, story.get('vpitch', {}).get(vk, story.get('pitch', 1.0)))
             vol = story.get('vgain', {}).get(vk, 1.0)
             narr_segments.append((cur, y * vol))
             d = len(y) / SR
