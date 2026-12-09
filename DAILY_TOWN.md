@@ -10,7 +10,9 @@ separate task (Mon + Thu, 17:00, YouTube only).
 | YouTube | `state/town3d.json` (baseline 7) | Windsor `youtube` `subscriber_count` (force_refresh); fallback Metricool `YTEV01` | Windsor `youtube` comments (`comment_author`, `comment_text`, `comment_published_at`) | `town3d_dayN.mp4`, `town_story_<name>.mp4` | 13:00 growth, 21:00 story — provider youtube only |
 | Instagram | `state/town3d_ig.json` (baseline 0) | Live number on instagram.com/stickystory8008 via Claude in Chrome (fallback Metricool `IGEV01`, lags ~1 day) | Reel comments read in Chrome (`/p/<code>/` page text), read-only | `town3d_ig_dayN.mp4`, `town_story_ig_<name>.mp4` | 13:30 growth, 21:30 story — provider instagram only |
 
-YouTube playlists: growth → `PLSWL8NASLy1A`, stories → `PLAhNFetTKVZA`.
+YouTube playlists (add every new upload to exactly one, via Windsor `add_video_to_playlist`, account 126698):
+Henry / Sticky Town growth, milestones, stranger, Henry race → `PLSWL8NASLy1A`; resident stories → `PLAhNFetTKVZA`;
+facts (09:00) → `PLDEdCLDg-9-s`; the series (17:00, all series, oldest first) → `PLDBsw2rlGz44` (created 2026-12-09).
 
 ## Steps (run them for YouTube first, then for Instagram, with that platform's state file)
 1. **Count.** residents = followers − baseline, never below 0. Never invent numbers.
