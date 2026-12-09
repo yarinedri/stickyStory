@@ -39,26 +39,43 @@ vec2 opU(vec2 a, vec2 b){ return a.x<b.x?a:b; }
 float roofSD(vec3 q){ float w=1.5, hh=1.15; float L=sqrt(w*w+hh*hh);
   float s=(abs(q.x)*hh + q.y*w - w*hh)/L; return max(max(s,-q.y), abs(q.z)-1.25); }
 
+float sdRC(vec3 p, vec3 a, vec3 b, float r1, float r2){
+  vec3 ba=b-a; float l2=dot(ba,ba); float rr=r1-r2; float a2=l2-rr*rr; float il2=1./l2;
+  vec3 pa=p-a; float y=dot(pa,ba); float z=y-l2; vec3 xv=pa*l2-ba*y; float x2=dot(xv,xv);
+  float y2=y*y*l2; float z2=z*z*l2; float kk=sign(rr)*rr*rr*x2;
+  if(sign(z)*a2*z2>kk) return sqrt(x2+z2)*il2-r2;
+  if(sign(y)*a2*y2<kk) return sqrt(x2+y2)*il2-r1;
+  return (sqrt(x2*a2*il2)+y*rr)*il2-r1;
+}
 vec2 figure(vec3 p, vec3 J[14], float vis, float bodyMat, bool cap){
   if(vis<0.5) return vec2(1e9,0.);
   float bb=length(p-J[2])-1.5;
   if(bb>0.4) return vec2(bb,0.);
-  float r=0.075;
-  float d=sdCap(p,J[2],J[1],r*1.15);
-  d=smin(d,sdCap(p,J[1],J[3],r),0.05); d=smin(d,sdCap(p,J[1],J[6],r),0.05);
-  d=smin(d,sdCap(p,J[3],J[4],r),0.04); d=smin(d,sdCap(p,J[4],J[5],r),0.04);
-  d=smin(d,sdCap(p,J[6],J[7],r),0.04); d=smin(d,sdCap(p,J[7],J[8],r),0.04);
-  d=smin(d,sdCap(p,J[2],J[9],r*1.05),0.05); d=smin(d,sdCap(p,J[9],J[10],r),0.04);
-  d=smin(d,sdCap(p,J[2],J[11],r*1.05),0.05); d=smin(d,sdCap(p,J[11],J[12],r),0.04);
-  d=min(d,length(p-J[5])-0.095); d=min(d,length(p-J[8])-0.095);
-  d=min(d,length(p-J[10]-vec3(0.,0.03,0.))-0.1); d=min(d,length(p-J[12]-vec3(0.,0.03,0.))-0.1);
-  vec2 res=vec2(d,bodyMat);
+  // v2 body: chest, tapered limbs, hands, shoes; townsfolk (bodyMat >= 80) get skin, pants, shoes and hair
+  float k=length(J[1]-J[2])/0.74;                      // figure scale (kids are smaller)
+  bool folk=bodyMat>79.5;
+  float km=folk?bodyMat+1.:bodyMat, pm=folk?100.:bodyMat, sm=folk?101.:(bodyMat>15.5?bodyMat:70.);
+  vec3 fwf=normalize(vec3(J[13].x,0.,J[13].z)+vec3(1e-4,0.,0.));
+  float dT=sdRC(p, J[2]+(J[1]-J[2])*0.02, mix(J[2],J[1],0.8), 0.15*k, 0.19*k);
+  float dA=min(sdRC(p,J[3],J[4],0.075*k,0.062*k), sdRC(p,J[6],J[7],0.075*k,0.062*k));
+  float dF=min(sdRC(p,J[4],J[5],0.06*k,0.048*k), sdRC(p,J[7],J[8],0.06*k,0.048*k));
+  float dH=min(length(p-J[5]), length(p-J[8]))-0.066*k;
+  float dL=min(sdRC(p,J[2],J[9],0.1*k,0.075*k), sdRC(p,J[2],J[11],0.1*k,0.075*k));
+  dL=min(dL, min(sdRC(p,J[9],J[10],0.075*k,0.06*k), sdRC(p,J[11],J[12],0.075*k,0.06*k)));
+  float dS=min(sdCap(p,J[10]-fwf*0.05*k+vec3(0.,0.02,0.),J[10]+fwf*0.13*k+vec3(0.,0.01,0.),0.068*k),
+               sdCap(p,J[12]-fwf*0.05*k+vec3(0.,0.02,0.),J[12]+fwf*0.13*k+vec3(0.,0.01,0.),0.068*k));
+  float dN=sdCap(p,J[1],mix(J[1],J[0],0.5),0.062*k);
+  vec2 res=vec2(smin(dT,dA,0.06*k),bodyMat);
+  res=opU(res,vec2(dF,folk?km:bodyMat)); res=opU(res,vec2(dH,km)); res=opU(res,vec2(dN,km));
+  res=opU(res,vec2(dL,pm)); res=opU(res,vec2(dS,sm));
   vec3 hp=J[0]; vec3 fw=J[13];
   vec3 side=normalize(cross(vec3(0.,1.,0.),fw));
-  res=opU(res, vec2(length(p-hp)-0.29, bodyMat+1.));
-  vec3 e1=hp+fw*0.255+side*0.1+vec3(0.,0.04,0.);
-  vec3 e2=hp+fw*0.255-side*0.1+vec3(0.,0.04,0.);
-  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052, (bodyMat>15.5 && bodyMat<17.5 && bDark>0.5)?18.:9.));
+  res=opU(res, vec2(length(p-hp)-0.29*k, folk?km:bodyMat+1.));
+  if(folk){ float hr=max(length(p-hp-vec3(0.,0.03,0.)-fw*(-0.03))-0.305*k, -(p.y-(hp.y+0.03*k)));
+    res=opU(res, vec2(hr, 102.)); }
+  vec3 e1=hp+(fw*0.255+side*0.1+vec3(0.,0.04,0.))*k;
+  vec3 e2=hp+(fw*0.255-side*0.1+vec3(0.,0.04,0.))*k;
+  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052*k, (bodyMat>15.5 && bodyMat<17.5 && bDark>0.5)?18.:9.));
   if(cap){
     float cd=max(length(p-hp)-0.315, -(p.y-(hp.y+0.07)));
     vec3 q=p-(hp+fw*0.25+vec3(0.,0.08,0.));
@@ -305,10 +322,14 @@ vec3 sky(vec3 rd){
 vec3 albedo(float m, vec3 p, out float sp){
   sp=0.;
   if(m>79.5){
-    if(m<91.5){ float k=floor((m-80.+0.25)*0.5); if(mod(floor(m+0.5),2.)>0.5){ sp=0.45; return vec3(0.96,0.95,0.93); }
+    if(m<91.5){ float k=floor((m-80.+0.25)*0.5); if(mod(floor(m+0.5),2.)>0.5){ vec3 sk[6]=vec3[6](vec3(0.96,0.8,0.66),vec3(0.55,0.36,0.24),vec3(0.86,0.66,0.5),vec3(0.98,0.85,0.72),vec3(0.42,0.27,0.18),vec3(0.8,0.6,0.45));
+        sp=0.3; return sk[int(k)]; }
       vec3 pal[6]=vec3[6](vec3(0.9,0.28,0.24),vec3(0.24,0.5,0.92),vec3(0.3,0.76,0.36),vec3(0.98,0.72,0.14),vec3(0.66,0.36,0.88),vec3(0.98,0.52,0.72));
       sp=0.25; return pal[int(k)]; }
     if(m<97.5){ vec3 cp[4]=vec3[4](vec3(0.86,0.12,0.1),vec3(0.12,0.36,0.88),vec3(0.98,0.78,0.1),vec3(0.94,0.94,0.94)); sp=0.8; return cp[int(m-94.+0.5)]; }
+    if(m>101.5) return vec3(0.16,0.1,0.06);
+    if(m>100.5){ sp=0.4; return vec3(0.1,0.1,0.11); }
+    if(m>99.5) return vec3(0.17,0.24,0.42)*(0.9+0.15*noise(p.xy*30.));
     return vec3(0.64,0.42,0.22);
   }
   if(m>59.5){

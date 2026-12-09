@@ -1,4 +1,5 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6 (2026-12-09): nicer 3D people (shader), animated 'write your name in the comments' box at the end.
 # v5 (2026-12-09): the town is alive (townsfolk, a dog, kids at school, park, cars), quick cuts between places,
 # young male voice (am_puck), excited delivery.
 # v4 (2026-12-09): one clear story: 1 follower = 1 house -> a stranger moved in -> at 250 we see his face -> follow.
@@ -10,6 +11,7 @@
 # Only 250 matters for the stranger: he is unmasked at 250, nothing happens before.
 # Run: STICKY_STATE=../state/town3d.json python town3d.py town3d_henry out.mp4 [frame list]
 import os, math
+import engine as E
 import town3d_daily as D
 from town3d_daily import s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
 from town_life import alive, cut, PARK, SCHOOL
@@ -62,6 +64,29 @@ def s_school(bt, d, tt):     # kids running in front of the school
     return base(v3((SCHOOL[0] + 7.0, 3.0, SCHOOL[1] + 15.0), (SCHOOL[0] + 3.0, 4.0, SCHOOL[1] + 14.0), u),
                 (SCHOOL[0], 1.6, SCHOOL[1] + 4.0))
 
+def comment_box(c, sc, bt, tt):
+    """A comment box slides up, 'Your name' is typed in, then the house gets the name."""
+    u = E.ease_out_back(min(1, bt / 0.45))
+    y = 1330 + (1 - u) * 500
+    E.rrect(c, 90, y - 95, 900, 190, 34); E.src(c, (1, 1, 1, 0.97)); c.fill()
+    E.circle(c, 180, y, 48, "#e67e22"); E.text(c, "?", 180, y + 2, 56, "#ffffff")
+    E.text(c, "Add a comment...", 255, y - 48, 34, "#8a8a8a", anchor="l")
+    txt = "My name is ______"
+    n = int(max(0, bt - 0.6) * 14)
+    shown = txt[:n]
+    E.text(c, shown + ("|" if int(tt * 3) % 2 == 0 else ""), 255, y + 18, 54, "#111111", anchor="l")
+    if bt > 0.6 + len(txt) / 14 + 0.2:          # posted: "+1 house with your name"
+        v = E.ease_out_back(min(1, (bt - (0.6 + len(txt) / 14 + 0.2)) / 0.4))
+        c.save(); c.translate(540, y - 230); c.scale(v, v)
+        E.rrect(c, -300, -60, 600, 120, 60); E.src(c, "#27ae60"); c.fill()
+        E.text(c, "YOUR NAME ON A HOUSE!", 0, 4, 44, "#ffffff")
+        c.restore()
+
+def with_comment(scene):
+    def f(bt, d, tt):
+        s = scene(bt, d, tt); s['overlay'] = comment_box; return s
+    return f
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -82,7 +107,10 @@ beats = [
          tension=2, min=2.6),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
          scene=cut(alive(with_stranger(s_street), 'street'), alive(with_stranger(s_end), 'street', 'park')),
-         sfx=[("whoosh", 0.3, 0.6)], tension=1, post=1.2, min=3.6),
+         sfx=[("whoosh", 0.3, 0.6)], tension=1, min=3.4),
+    dict(say="Then write your name in the comments, and we'll put it on your house!", title="WRITE YOUR NAME IN THE COMMENTS",
+         scene=with_comment(alive(s_houses, 'street', 'park')), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5)],
+         tension=1, post=1.4, min=4.2),
 ]
 if SUBS >= 250:
     raise SystemExit("250 reached: the stranger reveal is a milestone video, not this script")
