@@ -1,18 +1,19 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
-# Reuses the scenes of town3d_daily (the newest Henry episode) and reads state/town3d.json (newest row of days).
+# v2 (2026-12-09): hook first ("every follower = a house"), the hooded stranger is the main tension,
+# "at 250 the whole town changes", smoother voice (slower Kokoro, am_michael instead of fast am_fenrir).
+# Only 250 matters for the stranger: he is unmasked at 250, nothing happens before.
 # Run: STICKY_STATE=../state/town3d.json python town3d.py town3d_henry out.mp4 [frame list]
 import os
 import town3d_daily as D
-from town3d_daily import (s1, s2, s3, s4, s5, base, henry, henry_tag, ghosts_all, name_labels,
-                          MID_CAM, MID_TGT, RES_LOTS, RES, GHOSTS, FAR, STATE, TODAY)
+from town3d_daily import s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
+from town3d_day_stranger import with_stranger, e7, e8, e11, FOL, FOLLOW
 
 SUBS = TODAY['subscribers']
 PEOPLE = TODAY['residents']                     # houses on screen = people in Sticky Town
 GOALS = STATE['goals']
 BUILT = [g for g in GOALS if SUBS >= g['followers']]
 NEXT = next((g for g in GOALS if SUBS < g['followers']), None)
-
-def a_an(w): return ("an " if w[0].lower() in "aeiou" else "a ") + w
+FOL1 = FOL[:-1]                                  # subscriber / follower
 
 def say_list(items):
     if len(items) == 1: return items[0]
@@ -22,7 +23,8 @@ def built_labels():
     out = []
     for g in GHOSTS:
         if any(b['name'] == g['kind'] for b in BUILT):
-            out.append(((g['x'], (8.5 if g['kind'] == 'school' else 5.5) if g['kind'] in D.BUILD else g['ly'] * g['sc'], g['z']), f"{g['kind'].upper()}: BUILT!", dict(bg="#27ae60", size=32, s=2.0)))
+            out.append(((g['x'], (8.5 if g['kind'] == 'school' else 5.5) if g['kind'] in D.BUILD else g['ly'] * g['sc'], g['z']),
+                        f"{g['kind'].upper()}: BUILT!", dict(bg="#27ae60", size=32, s=2.0)))
     return out
 
 def s_houses(bt, d, tt):     # all houses + every name, built buildings highlighted
@@ -31,40 +33,36 @@ def s_houses(bt, d, tt):     # all houses + every name, built buildings highligh
     for g in gh:
         if any(b['name'] == g['kind'] for b in BUILT): g['a'] = 1.0
     return base(MID_CAM, MID_TGT, A=henry('cheer', tt), hs=hs, gh=gh,
-                labels=name_labels() + built_labels() + [henry_tag(s=1.6)], fog=FAR)
-
-def s_story(bt, d, tt):      # "one random follower gets their own story": names light up one by one
-    hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
-    gh, _ = ghosts_all(alpha=0.35, labels=False)
-    labs = name_labels(a=0.55)
-    if labs:
-        k = int(bt * 5) % len(labs) if bt < d * 0.7 else (len(labs) - 1) // 2
-        P, txt, st = labs[k]
-        labs[k] = (P, txt, dict(st, bg="#e67e22", s=2.1, a=1.0))
-    return base(MID_CAM, MID_TGT, A=henry('wave', tt), hs=hs, gh=gh, labels=labs + [henry_tag(s=1.6)], fog=FAR)
+                labels=[l for l in name_labels() if l[1].strip() != '?'] + built_labels() + [henry_tag(s=1.6)], fog=FAR)
 
 people_word = "person" if PEOPLE == 1 else "people"
-houses_word = "house" if PEOPLE == 1 else "houses"
-line3 = f"That means {PEOPLE} new {houses_word}!"
-if BUILT:
-    line3 += f" And the town already has {say_list([a_an(b['label'].lower()) for b in BUILT])}!"
+built_names = [b['label'].lower() for b in BUILT]
+if built_names:
+    built_line = f"We already built the {say_list(built_names)}!"
+    built_title = " + ".join(b['label'] for b in BUILT) + ": BUILT!"
+else:
+    built_line, built_title = "Every house makes the town bigger.", "THE TOWN IS GROWING"
 
 beats = [
-    dict(say="Hi! This is Henry, and this is Sticky Town.", title="THIS IS HENRY", scene=s1,
-         sfx=[("pop", 0.1, 0.4)], tension=0, min=2.2),
-    dict(say=f"Right now, Sticky Town has {PEOPLE} {people_word}.", title=f"POPULATION: {PEOPLE}", scene=s2,
-         sfx=[("whoosh", 0.0, 0.6), ("pop", 2.0, 0.5)], tension=1, min=3.0),
-    dict(say=line3, title=f"{PEOPLE} NEW {houses_word.upper()}", scene=s_houses, sfx=[("ding", 0.2, 0.5)], tension=1, min=2.4),
-    dict(say="Every new follower gets a house here in Sticky Town.", title="1 FOLLOWER = 1 HOUSE", scene=s3,
+    # hook: the rule of the town, in the first two seconds
+    dict(say=f"Every new {FOL1} gets a house in this town.", title=f"1 {FOL1.upper()} = 1 HOUSE", scene=s2,
+         sfx=[("whoosh", 0.0, 0.6), ("pop", 1.2, 0.5)], tension=1, min=2.4),
+    dict(say=f"Right now, {PEOPLE} {people_word} live in Sticky Town.", title=f"POPULATION: {PEOPLE}", scene=s_houses,
          sfx=[("pop", 0.3, 0.4)], tension=1, min=2.6),
-    dict(say="And once a day, one random follower is picked to get their own story on our page.",
-         title="DAILY STORY: YOU?", scene=s_story, sfx=[("ding", 0.3, 0.5)], tension=1, drop=True, min=3.6),
-    dict(say="Help Henry grow the town!", title="HELP HENRY GROW THE TOWN", scene=s1, tension=1, min=1.8),
+    dict(say=built_line, title=built_title, scene=with_stranger(s_houses), sfx=[("ding", 0.2, 0.5)], tension=1, min=2.4),
+    # the stranger
+    dict(say="But someone else moved in too.", title="WHO IS HE?", scene=e7, sfx=[("heartbeat", 0.0, 0.7)], tension=2, min=2.6),
+    dict(say="No name. No face. He's just waiting.", title="NO NAME. NO FACE.", scene=e11, sfx=[("hiss", 0.2, 0.5)], tension=2, min=3.0),
 ]
-if NEXT:
-    beats.append(dict(say=f"Right now, we're working on the {NEXT['label'].lower()}, which needs {NEXT['followers']:,} followers. Can we make it?",
-                      title=f"NEXT: {NEXT['label']} · {NEXT['followers']:,}", scene=s4, tension=2, min=3.8))
-beats.append(dict(say="Follow, and write your name in the comments to find out!", title="FOLLOW + COMMENT YOUR NAME",
-                  scene=s5, sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.2))
+if NEXT and NEXT['followers'] == 250:
+    beats.append(dict(say=f"At 250 {FOL}, the whole town changes... and we finally see his face.",
+                      title="250 = EVERYTHING CHANGES", scene=e8, sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.2))
+    beats.append(dict(say=f"Only {250 - SUBS} to go.", title=f"{250 - SUBS} TO GO", scene=with_stranger(s4), tension=2, min=1.8))
+elif NEXT:
+    beats.append(dict(say=f"Next, the {NEXT['label'].lower()} at {NEXT['followers']:,} {FOL}. Only {NEXT['followers'] - SUBS} to go.",
+                      title=f"NEXT: {NEXT['label']} · {NEXT['followers']:,}", scene=with_stranger(s4), tension=2, min=3.6))
+beats.append(dict(say=f"{FOLLOW} to get your house, and comment your name to move in!", title=f"{FOLLOW.upper()} = YOUR HOUSE",
+                  scene=with_stranger(s5), sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.2))
 
-STORY = dict(D.STORY, slug=f"henry_video_{TODAY['date']}", tag="STICKY TOWN", population=PEOPLE, beats=beats)
+STORY = dict(D.STORY, slug=f"henry_video_{TODAY['date']}", tag="STICKY TOWN", population=PEOPLE, beats=beats,
+             voices={'n': os.environ.get('HENRY_VOICE', 'am_michael')}, speed=float(os.environ.get('HENRY_SPEED', '1.05')))

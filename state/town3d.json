@@ -165,8 +165,8 @@
     {
       "day": 11,
       "date": "2026-12-09",
-      "subscribers": 92,
-      "residents": 85,
+      "subscribers": 101,
+      "residents": 94,
       "new_named": [
         "ceyarovandijck2161",
         "LFAFirefly",
@@ -175,7 +175,7 @@
         "TANKDELL-r2e"
       ],
       "video": "town3d_day11.mp4",
-      "source": "Metricool YTEV01 (newest non-null, 2026-12-08 = 92); Windsor subscriber_count returned no rows (cache only), comments read from Windsor",
+      "source": "Metricool YTEV01 (newest non-null, 2026-12-08 = 92); Windsor subscriber_count returned no rows (cache only), comments read from Windsor; updated same day to 101 from YouTube Studio dashboard (read in Chrome 2026-12-09 afternoon), 9 new unnamed residents",
       "story": "town_story_jack.mp4"
     }
   ],
@@ -785,6 +785,60 @@
     },
     {
       "id": 84,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 85,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 86,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 87,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 88,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 89,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 90,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 91,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 92,
+      "name": null,
+      "joined_day": 11,
+      "story_told": false
+    },
+    {
+      "id": 93,
       "name": null,
       "joined_day": 11,
       "story_told": false
