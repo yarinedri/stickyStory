@@ -14,6 +14,9 @@ uniform vec2 res; uniform float time;
 uniform vec3 camPos; uniform vec3 camTgt; uniform float fl;
 uniform vec3 JA[14]; uniform vec3 JB[14];
 uniform float visA; uniform float visB;
+uniform vec3 JC[84]; uniform vec4 crowdI[6];        // townsfolk: 6 extra stickmen (x: visible, y: colour 0-5)
+uniform vec4 cars[8]; uniform int nCar;             // x, z, heading, colour 0-3
+uniform vec4 dogs[4]; uniform int nDog;             // x, z, heading, walk phase
 uniform vec4 houses[384]; uniform int nH;
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
@@ -55,7 +58,7 @@ vec2 figure(vec3 p, vec3 J[14], float vis, float bodyMat, bool cap){
   res=opU(res, vec2(length(p-hp)-0.29, bodyMat+1.));
   vec3 e1=hp+fw*0.255+side*0.1+vec3(0.,0.04,0.);
   vec3 e2=hp+fw*0.255-side*0.1+vec3(0.,0.04,0.);
-  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052, (bodyMat>15.5 && bDark>0.5)?18.:9.));
+  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052, (bodyMat>15.5 && bodyMat<17.5 && bDark>0.5)?18.:9.));
   if(cap){
     float cd=max(length(p-hp)-0.315, -(p.y-(hp.y+0.07)));
     vec3 q=p-(hp+fw*0.25+vec3(0.,0.08,0.));
@@ -240,6 +243,32 @@ vec2 school(vec3 p){
   r=opU(r,miniTree(q-vec3(-4.0,0.,1.6),0.75));
   return r;
 }
+float sdBox3(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.); }
+vec2 car(vec3 p, vec4 c){
+  vec3 q=p-vec3(c.x,0.,c.y); float bb=length(q)-2.6; if(bb>0.4) return vec2(bb,0.);
+  float s=sin(c.z), co=cos(c.z); q.xz=mat2(co,s,-s,co)*q.xz;
+  vec2 r=vec2(sdBox3(q-vec3(0.,0.6,0.),vec3(0.72,0.26,1.6))-0.12, 94.+c.w);
+  r=opU(r,vec2(sdBox3(q-vec3(0.,1.05,-0.15),vec3(0.6,0.24,0.8))-0.1, 62.));
+  vec3 wq=vec3(abs(q.x)-0.8,q.y-0.36,abs(q.z)-1.05);
+  r=opU(r,vec2(max(length(wq.yz)-0.34,abs(wq.x)-0.13), 70.));
+  return r;
+}
+vec2 dog(vec3 p, vec4 g){
+  vec3 q=p-vec3(g.x,0.,g.y); float bb=length(q)-1.1; if(bb>0.4) return vec2(bb,0.);
+  float s=sin(g.z), co=cos(g.z); q.xz=mat2(co,s,-s,co)*q.xz;
+  float sw=0.13*sin(g.w);
+  float d=sdCap(q,vec3(0.,0.42,-0.26),vec3(0.,0.45,0.24),0.13);
+  d=smin(d,length(q-vec3(0.,0.64,0.36))-0.13,0.06);
+  d=min(d,sdCap(q,vec3(0.,0.61,0.42),vec3(0.,0.57,0.54),0.06));
+  d=min(d,sdCap(q,vec3(0.09,0.38,0.2),vec3(0.09,0.,0.2+sw),0.04));
+  d=min(d,sdCap(q,vec3(-0.09,0.38,0.2),vec3(-0.09,0.,0.2-sw),0.04));
+  d=min(d,sdCap(q,vec3(0.09,0.38,-0.22),vec3(0.09,0.,-0.22-sw),0.04));
+  d=min(d,sdCap(q,vec3(-0.09,0.38,-0.22),vec3(-0.09,0.,-0.22+sw),0.04));
+  d=min(d,sdCap(q,vec3(0.,0.5,-0.32),vec3(0.12*sin(g.w*2.),0.72,-0.46),0.03));
+  d=min(d,sdCap(q,vec3(0.07,0.72,0.34),vec3(0.11,0.6,0.28),0.035));
+  d=min(d,sdCap(q,vec3(-0.07,0.72,0.34),vec3(-0.11,0.6,0.28),0.035));
+  return vec2(d,99.);
+}
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.);
   r=opU(r, trees(p));
@@ -249,6 +278,12 @@ vec2 map(vec3 p){
   r=opU(r, school(p));
   r=opU(r, figure(p,JA,visA,6.,true));
   r=opU(r, figure(p,JB,visB,16.,false));
+  for(int k=0;k<6;k++){ if(crowdI[k].x<0.5) continue;
+    float cb=length(p-JC[k*14+2])-1.6; if(cb>0.4){ r=opU(r,vec2(cb,0.)); continue; }
+    vec3 J[14]; for(int j=0;j<14;j++) J[j]=JC[k*14+j];
+    r=opU(r, figure(p,J,1.,80.+2.*crowdI[k].y,false)); }
+  for(int i=0;i<8;i++){ if(i>=nCar) break; r=opU(r,car(p,cars[i])); }
+  for(int i=0;i<4;i++){ if(i>=nDog) break; r=opU(r,dog(p,dogs[i])); }
   return r;
 }
 vec3 nrm(vec3 p){ const vec2 k=vec2(1.,-1.); float e=0.0015;
@@ -269,6 +304,13 @@ vec3 sky(vec3 rd){
 }
 vec3 albedo(float m, vec3 p, out float sp){
   sp=0.;
+  if(m>79.5){
+    if(m<91.5){ float k=floor((m-80.+0.25)*0.5); if(mod(floor(m+0.5),2.)>0.5){ sp=0.45; return vec3(0.96,0.95,0.93); }
+      vec3 pal[6]=vec3[6](vec3(0.9,0.28,0.24),vec3(0.24,0.5,0.92),vec3(0.3,0.76,0.36),vec3(0.98,0.72,0.14),vec3(0.66,0.36,0.88),vec3(0.98,0.52,0.72));
+      sp=0.25; return pal[int(k)]; }
+    if(m<97.5){ vec3 cp[4]=vec3[4](vec3(0.86,0.12,0.1),vec3(0.12,0.36,0.88),vec3(0.98,0.78,0.1),vec3(0.94,0.94,0.94)); sp=0.8; return cp[int(m-94.+0.5)]; }
+    return vec3(0.64,0.42,0.22);
+  }
   if(m>59.5){
     if(m<60.5){ vec2 bp=vec2((p.x+p.z)*4.,p.y*8.); bp.x+=0.5*mod(floor(bp.y),2.);
       vec3 bc=vec3(0.74,0.28,0.2)*(0.85+0.25*hash(floor(bp)));
@@ -426,6 +468,16 @@ class GL:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
         hs = sc.get('houses', [])[:384]
         self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (384 - len(hs)))
+        cr = sc.get('crowd', [])[:6]
+        jc = []; ci = []
+        for k in range(6):
+            if k < len(cr): jc += [tuple(map(float, x)) for x in cr[k][0]]; ci.append((1.0, float(cr[k][1]), 0.0, 0.0))
+            else: jc += [(0.0, -50.0, 0.0)] * 14; ci.append((0.0, 0.0, 0.0, 0.0))
+        self.set('JC', jc); self.set('crowdI', ci)
+        cs = sc.get('cars', [])[:8]
+        self.set('nCar', len(cs)); self.set('cars', [tuple(map(float, x)) for x in cs] + [(0.0, 0.0, 0.0, 0.0)] * (8 - len(cs)))
+        ds = sc.get('dogs', [])[:4]
+        self.set('nDog', len(ds)); self.set('dogs', [tuple(map(float, x)) for x in ds] + [(0.0, 0.0, 0.0, 0.0)] * (4 - len(ds)))
         ls = sc.get('lots', [])[:16]
         self.set('nL', len(ls)); self.set('lots', [tuple(map(float, l)) for l in ls] + [(0.0, 0.0, 0.0, 0.0)] * (16 - len(ls)))
         self.fbo.use(); self.fbo.clear()
