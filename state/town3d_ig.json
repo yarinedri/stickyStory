@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-08T10:00:00+02:00",
+  "last_comment_checked": "2026-12-10T09:45:00+02:00",
   "days": [
     {
       "day": 3,
@@ -222,6 +222,15 @@
       "video": "town3d_ig_day11.mp4",
       "source": "Metricool IGEV01 fallback (newest non-null 2026-12-08 = 203); Claude in Chrome not connected, comments not read, last_comment_checked unchanged",
       "story": "town_story_ig_sophia.mp4"
+    },
+    {
+      "day": 12,
+      "date": "2026-12-10",
+      "subscribers": 201,
+      "residents": 201,
+      "new_named": [],
+      "video": "town3d_ig_day12.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-10 ~09:45; comments read on 8 recent reels, no new house requests (hidden comments on DgsRuzqpTm0 not opened)"
     }
   ],
   "residents": [
@@ -1735,18 +1744,6 @@
     },
     {
       "id": 200,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 201,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 202,
       "name": null,
       "joined_day": 9,
       "story_told": false

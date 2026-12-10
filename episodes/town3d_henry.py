@@ -1,4 +1,5 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.1 (2026-12-10): daily spice - the first frame's title teases the stranger ("WHO MOVED IN?") instead of "STICKY TOWN".
 # v6 (2026-12-09): nicer 3D people (shader), animated 'write your name in the comments' box at the end.
 # v5 (2026-12-09): the town is alive (townsfolk, a dog, kids at school, park, cars), quick cuts between places,
 # young male voice (am_puck), excited delivery.
@@ -92,7 +93,7 @@ PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
 
 beats = [
-    dict(say="Welcome to Sticky Town!", title="STICKY TOWN", scene=s1, sfx=[("pop", 0.1, 0.4)], tension=1, min=1.8),
+    dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=s1, sfx=[("pop", 0.1, 0.4)], tension=1, min=1.8),
     dict(say=f"Here, every new {FOL1} gets their own house!", title=f"1 {FOL1.upper()} = 1 HOUSE",
          scene=cut(STREET, PARKS), sfx=[("whoosh", 0.0, 0.5)], tension=1, min=3.0),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
