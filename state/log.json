@@ -91,6 +91,25 @@
       "platform": "instagram",
       "date": "2026-12-09",
       "note": "NOT scheduled: Claude in Chrome not connected. town3d_ig_day11.mp4 + town_story_ig_sophia.mp4 copied to sticky-ig-upload for manual scheduling 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-10",
+      "file": "henry_video_2026-12-09.mp4",
+      "platform": "youtube",
+      "publish": "2026-12-10T13:00+02:00",
+      "via": "Windsor upload_video",
+      "video_id": "QYeGFSvwmhQ",
+      "title": "Who moved into Sticky Town? 👀 149 to go #shorts"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "youtube",
+      "note": "playlists: jWFVYdrqnWw (day 11) already in growth PLSWL8NASLy1A. Not uploaded (Windsor 1/day): town_story_zayd.mp4"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "instagram",
+      "note": "NOT scheduled: Chrome file_upload refused E:\tmp\\ss\\ig-upload (session not allowed to read it). town3d_ig_day12.mp4 (13:30) + town_story_ig_lowkey.mp4 (21:30, compressed) wait in E:\tmp\\ss\\ig-upload for manual posting"
     }
   ],
   "town": [
@@ -372,6 +391,35 @@
       "growth": "town3d_ig_day11.mp4",
       "story": "town_story_ig_sophia.mp4",
       "note": "Claude in Chrome not connected: count from Metricool IGEV01 fallback (2026-12-08), comments not read, last_comment_checked unchanged"
+    },
+    {
+      "date": "2026-12-10",
+      "day": 12,
+      "platform": "youtube",
+      "growth": "henry_video_2026-12-09.mp4",
+      "story": "town_story_zayd.mp4",
+      "subscribers": 101,
+      "residents": 94,
+      "new_named": [
+        "jeffofficial2810",
+        "ShaxsOfficial-4h7",
+        "julianafreeme7627",
+        "alhanofalgasim",
+        "Catlover-u3t",
+        "MatthiasQuaye-e9d"
+      ],
+      "note": "count Windsor 101 (cache) = Metricool YTEV01 12-09; subs unchanged so the 12-09 Henry v6 video was uploaded"
+    },
+    {
+      "date": "2026-12-10",
+      "day": 12,
+      "platform": "instagram",
+      "growth": "town3d_ig_day12.mp4",
+      "story": "town_story_ig_lowkey.mp4",
+      "subscribers": 201,
+      "residents": 201,
+      "new_named": [],
+      "note": "count read in Chrome ~09:45 (203 -> 201, 2 newest unnamed removed); Henry v6.1 (hook title WHO MOVED IN?)"
     }
   ]
 }
