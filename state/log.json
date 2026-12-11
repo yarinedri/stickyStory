@@ -420,6 +420,31 @@
       "residents": 201,
       "new_named": [],
       "note": "count read in Chrome ~09:45 (203 -> 201, 2 newest unnamed removed); Henry v6.1 (hook title WHO MOVED IN?)"
+    },
+    {
+      "date": "2026-12-11",
+      "day": 13,
+      "platform": "youtube",
+      "growth": "town3d_day13.mp4",
+      "story": "town_story_jonny.mp4",
+      "subscribers": 111,
+      "residents": 104,
+      "new_named": [
+        "jhon_ccb",
+        "Yeliza1221"
+      ],
+      "note": "count Metricool YTEV01 2026-12-10 (Windsor empty); Henry v6.2 countdown progress bar; story not uploaded (Windsor 1 upload/day)"
+    },
+    {
+      "date": "2026-12-11",
+      "day": 13,
+      "platform": "instagram",
+      "growth": "town3d_ig_day13.mp4",
+      "story": "town_story_ig_janani.mp4",
+      "subscribers": 201,
+      "residents": 201,
+      "new_named": [],
+      "note": "count read in Chrome ~09:40 (unchanged); 6 reels checked, no comments; Henry v6.2 countdown progress bar"
     }
   ]
 }

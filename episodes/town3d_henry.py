@@ -1,4 +1,5 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.2 (2026-12-11): daily spice - a progress bar fills up to {SUBS}/250 under the stranger on the countdown line.
 # v6.1 (2026-12-10): daily spice - the first frame's title teases the stranger ("WHO MOVED IN?") instead of "STICKY TOWN".
 # v6 (2026-12-09): nicer 3D people (shader), animated 'write your name in the comments' box at the end.
 # v5 (2026-12-09): the town is alive (townsfolk, a dog, kids at school, park, cars), quick cuts between places,
@@ -83,6 +84,29 @@ def comment_box(c, sc, bt, tt):
         E.text(c, "YOUR NAME ON A HOUSE!", 0, 4, 44, "#ffffff")
         c.restore()
 
+def progress_bar(c, sc, bt, tt):
+    """Countdown bar: fills from 0 to SUBS/250, the empty part glows red toward the 250 face reveal."""
+    u = E.ease_out_back(min(1, bt / 0.35))
+    y = 1560 + (1 - u) * 300
+    x0, w, h = 110, 860, 64
+    E.rrect(c, x0 - 8, y - h / 2 - 8, w + 16, h + 16, 40); E.src(c, (0, 0, 0, 0.55)); c.fill()
+    E.rrect(c, x0, y - h / 2, w, h, 32); E.src(c, (0.75, 0.1, 0.1, 0.55 + 0.25 * math.sin(tt * 6))); c.fill()
+    f = min(1.0, max(0.0, (bt - 0.3) / 1.0)) * SUBS / 250
+    if f > 0.02:
+        E.rrect(c, x0, y - h / 2, w * f, h, 32); E.src(c, "#27ae60"); c.fill()
+    E.text(c, f"{int(round(f * 250))}", x0 + max(60, w * f - 50), y + 2, 40, "#ffffff")
+    E.rrect(c, x0 + w - 300, y - h / 2 - 66, 300, 54, 27); E.src(c, (0.75, 0.1, 0.1, 0.9)); c.fill()
+    E.text(c, "250 = HIS FACE", x0 + w - 150, y - h / 2 - 39, 32, "#ffffff")
+
+def with_bar(scene):
+    def f(bt, d, tt):
+        s = scene(bt, d, tt); prev = s.get('overlay')
+        def ov(c, sc, bt_, tt_):
+            if prev: prev(c, sc, bt_, tt_)
+            progress_bar(c, sc, bt_, tt_)
+        s['overlay'] = ov; return s
+    return f
+
 def with_comment(scene):
     def f(bt, d, tt):
         s = scene(bt, d, tt); s['overlay'] = comment_box; return s
@@ -104,7 +128,7 @@ beats = [
     dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=e11, sfx=[("hiss", 0.2, 0.5)], tension=2, min=2.2),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=e8,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
-    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=alive(with_stranger(s4), 'park'),
+    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s4), 'park')),
          tension=2, min=2.6),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
          scene=cut(alive(with_stranger(s_street), 'street'), alive(with_stranger(s_end), 'street', 'park')),
