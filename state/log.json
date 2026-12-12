@@ -445,6 +445,32 @@
       "residents": 201,
       "new_named": [],
       "note": "count read in Chrome ~09:40 (unchanged); 6 reels checked, no comments; Henry v6.2 countdown progress bar; NOT scheduled: Chrome file_upload refused the file, compressed copies in E:\\tmp\\ss\\ig-upload for manual posting"
+    },
+    {
+      "date": "2026-12-12",
+      "day": 14,
+      "platform": "youtube",
+      "growth": "town3d_day14.mp4",
+      "story": "town_story_amjad.mp4",
+      "subscribers": 126,
+      "residents": 119,
+      "new_named": [
+        "BebeLento",
+        "maengichinzah8788",
+        "VindyaNiroshanie"
+      ],
+      "note": "count Metricool YTEV01 2026-12-12 (Windsor empty); Henry v6.3 townsfolk stare at the stranger; story not uploaded (Windsor 1 upload/day)"
+    },
+    {
+      "date": "2026-12-12",
+      "day": 14,
+      "platform": "instagram",
+      "growth": "town3d_ig_day14.mp4",
+      "story": "town_story_ig_lallaine.mp4",
+      "subscribers": 200,
+      "residents": 200,
+      "new_named": [],
+      "note": "count read in Chrome ~09:40 (201 -> 200, newest unnamed removed); 7 reels checked, no comments; Henry v6.3"
     }
   ]
 }

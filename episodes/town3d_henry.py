@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.3 (2026-12-12): daily spice - the townsfolk gather around the stranger and stare while a dog keeps its distance,
+# then a hard cut to him pointing at the camera (line 'Nobody knows who he is!').
 # v6.2 (2026-12-11): daily spice - a progress bar fills up to {SUBS}/250 under the stranger on the countdown line.
 # v6.1 (2026-12-10): daily spice - the first frame's title teases the stranger ("WHO MOVED IN?") instead of "STICKY TOWN".
 # v6 (2026-12-09): nicer 3D people (shader), animated 'write your name in the comments' box at the end.
@@ -18,7 +20,8 @@ import town3d_daily as D
 from town3d_daily import s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
 from town_life import alive, cut, PARK, SCHOOL
 from town3d_ep1 import v3
-from town3d import ez
+from town3d import ez, stick3d
+from town3d_hype_mystery import SX, SZ
 from town3d_day_stranger import with_stranger, e7, e8, e11, FOL, FOLLOW
 
 SUBS = TODAY['subscribers']
@@ -112,6 +115,18 @@ def with_comment(scene):
         s = scene(bt, d, tt); s['overlay'] = comment_box; return s
     return f
 
+def s_stare(bt, d, tt):      # townsfolk stand in a half circle around the stranger and stare; a kid sneaks a step closer
+    u = ez(bt / d); F = -0.6                     # F = the way the stranger faces
+    s = with_stranger(lambda *_: base(v3((SX - 8.4, 4.6, SZ + 12.6), (SX - 7.0, 3.6, SZ + 10.4), u), (SX, 1.5, SZ)))(bt, d, tt)
+    crowd = []
+    for i, (a, r, pose, size, col) in enumerate(((1.5, 1.9, 'stand', 1.0, 1), (-1.5, 1.9, 'shrug', 1.0, 5), (2.45, 2.4, 'shrug', 1.0, 2),
+                                                 (-2.45, 2.4, 'stand', 1.0, 4), (0.6, 2.9 - 0.6 * u, 'stand', 0.66, 3))):
+        x, z = SX + r * math.sin(F + a), SZ + r * math.cos(F + a)
+        crowd.append((stick3d(x, z, math.atan2(SX - x, SZ - z), pose, tt + i, s=size), col))
+    dx, dz = SX + 2.6 * math.sin(F - 0.6), SZ + 2.6 * math.cos(F - 0.6)
+    s['crowd'] = crowd; s['dogs'] = [(dx, dz, math.atan2(SX - dx, SZ - dz), tt * 3)]
+    return s
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -125,7 +140,8 @@ beats = [
          scene=cut(SCHOOLS, alive(s_houses, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
     dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=e7,
          sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7)], tension=2, pre=0.3, min=3.2),
-    dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=e11, sfx=[("hiss", 0.2, 0.5)], tension=2, min=2.2),
+    dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, e11),
+         sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=e8,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
     dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s4), 'park')),

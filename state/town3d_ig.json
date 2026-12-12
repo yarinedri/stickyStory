@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-11T09:40:00+02:00",
+  "last_comment_checked": "2026-12-12T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -242,6 +242,16 @@
       "video": "town3d_ig_day13.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-11 ~09:40; comments read on 6 recent reels (no comments; hidden comments on DgsRuzqpTm0 not opened), no new house requests",
       "story": "town_story_ig_janani.mp4"
+    },
+    {
+      "day": 14,
+      "date": "2026-12-12",
+      "subscribers": 200,
+      "residents": 200,
+      "new_named": [],
+      "video": "town3d_ig_day14.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-12 ~09:40; comments read on 7 recent reels (no comments), no new house requests",
+      "story": "town_story_ig_lallaine.mp4"
     }
   ],
   "residents": [
@@ -378,7 +388,7 @@
       "id": 14,
       "name": "Lallaine",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "whosz_laine",
       "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
@@ -1749,12 +1759,6 @@
     },
     {
       "id": 199,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 200,
       "name": null,
       "joined_day": 9,
       "story_told": false
