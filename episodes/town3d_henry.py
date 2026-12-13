@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.4 (2026-12-13): daily spice - new stranger shot: the camera hides behind his hood while he watches the sleeping town,
+# then a hard cut to his red eyes (line 'someone strange moved in').
 # v6.3 (2026-12-12): daily spice - the townsfolk gather around the stranger and stare while a dog keeps its distance,
 # then a hard cut to him pointing at the camera (line 'Nobody knows who he is!').
 # v6.2 (2026-12-11): daily spice - a progress bar fills up to {SUBS}/250 under the stranger on the countdown line.
@@ -21,8 +23,8 @@ from town3d_daily import s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, nam
 from town_life import alive, cut, PARK, SCHOOL
 from town3d_ep1 import v3
 from town3d import ez, stick3d
-from town3d_hype_mystery import SX, SZ
-from town3d_day_stranger import with_stranger, e7, e8, e11, FOL, FOLLOW
+from town3d_hype_mystery import SX, SZ, stranger, red_pulse
+from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, FOL, FOLLOW
 
 SUBS = TODAY['subscribers']
 PEOPLE = TODAY['residents']                     # houses on screen = people in Sticky Town
@@ -127,6 +129,13 @@ def s_stare(bt, d, tt):      # townsfolk stand in a half circle around the stran
     s['crowd'] = crowd; s['dogs'] = [(dx, dz, math.atan2(SX - dx, SZ - dz), tt * 3)]
     return s
 
+def s_watch(bt, d, tt):      # night, over the stranger's shoulder: he is silently watching the whole town
+    u = ez(bt / d); F = -0.75                    # toward Henry's house
+    r, side = 5.6 - 1.2 * u, 0.65
+    cam = (SX - r * math.sin(F) + side * math.cos(F), 4.3 - 0.3 * u, SZ - r * math.cos(F) - side * math.sin(F))
+    tgt = (SX + 12 * math.sin(F), 1.2, SZ + 12 * math.cos(F))
+    return sc_(cam, tgt, B=stranger(tt, face=F), crack=7.5, glow=0.8, overlay=red_pulse)
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -138,8 +147,8 @@ beats = [
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
          "Look how big it's getting!", title=f"POPULATION: {PEOPLE}",
          scene=cut(SCHOOLS, alive(s_houses, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
-    dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=e7,
-         sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7)], tension=2, pre=0.3, min=3.2),
+    dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=cut(s_watch, e7),
+         sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7), ("boom", 1.9, 0.5)], tension=2, pre=0.3, min=3.2),
     dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, e11),
          sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=e8,

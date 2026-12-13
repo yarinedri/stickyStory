@@ -221,6 +221,21 @@
       "video": "town3d_day14.mp4",
       "source": "Metricool YTEV01 2026-12-12 = 126; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
       "story": "town_story_amjad.mp4"
+    },
+    {
+      "day": 15,
+      "date": "2026-12-13",
+      "subscribers": 144,
+      "residents": 137,
+      "new_named": [
+        "AmosRanxha",
+        "Sierradotchin",
+        "blazeandhiscatstuff6345",
+        "JensenAshley-n2b"
+      ],
+      "video": "town3d_day15.mp4",
+      "source": "Metricool YTEV01 2026-12-12 = 144; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
+      "story": "town_story_alhanofalgasim.mp4"
     }
   ],
   "residents": [
@@ -557,7 +572,7 @@
       "id": 37,
       "name": "alhanofalgasim",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "named_day": 12,
       "source": "YouTube comment 'Me please' 2026-12-09T12:28:19Z"
     },
@@ -624,27 +639,39 @@
     },
     {
       "id": 45,
-      "name": null,
+      "name": "AmosRanxha",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Amos",
+      "named_day": 15,
+      "source": "YouTube comment 'Amos 👑' 2026-12-12T12:49:29Z"
     },
     {
       "id": 46,
-      "name": null,
+      "name": "Sierradotchin",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Fifi",
+      "named_day": 15,
+      "source": "YouTube comment 'My name is fifi' 2026-12-12T16:55:04Z"
     },
     {
       "id": 47,
-      "name": null,
+      "name": "blazeandhiscatstuff6345",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Blaze",
+      "named_day": 15,
+      "source": "YouTube comment 'My name is Blaze' 2026-12-12T18:26:45Z"
     },
     {
       "id": 48,
-      "name": null,
+      "name": "JensenAshley-n2b",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Jensen",
+      "named_day": 15,
+      "source": "YouTube comment 'Jensen' 2026-12-12T18:30:21Z"
     },
     {
       "id": 49,
@@ -1065,10 +1092,118 @@
       "name": null,
       "joined_day": 14,
       "story_told": false
+    },
+    {
+      "id": 119,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 120,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 121,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 122,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 123,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 124,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 125,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 126,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 127,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 128,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 129,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 130,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 131,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 132,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 133,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 134,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 135,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
+    },
+    {
+      "id": 136,
+      "name": null,
+      "joined_day": 15,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-11T13:03:58Z"
+  "last_comment_checked": "2026-12-12T18:30:21Z"
 }

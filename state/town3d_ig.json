@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-12T09:40:00+02:00",
+  "last_comment_checked": "2026-12-13T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -252,6 +252,16 @@
       "video": "town3d_ig_day14.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-12 ~09:40; comments read on 7 recent reels (no comments), no new house requests",
       "story": "town_story_ig_lallaine.mp4"
+    },
+    {
+      "day": 15,
+      "date": "2026-12-13",
+      "subscribers": 199,
+      "residents": 199,
+      "new_named": [],
+      "video": "town3d_ig_day15.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-13 ~09:40; comments read on 7 recent reels (2 comments on the sharks fact reel, no house requests)",
+      "story": "town_story_ig_avraham.mp4"
     }
   ],
   "residents": [
@@ -379,7 +389,7 @@
       "id": 13,
       "name": "Avraham",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "nightbluemcd",
       "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
@@ -1753,12 +1763,6 @@
     },
     {
       "id": 198,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 199,
       "name": null,
       "joined_day": 9,
       "story_told": false

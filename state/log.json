@@ -471,6 +471,33 @@
       "residents": 200,
       "new_named": [],
       "note": "count read in Chrome ~09:40 (201 -> 200, newest unnamed removed); 7 reels checked, no comments; Henry v6.3; NOT scheduled: Chrome file_upload refused the file (folder not shared with the session), compressed copies in E:\\tmp\\ss\\ig-upload for manual posting"
+    },
+    {
+      "date": "2026-12-13",
+      "day": 15,
+      "platform": "youtube",
+      "growth": "town3d_day15.mp4",
+      "story": "town_story_alhanofalgasim.mp4",
+      "subscribers": 144,
+      "residents": 137,
+      "new_named": [
+        "AmosRanxha",
+        "Sierradotchin",
+        "blazeandhiscatstuff6345",
+        "JensenAshley-n2b"
+      ],
+      "note": "count Metricool YTEV01 2026-12-12 (Windsor empty); Henry v6.4 over-the-shoulder night shot of the stranger watching the town; story not uploaded (Windsor 1 upload/day)"
+    },
+    {
+      "date": "2026-12-13",
+      "day": 15,
+      "platform": "instagram",
+      "growth": "town3d_ig_day15.mp4",
+      "story": "town_story_ig_avraham.mp4",
+      "subscribers": 199,
+      "residents": 199,
+      "new_named": [],
+      "note": "count read in Chrome ~09:40 (200 -> 199, newest unnamed removed); 7 reels checked, no house requests; Henry v6.4"
     }
   ]
 }
