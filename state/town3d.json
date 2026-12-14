@@ -236,6 +236,22 @@
       "video": "town3d_day15.mp4",
       "source": "Metricool YTEV01 2026-12-12 = 144; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
       "story": "town_story_alhanofalgasim.mp4"
+    },
+    {
+      "day": 16,
+      "date": "2026-12-14",
+      "subscribers": 159,
+      "residents": 152,
+      "new_named": [
+        "Mika-q4p6k",
+        "Polishduck2673",
+        "Slixxz-u9y",
+        "Grace-i8b9m",
+        "JJPlaysRoblox1"
+      ],
+      "video": "town3d_day16.mp4",
+      "source": "Metricool YTEV01 2026-12-13 = 159; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
+      "story": "town_story_ceyaro.mp4"
     }
   ],
   "residents": [
@@ -501,7 +517,7 @@
       "id": 29,
       "name": "ceyarovandijck2161",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "named_day": 11,
       "say_as": "Ceyaro",
       "source": "YouTube comment 'Me pls day 100 of asking' 2026-12-08T08:30:53Z"
@@ -675,33 +691,48 @@
     },
     {
       "id": 49,
-      "name": null,
+      "name": "Mika-q4p6k",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Mika",
+      "named_day": 16,
+      "source": "YouTube comment 'Pls mika' 2026-12-13T11:05:32Z"
     },
     {
       "id": 50,
-      "name": null,
+      "name": "Polishduck2673",
       "joined_day": 5,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Polish Duck",
+      "named_day": 16,
+      "source": "YouTube comment 'Please make me a mansion, and allow me to become mayor!' 2026-12-13T12:29:44Z"
     },
     {
       "id": 51,
-      "name": null,
+      "name": "Slixxz-u9y",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Ali",
+      "named_day": 16,
+      "source": "YouTube comment 'plz ALI' 2026-12-13T12:36:11Z"
     },
     {
       "id": 52,
-      "name": null,
+      "name": "Grace-i8b9m",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Grace",
+      "named_day": 16,
+      "source": "YouTube comment 'Please Grace I will be a baker' 2026-12-13T13:38:12Z"
     },
     {
       "id": 53,
-      "name": null,
+      "name": "JJPlaysRoblox1",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Jay Jay",
+      "named_day": 16,
+      "source": "YouTube comment 'jj' 2026-12-14T02:01:09Z"
     },
     {
       "id": 54,
@@ -1200,10 +1231,100 @@
       "name": null,
       "joined_day": 15,
       "story_told": false
+    },
+    {
+      "id": 137,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 138,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 139,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 140,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 141,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 142,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 143,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 144,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 145,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 146,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 147,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 148,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 149,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 150,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 151,
+      "name": null,
+      "joined_day": 16,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-12T18:30:21Z"
+  "last_comment_checked": "2026-12-14T02:01:09Z"
 }

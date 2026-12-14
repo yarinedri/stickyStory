@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.5 (2026-12-14): daily spice - the sky darkens while Henry waves and the stranger slides out right behind him,
+# red eyes over his shoulder; Henry never notices (line 'find out who he is').
 # v6.4 (2026-12-13): daily spice - new stranger shot: the camera hides behind his hood while he watches the sleeping town,
 # then a hard cut to his red eyes (line 'someone strange moved in').
 # v6.3 (2026-12-12): daily spice - the townsfolk gather around the stranger and stare while a dog keeps its distance,
@@ -21,7 +23,7 @@ import engine as E
 import town3d_daily as D
 from town3d_daily import s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
 from town_life import alive, cut, PARK, SCHOOL
-from town3d_ep1 import v3
+from town3d_ep1 import v3, HX, HZ
 from town3d import ez, stick3d
 from town3d_hype_mystery import SX, SZ, stranger, red_pulse
 from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, FOL, FOLLOW
@@ -136,6 +138,14 @@ def s_watch(bt, d, tt):      # night, over the stranger's shoulder: he is silent
     tgt = (SX + 12 * math.sin(F), 1.2, SZ + 12 * math.cos(F))
     return sc_(cam, tgt, B=stranger(tt, face=F), crack=7.5, glow=0.8, overlay=red_pulse)
 
+def s_behind(bt, d, tt):     # it gets dark; the stranger slides out from behind Henry, who keeps waving at us
+    u = ez(bt / d); k = ez((bt - 0.25) / 0.7); hz = HZ + 1.0     # in front of the house, clear of the roof
+    cam = v3((HX + 0.5, 1.9, hz + 4.6), (HX + 0.35, 2.0, hz + 3.9), u)
+    x, z = HX + 0.1 + 0.8 * k, hz - 0.9
+    s = sc_(cam, (HX + 0.35, 1.95, hz - 0.3), n=0.75 * k, A=stick3d(HX, hz, 0.0, 'wave', tt), B=stick3d(x, z, 0.0, 'stand', tt, s=1.3))
+    s['glow'] = (x, 2.2, z + 0.4, 0.7 * k)
+    return s
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -156,8 +166,8 @@ beats = [
     dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s4), 'park')),
          tension=2, min=2.6),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
-         scene=cut(alive(with_stranger(s_street), 'street'), alive(with_stranger(s_end), 'street', 'park')),
-         sfx=[("whoosh", 0.3, 0.6)], tension=1, min=3.4),
+         scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
+         sfx=[("whoosh", 0.2, 0.5), ("boom", 0.6, 0.6)], tension=1, min=3.4),
     dict(say="Then write your name in the comments, and we'll put it on your house!", title="WRITE YOUR NAME IN THE COMMENTS",
          scene=with_comment(alive(s_houses, 'street', 'park')), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5)],
          tension=1, post=1.4, min=4.2),

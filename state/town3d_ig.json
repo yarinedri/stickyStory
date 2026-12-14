@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-13T09:40:00+02:00",
+  "last_comment_checked": "2026-12-14T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -262,6 +262,16 @@
       "video": "town3d_ig_day15.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-13 ~09:40; comments read on 7 recent reels (2 comments on the sharks fact reel, no house requests)",
       "story": "town_story_ig_avraham.mp4"
+    },
+    {
+      "day": 16,
+      "date": "2026-12-14",
+      "subscribers": 197,
+      "residents": 197,
+      "new_named": [],
+      "video": "town3d_ig_day16.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-14 ~09:40; comments read on 7 recent reels, no new house requests",
+      "story": "town_story_ig_brayden.mp4"
     }
   ],
   "residents": [
@@ -536,7 +546,7 @@
       "id": 29,
       "name": "Brayden",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "theproooogamer",
       "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
@@ -1751,18 +1761,6 @@
     },
     {
       "id": 196,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 197,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 198,
       "name": null,
       "joined_day": 9,
       "story_told": false
