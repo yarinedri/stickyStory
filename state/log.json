@@ -498,6 +498,34 @@
       "residents": 199,
       "new_named": [],
       "note": "count read in Chrome ~09:40 (200 -> 199, newest unnamed removed); 7 reels checked, no house requests; Henry v6.4; NOT scheduled: Chrome file_upload refused the file (folder not shared with the session), compressed copies in E:\\tmp\\ss\\ig-upload for manual posting"
+    },
+    {
+      "date": "2026-12-14",
+      "day": 16,
+      "platform": "youtube",
+      "growth": "town3d_day16.mp4",
+      "story": "town_story_ceyaro.mp4",
+      "subscribers": 159,
+      "residents": 152,
+      "new_named": [
+        "Mika-q4p6k",
+        "Polishduck2673",
+        "Slixxz-u9y",
+        "Grace-i8b9m",
+        "JJPlaysRoblox1"
+      ],
+      "note": "count Metricool YTEV01 2026-12-13 (Windsor empty); Henry v6.5 the stranger appears behind Henry; NOT uploaded: first try ~09:59 hit the Windsor daily limit (resets 10:00 Israel time), the retry was denied by the Claude Code permission check; waiting for the user"
+    },
+    {
+      "date": "2026-12-14",
+      "day": 16,
+      "platform": "instagram",
+      "growth": "town3d_ig_day16.mp4",
+      "story": "town_story_ig_brayden.mp4",
+      "subscribers": 197,
+      "residents": 197,
+      "new_named": [],
+      "note": "count read in Chrome ~09:40 (199 -> 197, 2 newest unnamed removed); 7 reels checked, no house requests; Henry v6.5; NOT scheduled: Chrome file_upload refused the file (folder not shared with the session), compressed copies in E:\\tmp\\ss\\ig-upload for manual posting"
     }
   ]
 }
