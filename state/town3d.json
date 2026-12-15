@@ -252,6 +252,16 @@
       "video": "town3d_day16.mp4",
       "source": "Metricool YTEV01 2026-12-13 = 159; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
       "story": "town_story_ceyaro.mp4"
+    },
+    {
+      "day": 17,
+      "date": "2026-12-15",
+      "subscribers": 164,
+      "residents": 157,
+      "new_named": [],
+      "video": "town3d_day17.mp4",
+      "source": "Metricool YTEV01 2026-12-14 = 164; Windsor subscriber_count returned no rows (cache only); Windsor comments: none newer than 2026-12-14T02:01:09Z",
+      "story": "town_story_jeff.mp4"
     }
   ],
   "residents": [
@@ -562,9 +572,10 @@
       "id": 34,
       "name": "jeffofficial2810",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "named_day": 12,
-      "source": "YouTube comment 'My house pls' 2026-12-09T12:07:15Z"
+      "source": "YouTube comment 'My house pls' 2026-12-09T12:07:15Z",
+      "say_as": "Jeff"
     },
     {
       "id": 35,
@@ -1320,6 +1331,36 @@
       "id": 151,
       "name": null,
       "joined_day": 16,
+      "story_told": false
+    },
+    {
+      "id": 152,
+      "name": null,
+      "joined_day": 17,
+      "story_told": false
+    },
+    {
+      "id": 153,
+      "name": null,
+      "joined_day": 17,
+      "story_told": false
+    },
+    {
+      "id": 154,
+      "name": null,
+      "joined_day": 17,
+      "story_told": false
+    },
+    {
+      "id": 155,
+      "name": null,
+      "joined_day": 17,
+      "story_told": false
+    },
+    {
+      "id": 156,
+      "name": null,
+      "joined_day": 17,
       "story_told": false
     }
   ],

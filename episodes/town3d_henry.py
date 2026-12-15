@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.6 (2026-12-15): daily spice - crash zoom on the countdown line: the camera dives from high over the town
+# straight down onto the stranger on the town-hall lot while the 250 bar fills ('Only N to go').
 # v6.5 (2026-12-14): daily spice - the sky darkens while Henry waves and the stranger slides out right behind him,
 # red eyes over his shoulder; Henry never notices (line 'find out who he is').
 # v6.4 (2026-12-13): daily spice - new stranger shot: the camera hides behind his hood while he watches the sleeping town,
@@ -146,6 +148,13 @@ def s_behind(bt, d, tt):     # it gets dark; the stranger slides out from behind
     s['glow'] = (x, 2.2, z + 0.4, 0.7 * k)
     return s
 
+def s_dive(bt, d, tt):       # crash zoom: from high over the town straight down onto the stranger on the 250 lot
+    u = ez(min(1.0, bt / (0.55 * d)))
+    hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
+    cam = v3((SX - 26, 46, SZ + 40), (SX - 4.6, 3.2, SZ + 7.2), u)
+    tgt = v3((SX - 4, 0, SZ + 2), (SX, 2.0, SZ), u)
+    return base(cam, tgt, A=henry('stand', tt), hs=hs, fog=FAR)
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -163,7 +172,7 @@ beats = [
          sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=e8,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
-    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s4), 'park')),
+    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s_dive), 'park')),
          tension=2, min=2.6),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
          scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
