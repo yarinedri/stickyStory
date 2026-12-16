@@ -262,6 +262,16 @@
       "video": "town3d_day17.mp4",
       "source": "Metricool YTEV01 2026-12-14 = 164; Windsor subscriber_count returned no rows (cache only); Windsor comments: none newer than 2026-12-14T02:01:09Z",
       "story": "town_story_jeff.mp4"
+    },
+    {
+      "day": 18,
+      "date": "2026-12-16",
+      "subscribers": 164,
+      "residents": 157,
+      "new_named": [],
+      "video": "town3d_day18.mp4",
+      "source": "Windsor subscriber_count = 164 (cache) and Metricool YTEV01 2026-12-15 = 164; Windsor comments: none newer than 2026-12-14T02:01:09Z",
+      "story": "town_story_pavle.mp4"
     }
   ],
   "residents": [
@@ -347,7 +357,7 @@
       "id": 9,
       "name": "PavleStevanovic-p2f",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 4,
       "source": "YouTube comment 'Can I join' 2026-12-02T12:06:32Z",
       "say_as": "Pavle"
@@ -1362,6 +1372,10 @@
       "name": null,
       "joined_day": 17,
       "story_told": false
+    },
+    {
+      "name": null,
+      "joined_day": 18
     }
   ],
   "guest_stories": [

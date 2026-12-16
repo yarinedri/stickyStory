@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.7 (2026-12-16): daily spice - town-life moment on '1 follower = 1 house': a brand-new house springs up out of
+# the next empty lot while two neighbors cheer and a kid jumps (third quick cut of line 2).
 # v6.6 (2026-12-15): daily spice - crash zoom on the countdown line: the camera dives from high over the town
 # straight down onto the stranger on the town-hall lot while the 250 bar fills ('Only N to go').
 # v6.5 (2026-12-14): daily spice - the sky darkens while Henry waves and the stranger slides out right behind him,
@@ -23,9 +25,9 @@
 import os, math
 import engine as E
 import town3d_daily as D
-from town3d_daily import s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
+from town3d_daily import FREE, s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
 from town_life import alive, cut, PARK, SCHOOL
-from town3d_ep1 import v3, HX, HZ
+from town3d_ep1 import v3, HX, HZ, pop
 from town3d import ez, stick3d
 from town3d_hype_mystery import SX, SZ, stranger, red_pulse
 from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, FOL, FOLLOW
@@ -155,6 +157,20 @@ def s_dive(bt, d, tt):       # crash zoom: from high over the town straight down
     tgt = v3((SX - 4, 0, SZ + 2), (SX, 2.0, SZ), u)
     return base(cam, tgt, A=henry('stand', tt), hs=hs, fog=FAR)
 
+def s_newhouse(bt, d, tt):   # the next empty lot: a new house springs up, neighbors cheer
+    lots = list(RES_LOTS); new = FREE[0] if FREE else lots.pop()   # full grid: the newest house springs up again
+    lx, lz = new
+    u = ez(bt / d)
+    hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(lots)] + [(lx, lz, pop(bt, 0.25, 0.45), 1 + len(lots))]
+    s = base(v3((lx + 7.0, 10.5, lz + 13.0), (lx + 5.0, 8.0, lz + 10.0), u), (lx, 1.4, lz + 0.8))
+    s['houses'] = s['houses'] + hs
+    hop = bt > 0.35
+    s['crowd'] = [(stick3d(lx - 2.6, lz + 3.4, math.atan2(2.6, -3.4), 'cheer' if hop else 'stand', tt), 2),
+                  (stick3d(lx + 2.4, lz + 3.0, math.atan2(-2.4, -3.0), 'cheer' if hop else 'shrug', tt + 1), 4),
+                  (stick3d(lx - 0.6, lz + 4.4 , math.pi, 'cheer' if hop else 'stand', tt + 2, s=0.66), 3)]
+    s['dogs'] = [(lx + 1.0, lz + 4.8, math.pi + 0.4 * math.sin(tt * 3), tt * 3)]
+    return s
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -162,7 +178,7 @@ SCHOOLS = alive(s_school, 'school')
 beats = [
     dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=s1, sfx=[("pop", 0.1, 0.4)], tension=1, min=1.8),
     dict(say=f"Here, every new {FOL1} gets their own house!", title=f"1 {FOL1.upper()} = 1 HOUSE",
-         scene=cut(STREET, PARKS), sfx=[("whoosh", 0.0, 0.5)], tension=1, min=3.0),
+         scene=cut(STREET, PARKS, s_newhouse), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
          "Look how big it's getting!", title=f"POPULATION: {PEOPLE}",
          scene=cut(SCHOOLS, alive(s_houses, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
