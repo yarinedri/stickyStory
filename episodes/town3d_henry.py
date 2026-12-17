@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.8 (2026-12-17): daily spice - camera move on the note line ('He left one note'): instead of a still shot the camera
+# circles half way around the stranger and pushes in while the 250 note appears, red glow growing.
 # v6.7 (2026-12-16): daily spice - town-life moment on '1 follower = 1 house': a brand-new house springs up out of
 # the next empty lot while two neighbors cheer and a kid jumps (third quick cut of line 2).
 # v6.6 (2026-12-15): daily spice - crash zoom on the countdown line: the camera dives from high over the town
@@ -30,7 +32,7 @@ from town_life import alive, cut, PARK, SCHOOL
 from town3d_ep1 import v3, HX, HZ, pop
 from town3d import ez, stick3d
 from town3d_hype_mystery import SX, SZ, stranger, red_pulse
-from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, FOL, FOLLOW
+from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, note250, FOL, FOLLOW
 
 SUBS = TODAY['subscribers']
 PEOPLE = TODAY['residents']                     # houses on screen = people in Sticky Town
@@ -171,6 +173,13 @@ def s_newhouse(bt, d, tt):   # the next empty lot: a new house springs up, neigh
     s['dogs'] = [(lx + 1.0, lz + 4.8, math.pi + 0.4 * math.sin(tt * 3), tt * 3)]
     return s
 
+def s_note(bt, d, tt):       # the note: the camera circles half way around the stranger and pushes in, glow grows
+    u = ez(bt / d)
+    a = -0.95 + 0.75 * u                         # orbit angle (from his left side toward his front)
+    r = 11.0 - 4.0 * u
+    cam = (SX + r * math.sin(a), 3.8 - 0.9 * u, SZ + r * math.cos(a))
+    return sc_(cam, (SX, 1.9, SZ), B=stranger(tt), crack=7.5, glow=0.8 + 0.6 * u, overlay=note250)
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -186,7 +195,7 @@ beats = [
          sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7), ("boom", 1.9, 0.5)], tension=2, pre=0.3, min=3.2),
     dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, e11),
          sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
-    dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=e8,
+    dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=s_note,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
     dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s_dive), 'park')),
          tension=2, min=2.6),
