@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.9 (2026-12-18): daily spice - payoff on the last line: right after 'My name is ...' is posted, a hard cut to a new house
+# springing up with a 'YOUR NAME' sign over it while the neighbors cheer.
 # v6.8 (2026-12-17): daily spice - camera move on the note line ('He left one note'): instead of a still shot the camera
 # circles half way around the stranger and pushes in while the 250 note appears, red glow growing.
 # v6.7 (2026-12-16): daily spice - town-life moment on '1 follower = 1 house': a brand-new house springs up out of
@@ -180,6 +182,15 @@ def s_note(bt, d, tt):       # the note: the camera circles half way around the 
     cam = (SX + r * math.sin(a), 3.8 - 0.9 * u, SZ + r * math.cos(a))
     return sc_(cam, (SX, 1.9, SZ), B=stranger(tt), crack=7.5, glow=0.8 + 0.6 * u, overlay=note250)
 
+def s_yourhouse(bt, d, tt):  # payoff of the comment: your own house springs up, sign over the roof, neighbors cheer
+    s = s_newhouse(bt, d, tt)
+    lx, lz = FREE[0] if FREE else RES_LOTS[-1]
+    u = ez(bt / d)                               # look below the house so it stays above the comment box
+    s.update(base(v3((lx + 7.5, 11.5, lz + 20.0), (lx + 5.5, 10.0, lz + 17.0), u), (lx, 2.0, lz + 0.8)) | dict(houses=s['houses'], crowd=s['crowd'], dogs=s['dogs']))
+    if bt > 0.45:
+        s['labels'] = [((lx, 4.6, lz), "YOUR NAME", dict(bg="#27ae60", size=44, s=2.2))]
+    return s
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -203,7 +214,7 @@ beats = [
          scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
          sfx=[("whoosh", 0.2, 0.5), ("boom", 0.6, 0.6)], tension=1, min=3.4),
     dict(say="Then write your name in the comments, and we'll put it on your house!", title="WRITE YOUR NAME IN THE COMMENTS",
-         scene=with_comment(alive(s_houses, 'street', 'park')), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5)],
+         scene=with_comment(cut(alive(s_houses, 'street', 'park'), s_yourhouse)), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5), ("pop", 3.1, 0.5)],
          tension=1, post=1.4, min=4.2),
 ]
 if SUBS >= 250:

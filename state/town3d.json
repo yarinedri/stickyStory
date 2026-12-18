@@ -285,6 +285,16 @@
       "video": "town3d_day19.mp4",
       "source": "Metricool YTEV01 2026-12-16 = 180; Windsor subscriber_count returned no rows (cache only); comments read from Windsor",
       "story": "town_story_ngocthuytran.mp4"
+    },
+    {
+      "day": 20,
+      "date": "2026-12-18",
+      "subscribers": 202,
+      "residents": 195,
+      "new_named": [],
+      "video": "town3d_day20.mp4",
+      "source": "Metricool YTEV01 2026-12-17 = 202; Windsor YouTube quota used up until 10:00",
+      "story": "town_story_hunter.mp4"
     }
   ],
   "residents": [
@@ -496,7 +506,7 @@
       "id": 23,
       "name": "HunterMoore-c4t",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "named_day": 9,
       "say_as": "Hunter",
       "source": "YouTube comment 'hunter' 2026-12-04T07:45:25Z"
@@ -1492,6 +1502,138 @@
       "id": 173,
       "name": null,
       "joined_day": 19,
+      "story_told": false
+    },
+    {
+      "id": 174,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 175,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 176,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 177,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 178,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 179,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 180,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 181,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 182,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 183,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 184,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 185,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 186,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 187,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 188,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 189,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 190,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 191,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 192,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 193,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 194,
+      "name": null,
+      "joined_day": 20,
+      "story_told": false
+    },
+    {
+      "id": 195,
+      "name": null,
+      "joined_day": 20,
       "story_told": false
     }
   ],
