@@ -161,6 +161,37 @@
       "residents": 195,
       "new_named": [],
       "note": "count read in Chrome (195, unchanged); 3 newest reels checked, no house requests; Henry v6.8; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); compressed copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-18",
+      "day": 20,
+      "platform": "youtube",
+      "growth": "town3d_day20.mp4",
+      "story": "town_story_hunter.mp4",
+      "subscribers": 202,
+      "residents": 195,
+      "new_named": [
+        "anjaschafflutzel6532",
+        "zafarshehzad5873",
+        "mumuchen6286",
+        "rondykadusale1329"
+      ],
+      "video_id": "rEMQ_ShZIsA",
+      "publish": "2026-12-18T13:00+02:00",
+      "via": "Windsor upload_video",
+      "title": "Who moved into Sticky Town? 👀 48 to go #shorts",
+      "note": "count Metricool YTEV01 2026-12-17 (Windsor quota used up until 10:00; it showed 203 at 10:02); Henry v6.9 'YOUR NAME' house payoff on the last line; story not uploaded (Windsor 1/day); nN7mqpiYzyE (day 19) and Ry4uxcxcBk0 (race 17.12) added to PLSWL8NASLy1A"
+    },
+    {
+      "date": "2026-12-18",
+      "day": 20,
+      "platform": "instagram",
+      "growth": "town3d_ig_day20.mp4",
+      "story": "town_story_ig_unnatii.mp4",
+      "subscribers": 195,
+      "residents": 195,
+      "new_named": [],
+      "note": "count read in Chrome (195, unchanged); 5 newest reels checked, no house requests; Henry v6.9; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); compressed copies there for manual posting 13:30 / 21:30"
     }
   ],
   "town": [

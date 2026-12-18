@@ -291,9 +291,14 @@
       "date": "2026-12-18",
       "subscribers": 202,
       "residents": 195,
-      "new_named": [],
+      "new_named": [
+        "anjaschafflutzel6532",
+        "zafarshehzad5873",
+        "mumuchen6286",
+        "rondykadusale1329"
+      ],
       "video": "town3d_day20.mp4",
-      "source": "Metricool YTEV01 2026-12-17 = 202; Windsor YouTube quota used up until 10:00",
+      "source": "Metricool YTEV01 2026-12-17 = 202 (Windsor quota was used up at 09:36; Windsor showed 203 at 10:02, after the render)",
       "story": "town_story_hunter.mp4"
     }
   ],
@@ -798,27 +803,39 @@
     },
     {
       "id": 56,
-      "name": null,
+      "name": "anjaschafflutzel6532",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 20,
+      "say_as": "Anja",
+      "source": "YouTube comment 'Please take me into the city im subscribed i swear' 2026-12-17T12:08:29Z"
     },
     {
       "id": 57,
-      "name": null,
+      "name": "zafarshehzad5873",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 20,
+      "say_as": "Haris",
+      "source": "YouTube comment 'My name is haris' 2026-12-17T12:11:37Z"
     },
     {
       "id": 58,
-      "name": null,
+      "name": "mumuchen6286",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 20,
+      "say_as": "Jayden",
+      "source": "YouTube comment 'My name jayden tan in bahasa indo' 2026-12-17T12:41:36Z"
     },
     {
       "id": 59,
-      "name": null,
+      "name": "rondykadusale1329",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 20,
+      "say_as": "Khan",
+      "source": "YouTube comment 'My name is khan' 2026-12-17T12:43:28Z"
     },
     {
       "id": 60,
@@ -1640,5 +1657,5 @@
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-16T21:14:48Z"
+  "last_comment_checked": "2026-12-17T14:50:09Z"
 }
