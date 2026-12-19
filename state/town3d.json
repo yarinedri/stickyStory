@@ -300,6 +300,20 @@
       "video": "town3d_day20.mp4",
       "source": "Metricool YTEV01 2026-12-17 = 202 (Windsor quota was used up at 09:36; Windsor showed 203 at 10:02, after the render)",
       "story": "town_story_hunter.mp4"
+    },
+    {
+      "day": 21,
+      "date": "2026-12-19",
+      "subscribers": 220,
+      "residents": 213,
+      "new_named": [
+        "Toytoy-o2y",
+        "catto_does_gamez",
+        "SnuggetTheLeopardGecko"
+      ],
+      "video": "town3d_day21.mp4",
+      "source": "Metricool YTEV01 2026-12-18 = 220 (Windsor quota used up until 10:00); comments read from Windsor",
+      "story": "town_story_jayden.mp4"
     }
   ],
   "residents": [
@@ -823,7 +837,7 @@
       "id": 58,
       "name": "mumuchen6286",
       "joined_day": 7,
-      "story_told": false,
+      "story_told": true,
       "named_day": 20,
       "say_as": "Jayden",
       "source": "YouTube comment 'My name jayden tan in bahasa indo' 2026-12-17T12:41:36Z"
@@ -839,21 +853,30 @@
     },
     {
       "id": 60,
-      "name": null,
+      "name": "Toytoy-o2y",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 21,
+      "say_as": "Toytoy",
+      "source": "YouTube comment 'Hi I'm Toytoy yeah I'm not gonna say my real name' 2026-12-18T12:12:08Z"
     },
     {
       "id": 61,
-      "name": null,
+      "name": "catto_does_gamez",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 21,
+      "say_as": "Catto",
+      "source": "YouTube comment 'A cat house. Please. (And a grandma who takes care.)' 2026-12-18T12:15:20Z"
     },
     {
       "id": 62,
-      "name": null,
+      "name": "SnuggetTheLeopardGecko",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 21,
+      "say_as": "Zara",
+      "source": "YouTube comment 'My name is zara' 2026-12-18T12:46:39Z"
     },
     {
       "id": 63,
@@ -1652,10 +1675,118 @@
       "name": null,
       "joined_day": 20,
       "story_told": false
+    },
+    {
+      "id": 196,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 197,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 198,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 199,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 200,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 201,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 202,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 203,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 204,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 205,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 206,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 207,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 208,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 209,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 210,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 211,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 212,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
+    },
+    {
+      "id": 213,
+      "name": null,
+      "joined_day": 21,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-17T14:50:09Z"
+  "last_comment_checked": "2026-12-19T04:42:13Z"
 }

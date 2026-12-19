@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.10 (2026-12-19): daily spice - cold open: the very first frames are the stranger's red eyes in the dark (0.7 s, boom),
+# then a hard cut to Henry's sunny 'Welcome to Sticky Town!'.
 # v6.9 (2026-12-18): daily spice - payoff on the last line: right after 'My name is ...' is posted, a hard cut to a new house
 # springing up with a 'YOUR NAME' sign over it while the neighbors cheer.
 # v6.8 (2026-12-17): daily spice - camera move on the note line ('He left one note'): instead of a still shot the camera
@@ -191,12 +193,17 @@ def s_yourhouse(bt, d, tt):  # payoff of the comment: your own house springs up,
         s['labels'] = [((lx, 4.6, lz), "YOUR NAME", dict(bg="#27ae60", size=44, s=2.2))]
     return s
 
+COLD = 0.7
+def s_open(bt, d, tt):       # cold open: the stranger's eyes rush at us, then a hard cut to sunny Henry
+    if bt < COLD: return e7(bt, COLD, tt)
+    return s1(bt - COLD, d - COLD, tt)
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
 
 beats = [
-    dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=s1, sfx=[("pop", 0.1, 0.4)], tension=1, min=1.8),
+    dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=s_open, sfx=[("boom", 0.0, 0.6), ("pop", 0.75, 0.4)], tension=1, pre=0.6, min=2.5),
     dict(say=f"Here, every new {FOL1} gets their own house!", title=f"1 {FOL1.upper()} = 1 HOUSE",
          scene=cut(STREET, PARKS, s_newhouse), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
