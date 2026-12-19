@@ -192,6 +192,36 @@
       "residents": 195,
       "new_named": [],
       "note": "count read in Chrome (195, unchanged); 5 newest reels checked, no house requests; Henry v6.9; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); compressed copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 21,
+      "platform": "youtube",
+      "growth": "town3d_day21.mp4",
+      "story": "town_story_jayden.mp4",
+      "subscribers": 220,
+      "residents": 213,
+      "new_named": [
+        "Toytoy-o2y",
+        "catto_does_gamez",
+        "SnuggetTheLeopardGecko"
+      ],
+      "video_id": "3CCwvHOsHAA",
+      "publish": "2026-12-19T13:00+02:00",
+      "via": "Windsor upload_video",
+      "title": "Who moved into Sticky Town? 👀 30 to go #shorts",
+      "note": "count Metricool YTEV01 2026-12-18 (Windsor quota used up until 10:00, then no rows); Henry v6.10 cold open on the stranger's eyes; story not uploaded (Windsor 1/day); rEMQ_ShZIsA (day 20) added to PLSWL8NASLy1A"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 21,
+      "platform": "instagram",
+      "growth": "town3d_ig_day21.mp4",
+      "story": "town_story_ig_princer.mp4",
+      "subscribers": 195,
+      "residents": 195,
+      "new_named": [],
+      "note": "count read in Chrome (195, unchanged); 5 newest reels checked, no house requests; Henry v6.10; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
     }
   ],
   "town": [

@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-18T09:40:00+02:00",
+  "last_comment_checked": "2026-12-19T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -312,6 +312,16 @@
       "video": "town3d_ig_day20.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-18 ~09:40 Israel; 5 newest reels checked, newest is 5 days old, no house requests",
       "story": "town_story_ig_unnatii.mp4"
+    },
+    {
+      "day": 21,
+      "date": "2026-12-19",
+      "subscribers": 195,
+      "residents": 195,
+      "new_named": [],
+      "video": "town3d_ig_day21.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-19 ~09:40 Israel; 5 newest reels checked, newest is 6 days old, no house requests",
+      "story": "town_story_ig_princer.mp4"
     }
   ],
   "residents": [
@@ -1200,7 +1210,7 @@
       "id": 96,
       "name": "Princer",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "ig_user": "evytee123k",
       "named_day": 10,
       "source": "Instagram comment on reel DgnzRlYjDjj (read in Chrome 2026-12-08)"
