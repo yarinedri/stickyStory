@@ -57,7 +57,7 @@ def r_hall(bt, d, tt):                   # the town hall rises out of the ground
 def r_hood(bt, d, tt):                   # he is standing on the plaza; the sky goes dark; hand to the hood
     u = ez(bt / d)
     J = hood(stick3d(BX, BZ, -0.25, 'stand', tt, s=1.3), ez((bt - 0.5) / 0.8), tt)
-    return sc_(v3((BX - 4.6, 2.6, BZ + 7.2), (BX - 2.0, 2.5, BZ + 4.2), u), (BX, 2.2, BZ), B=J, n=0.8 * ez(bt / 0.8), crack=7.5, overlay=red_pulse)
+    return sc_(v3((BX - 3.4, 2.7, BZ + 4.6), (BX - 1.8, 2.5, BZ + 4.1), u), (BX, 2.2, BZ), B=J, n=0.8 * ez(bt / 0.8), crack=7.5, overlay=red_pulse)
 
 def r_unmask(bt, d, tt):                 # the darkness burns off him from the top down
     k = ez((bt - 0.15) / 1.25); u = ez(bt / d)
