@@ -21,7 +21,9 @@ uniform vec4 houses[384]; uniform int nH; uniform float roadX;    // roadX: half
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
-uniform float parkP; uniform float schoolP;
+uniform float parkP; uniform float schoolP; uniform float hallP;   // 0..1: how far each building has risen
+uniform vec4 portal; uniform float portalEyes;       // portal: x, z, radius, open 0..1; eyes: how many red eyes look out
+uniform float bCap;                                  // B wears a pink cap (Instagram Henry)
 uniform float night; uniform vec4 glowP; uniform vec4 crack; uniform float bDark;
 out vec4 frag;
 const vec3 SUN = normalize(vec3(0.55, 0.75, 0.45));
@@ -75,12 +77,12 @@ vec2 figure(vec3 p, vec3 J[14], float vis, float bodyMat, bool cap){
     res=opU(res, vec2(hr, 102.)); }
   vec3 e1=hp+(fw*0.255+side*0.1+vec3(0.,0.04,0.))*k;
   vec3 e2=hp+(fw*0.255-side*0.1+vec3(0.,0.04,0.))*k;
-  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052*k, (bodyMat>15.5 && bodyMat<17.5 && bDark>0.5)?18.:9.));
+  res=opU(res, vec2(min(length(p-e1),length(p-e2))-0.052*k, (bodyMat>15.5 && bodyMat<17.5 && p.y<bDark*3.4)?18.:9.));
   if(cap){
-    float cd=max(length(p-hp)-0.315, -(p.y-(hp.y+0.07)));
-    vec3 q=p-(hp+fw*0.25+vec3(0.,0.08,0.));
-    float br=max(length(vec2(dot(q,fw)*0.85, dot(q,side)))-0.24, abs(q.y)-0.022);
-    res=opU(res, vec2(min(cd,br), 8.));
+    float cd=max(length(p-hp)-0.315*k, -(p.y-(hp.y+0.07*k)));
+    vec3 q=(p-(hp+(fw*0.25+vec3(0.,0.08,0.))*k))/k;
+    float br=max(length(vec2(dot(q,fw)*0.85, dot(q,side)))-0.24, abs(q.y)-0.022)*k;
+    res=opU(res, vec2(min(cd,br), bodyMat>15.5?19.:8.));
   }
   return res;
 }
@@ -260,6 +262,58 @@ vec2 school(vec3 p){
   r=opU(r,miniTree(q-vec3(-4.0,0.,1.6),0.75));
   return r;
 }
+const vec3 HALL_C=vec3(14.,0.,-14.);
+float sdCyl(vec3 p, float rr, float h){ return max(length(p.xz)-rr, abs(p.y)-h); }
+vec2 townhall(vec3 p){
+  if(hallP<0.001) return vec2(1e9,0.);
+  vec3 q=p-HALL_C-vec3(0.,0.,-1.6);
+  float bb=sdBox(q-vec3(0.,4.6,0.),vec3(4.7,5.,3.4)); if(bb>0.5) return vec2(bb,0.);
+  q.y+=(1.-hallP)*9.8;
+  // stone base and front steps
+  vec2 r=vec2(sdBox(q-vec3(0.,0.25,-0.5),vec3(4.3,0.25,2.5)),64.);
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.17,2.25),vec3(2.5,0.17,0.35)),64.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,0.09,2.75),vec3(2.7,0.09,0.35)),64.));
+  // main hall, cornice, flat roof
+  r=opU(r,vec2(sdBox(q-vec3(0.,2.1,-0.9),vec3(4.,1.7,1.9)),61.));
+  r=opU(r,vec2(sdRBox(q-vec3(0.,3.9,-0.9),vec3(4.2,0.14,2.1),0.03),64.));
+  // six columns and the pediment
+  { float cx=q.x-clamp(floor(q.x/0.86)+0.5,-2.5,2.5)*0.86; vec3 cq=vec3(cx,q.y-2.,q.z-1.65);
+    r=opU(r,vec2(sdCyl(cq,0.17-0.015*cq.y,1.5),61.));
+    r=opU(r,vec2(sdBox(cq-vec3(0.,1.45,0.),vec3(0.25,0.08,0.25)),61.));
+    r=opU(r,vec2(sdBox(cq-vec3(0.,-1.42,0.),vec3(0.25,0.08,0.25)),61.)); }
+  r=opU(r,vec2(sdBox(q-vec3(0.,3.72,1.3),vec3(2.6,0.24,0.62)),61.));
+  { vec3 rq=q-vec3(0.,3.96,1.3); float w=2.75, hh=1.15, L=sqrt(w*w+hh*hh);
+    float sR=(abs(rq.x)*hh+rq.y*w-w*hh)/L; r=opU(r,vec2(max(max(sR,-rq.y),abs(rq.z)-0.68)-0.02,62.));
+    r=opU(r,vec2(max(max(sR+0.17,-rq.y+0.1),abs(rq.z)-0.73),61.));
+    r=opU(r,vec2(max(length(rq.xy-vec2(0.,0.45))-0.25,abs(rq.z)-0.78),66.)); }
+  // doors and tall windows
+  r=opU(r,vec2(sdRBox(q-vec3(0.,1.45,1.0),vec3(0.55,0.95,0.06),0.03),3.));
+  r=opU(r,vec2(sdBox(q-vec3(0.,1.45,1.06),vec3(0.015,0.9,0.02)),70.));
+  { float wx=abs(q.x); wx-=clamp(floor((wx-1.2)/0.95+0.5),0.,2.)*0.95+1.2; vec3 wq=vec3(wx,q.y-2.2,q.z-1.0);
+    r=opU(r,vec2(sdBox(wq,vec3(0.28,0.82,0.04)),64.)); r=opU(r,vec2(sdBox(wq,vec3(0.21,0.75,0.06)),4.)); }
+  // drum with pillars, golden dome, spire and flag
+  { vec3 dq=q-vec3(0.,4.7,-0.9);
+    r=opU(r,vec2(sdCyl(dq,1.35,0.7),61.));
+    float an=atan(dq.z,dq.x), k=6.2831853/12.; an=mod(an+0.5*k,k)-0.5*k; float rl=length(dq.xz); vec3 pq=vec3(rl*cos(an)-1.5,dq.y,rl*sin(an));
+    r=opU(r,vec2(sdCyl(pq,0.11,0.7),61.));
+    r=opU(r,vec2(sdCyl(dq-vec3(0.,0.75,0.),1.68,0.09),64.));
+    r=opU(r,vec2(max(length(dq-vec3(0.,0.8,0.))-1.48,-(dq.y-0.8)),66.));
+    r=opU(r,vec2(sdCyl(dq-vec3(0.,2.42,0.),0.3,0.24),61.));
+    r=opU(r,vec2(length(dq-vec3(0.,2.72,0.))-0.3,66.));
+    r=opU(r,vec2(sdCap(dq,vec3(0.,2.9,0.),vec3(0.,4.35,0.),0.04),61.));
+    vec3 fq=dq-vec3(0.5,4.05,0.); float kk=clamp((fq.x+0.5),0.,1.); fq.z+=0.14*sin(fq.x*4.5-time*7.)*kk;
+    r=opU(r,vec2(sdBox(fq,vec3(0.5,0.28,0.015))*0.8,68.)); }
+  return r;
+}
+vec2 portalSD(vec3 p){
+  if(portal.w<0.01) return vec2(1e9,0.);
+  float R=portal.z*portal.w; vec3 q=p-vec3(portal.x,portal.z+0.35,portal.y);
+  float bb=length(q)-portal.z-0.9; if(bb>0.5) return vec2(bb,0.);
+  float rr=length(q.xy); float an=atan(q.y,q.x);
+  float w=0.17+0.05*sin(an*9.+time*5.)+0.04*sin(an*5.-time*7.);
+  vec2 r=vec2((length(vec2(rr-R,q.z))-w)*0.8,75.);
+  return opU(r,vec2(max(rr-R,abs(q.z)-0.03),76.));
+}
 float sdBox3(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.); }
 vec2 car(vec3 p, vec4 c){
   vec3 q=p-vec3(c.x,0.,c.y); float bb=length(q)-2.6; if(bb>0.4) return vec2(bb,0.);
@@ -293,8 +347,10 @@ vec2 map(vec3 p){
   for(int i=0;i<16;i++){ if(i>=nL) break; if(lots[i].z>0.01) r=opU(r,lotSign(p,lots[i])); }
   r=opU(r, park(p));
   r=opU(r, school(p));
+  r=opU(r, townhall(p));
+  r=opU(r, portalSD(p));
   r=opU(r, figure(p,JA,visA,6.,true));
-  r=opU(r, figure(p,JB,visB,16.,false));
+  r=opU(r, figure(p,JB,visB,16.,bCap>0.5));
   for(int k=0;k<6;k++){ if(crowdI[k].x<0.5) continue;
     float cb=length(p-JC[k*14+2])-1.6; if(cb>0.4){ r=opU(r,vec2(cb,0.)); continue; }
     vec3 J[14]; for(int j=0;j<14;j++) J[j]=JC[k*14+j];
@@ -390,6 +446,13 @@ vec3 albedo(float m, vec3 p, out float sp){
         }
         g=mix(g,sg,smoothstep(0.,0.35,schoolP));
       }
+      vec2 hp2=p.xz-HALL_C.xz;
+      if(hallP>0.001 && max(abs(hp2.x),abs(hp2.y))<4.85){
+        vec3 hg=vec3(0.78,0.75,0.7)*(0.93+0.07*noise(hp2*5.));
+        vec2 tl=abs(fract(hp2*0.7)-0.5); if(min(tl.x,tl.y)<0.02) hg*=0.86;
+        if(abs(hp2.x)>3.4 && hp2.y>1.6) hg=vec3(0.3,0.62,0.22)*(0.9+0.2*noise(hp2*3.));
+        g=mix(g,hg,smoothstep(0.,0.35,hallP));
+      }
     }
     return g;
   }
@@ -405,9 +468,10 @@ vec3 albedo(float m, vec3 p, out float sp){
   if(m<12.5) return vec3(0.42,0.27,0.15);
   if(m<13.5) return vec3(0.27,0.6,0.24)*(0.85+0.3*noise(p.xy*3.));
   if(m<14.5) return vec3(0.38,0.62,0.3);
-  if(m<16.5) { sp=0.3; return bDark>0.5?vec3(0.012):vec3(0.62,0.68,0.82); }
-  if(m<17.5) { sp=0.45; return bDark>0.5?vec3(0.012):vec3(0.66,0.72,0.86); }
+  if(m<16.5) { sp=0.3; return p.y<bDark*3.4?vec3(0.012):vec3(0.94,0.94,0.96); }
+  if(m<17.5) { sp=0.45; return p.y<bDark*3.4?vec3(0.012):vec3(0.96,0.96,0.97); }
   if(m<18.5) return vec3(1.);
+  if(m<19.5){ sp=0.2; return p.y<bDark*3.4?vec3(0.012):vec3(0.93,0.16,0.48); }
   if(m<39.5) { sp=0.05; return hcol[int(m-20.+0.5)]; }
   return mix(vec3(0.62,0.2,0.14), hcol[int(m-40.+0.5)]*0.55, 0.3);
 }
@@ -431,7 +495,19 @@ void main(){
     lin*=mix(1.,0.07,night);
     lin+=night*(0.55+0.45*n.y)*vec3(0.22,0.28,0.55)*0.28*a;
     if(glowP.w>0.){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=glowP.w*vec3(1.,0.12,0.06)*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.12); }
+    if(portal.w>0.01){ vec3 gv=vec3(portal.x,portal.z+0.35,portal.y)-p; float gd=length(gv); lin+=portal.w*vec3(1.,0.18,0.75)*1.5*(0.4+0.6*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.05); }
     col=alb*lin;
+    // the edge of the darkness burns while it falls off B
+    if((m>15.5 && m<17.5 || m>18.5 && m<19.5) && bDark>0.01 && bDark<0.99) col+=vec3(5.,1.1,0.2)*(1.-smoothstep(0.,0.16,abs(p.y-bDark*3.4)));
+    if(m>74.5 && m<75.5) col=vec3(3.2,0.5,2.4)*(0.8+0.5*noise(p.xy*3.+time*2.));
+    if(m>75.5 && m<76.5){ vec2 q=(p.xy-vec2(portal.x,portal.z+0.35))/(portal.z*portal.w); float rr=length(q), an=atan(q.y,q.x);
+      float sw=0.5+0.5*sin(an*3.+rr*9.-time*4.+2.*noise(q*3.+time*0.4));
+      col=mix(vec3(0.05,0.,0.1),vec3(1.1,0.1,0.95),sw*sw*smoothstep(0.1,1.,rr))+vec3(0.35,0.05,0.4)*smoothstep(0.6,1.,rr);
+      if(portalEyes>0.){ vec2 g=q*vec2(3.2,5.2); g.x+=0.5*mod(floor(g.y),2.); vec2 id=floor(g); float hh=hash(id+3.1);
+        vec2 f=fract(g)-0.5-vec2(0.22,0.3)*(vec2(hash(id+9.7),hash(id+5.3))-0.5); f*=1.+0.7*hash(id+1.9);
+        if(hh<portalEyes && length((id+0.5)/vec2(3.2,5.2))<0.76){ float bl=step(0.06,fract(time*0.4+hh*7.)); f.x=abs(f.x)-0.15;
+          float e=1.-smoothstep(0.085,0.12,length(f*vec2(1.,0.62)/vec2(1.,1.))); col=mix(col,vec3(6.,0.08,0.03),e*bl); } }
+    }
     if(m>17.5 && m<18.5) col=vec3(6.,0.06,0.03);
     if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55;
     if(m<1.5 && crack.w>0.){ vec2 q=p.xz-crack.xz; float rr=length(q); float ang=atan(q.y,q.x);
@@ -476,7 +552,8 @@ class GL:
             self.prog[k].value = v
 
     def render(self, sc, tt):
-        bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0)))
+        bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0))); self.set('hallP', float(bd.get('townhall', 0.0)))
+        self.set('portal', tuple(map(float, sc.get('portal', (0, 0, 0, 0))))); self.set('portalEyes', float(sc.get('portal_eyes', 0.0))); self.set('bCap', float(sc.get('bcap', 0.0)))
         self.set('night', float(sc.get('night', 0.0))); self.set('glowP', tuple(map(float, sc.get('glow', (0, 0, 0, 0)))))
         self.set('crack', tuple(map(float, sc.get('crack', (0, 0, 0, 0))))); self.set('bDark', float(sc.get('bdark', 0.0)))
         self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
@@ -490,6 +567,13 @@ class GL:
         hs = sc.get('houses', [])[:384]
         mx = max([abs(h[0]) for h in hs] + [abs(l[0]) for l in sc.get('lots', [])[:16]] + [0.0])
         self.set('roadX', max(49.4, 14 * round(mx / 14) + 7.4))
+        # houses that can't be in the picture (or throw a shadow into it) are not sent to the GPU: close-ups render much faster
+        cm = np.array(sc['cam'], float); fw = np.array(sc['tgt'], float) - cm; fw /= np.linalg.norm(fw)
+        rt = np.cross(fw, [0, 1, 0]); rt /= np.linalg.norm(rt); tn = 0.5 * W / H / sc.get('fl', 1.35)
+        def near(h):
+            v = np.array([h[0], 1.5, h[1]]) - cm; dp = v @ fw
+            return dp > -16 and abs(v @ rt) < max(dp, 0) * tn + 16
+        hs = [h for h in hs if near(h)]
         self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (384 - len(hs)))
         cr = sc.get('crowd', [])[:6]
         jc = []; ci = []
