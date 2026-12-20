@@ -314,6 +314,20 @@
       "video": "town3d_day21.mp4",
       "source": "Metricool YTEV01 2026-12-18 = 220 (Windsor quota used up until 10:00); comments read from Windsor",
       "story": "town_story_jayden.mp4"
+    },
+    {
+      "day": 22,
+      "date": "2026-12-20",
+      "subscribers": 239,
+      "residents": 232,
+      "new_named": [
+        "ladyskyify",
+        "coole_Tomate",
+        "FatimaNaseri-y7i"
+      ],
+      "video": "town3d_day22.mp4",
+      "source": "Windsor subscriber_count 239, same as Metricool YTEV01 2026-12-19 = 239; comments read from Windsor",
+      "story": "town_story_younes.mp4"
     }
   ],
   "residents": [
@@ -880,21 +894,30 @@
     },
     {
       "id": 63,
-      "name": null,
+      "name": "ladyskyify",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 22,
+      "say_as": "Marc",
+      "source": "YouTube comment 'My name is Marc' 2026-12-19T11:13:55Z"
     },
     {
       "id": 64,
-      "name": null,
+      "name": "coole_Tomate",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "named_day": 22,
+      "say_as": "Tomato guy",
+      "source": "YouTube comment 'My name is Tomato_guy I liked and cool video' 2026-12-19T11:19:47Z"
     },
     {
       "id": 65,
-      "name": null,
+      "name": "FatimaNaseri-y7i",
       "joined_day": 7,
-      "story_told": false
+      "story_told": true,
+      "named_day": 22,
+      "say_as": "Younes",
+      "source": "YouTube comment 'Im Younes' 2026-12-19T11:20:19Z"
     },
     {
       "id": 66,
@@ -1783,10 +1806,124 @@
       "name": null,
       "joined_day": 21,
       "story_told": false
+    },
+    {
+      "id": 214,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 215,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 216,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 217,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 218,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 219,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 220,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 221,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 222,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 223,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 224,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 225,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 226,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 227,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 228,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 229,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 230,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 231,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 232,
+      "name": null,
+      "joined_day": 22,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-19T04:42:13Z"
+  "last_comment_checked": "2026-12-19T11:20:19Z"
 }

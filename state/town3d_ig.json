@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-19T09:40:00+02:00",
+  "last_comment_checked": "2026-12-20T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -322,6 +322,16 @@
       "video": "town3d_ig_day21.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-19 ~09:40 Israel; 5 newest reels checked, newest is 6 days old, no house requests",
       "story": "town_story_ig_princer.mp4"
+    },
+    {
+      "day": 22,
+      "date": "2026-12-20",
+      "subscribers": 194,
+      "residents": 194,
+      "new_named": [],
+      "video": "town3d_ig_day22.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-20 ~09:40 Israel; 5 newest reels checked, newest is 7 days old, no house requests",
+      "story": "town_story_ig_sarita.mp4"
     }
   ],
   "residents": [
@@ -605,7 +615,7 @@
       "id": 30,
       "name": "Sarita",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "sarita_luv.u",
       "source": "Instagram comment on reel DgcMUKAOqqO (read in Chrome 2026-12-02)"
@@ -1799,12 +1809,6 @@
     },
     {
       "id": 194,
-      "name": null,
-      "joined_day": 9,
-      "story_told": false
-    },
-    {
-      "id": 195,
       "name": null,
       "joined_day": 9,
       "story_told": false

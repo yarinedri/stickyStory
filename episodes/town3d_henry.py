@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v6.11 (2026-12-20): daily spice - new stranger shot on the countdown line: after the crash zoom a hard cut close on him while he
+# slowly lifts a hand to his hood... and stops ('Only N to go').
 # v6.10 (2026-12-19): daily spice - cold open: the very first frames are the stranger's red eyes in the dark (0.7 s, boom),
 # then a hard cut to Henry's sunny 'Welcome to Sticky Town!'.
 # v6.9 (2026-12-18): daily spice - payoff on the last line: right after 'My name is ...' is posted, a hard cut to a new house
@@ -29,6 +31,7 @@
 # Only 250 matters for the stranger: he is unmasked at 250, nothing happens before.
 # Run: STICKY_STATE=../state/town3d.json python town3d.py town3d_henry out.mp4 [frame list]
 import os, math
+import numpy as np
 import engine as E
 import town3d_daily as D
 from town3d_daily import FREE, s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
@@ -163,6 +166,18 @@ def s_dive(bt, d, tt):       # crash zoom: from high over the town straight down
     tgt = v3((SX - 4, 0, SZ + 2), (SX, 2.0, SZ), u)
     return base(cam, tgt, A=henry('stand', tt), hs=hs, fog=FAR)
 
+def s_hood(bt, d, tt):       # close on the stranger: his hand goes up to the hood... and stops there
+    u = ez(bt / d); k = ez((bt - 0.1) / 0.7)
+    J = [None if j is None else np.array(j, float) for j in stranger(tt)]
+    head, sh = J[0], J[6]
+    out = (sh - J[3]) / np.linalg.norm(sh - J[3])     # away from the body, on the side of the raised arm
+    hand = J[8] * (1 - k) + (head + out * 0.36 + np.array([0, 0.12 + 0.015 * math.sin(tt * 9), 0])) * k
+    J[7] = J[7] * (1 - k) + ((sh + hand) / 2 + out * 0.34 + np.array([0, -0.06, 0])) * k
+    J[8] = hand
+    s = base(v3((SX - 4.2, 2.5, SZ + 6.0), (SX - 2.9, 2.6, SZ + 4.1), u), (SX, 2.25, SZ))
+    s['B'] = J; s['bdark'] = 1.0; s['crack'] = (SX, 0.0, SZ, 9.0)
+    return s
+
 def s_newhouse(bt, d, tt):   # the next empty lot: a new house springs up, neighbors cheer
     lots = list(RES_LOTS); new = FREE[0] if FREE else lots.pop()   # full grid: the newest house springs up again
     lx, lz = new
@@ -215,8 +230,8 @@ beats = [
          sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=s_note,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
-    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(alive(with_stranger(s_dive), 'park')),
-         tension=2, min=2.6),
+    dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(cut(alive(with_stranger(s_dive), 'park'), s_hood)),
+         sfx=[("heartbeat", 1.4, 0.6)], tension=2, min=2.9),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
          scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
          sfx=[("whoosh", 0.2, 0.5), ("boom", 0.6, 0.6)], tension=1, min=3.4),
