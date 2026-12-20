@@ -17,7 +17,7 @@ uniform float visA; uniform float visB;
 uniform vec3 JC[84]; uniform vec4 crowdI[6];        // townsfolk: 6 extra stickmen (x: visible, y: colour 0-5)
 uniform vec4 cars[8]; uniform int nCar;             // x, z, heading, colour 0-3
 uniform vec4 dogs[4]; uniform int nDog;             // x, z, heading, walk phase
-uniform vec4 houses[384]; uniform int nH;
+uniform vec4 houses[384]; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
@@ -354,7 +354,7 @@ vec3 albedo(float m, vec3 p, out float sp){
   if(m<1.5){
     vec3 g=vec3(0.25,0.55,0.18)*(0.7+0.5*fbm(p.xz*0.12))*(0.88+0.2*noise(p.xz*2.5));
     // city: 14m blocks, roads at block edges, sidewalks, 2x2 lots per block
-    if(abs(p.x)<49.4 && p.z<35.4 && p.z>-49.4){
+    if(abs(p.x)<roadX && p.z<35.4 && p.z>-49.4){
       vec2 l=mod(p.xz+7.,14.)-7.; vec2 a=abs(l); float mm=max(a.x,a.y);
       if(mm>5.4){
         g=vec3(0.24,0.24,0.26)*(0.9+0.12*noise(p.xz*3.));
@@ -488,6 +488,8 @@ class GL:
             else:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
         hs = sc.get('houses', [])[:384]
+        mx = max([abs(h[0]) for h in hs] + [abs(l[0]) for l in sc.get('lots', [])[:16]] + [0.0])
+        self.set('roadX', max(49.4, 14 * round(mx / 14) + 7.4))
         self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (384 - len(hs)))
         cr = sc.get('crowd', [])[:6]
         jc = []; ci = []

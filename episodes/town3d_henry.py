@@ -1,4 +1,7 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v7 (2026-12-20, approved by the user): follower names are back on the houses (s_fly: flight over the streets with name signs),
+# a quick scene right after 'Look how big' shows every new house popping up and then each new named neighbor at their own
+# house (MEET beats, built from the state file), narrator am_adam. Only people who commented a name get a name sign.
 # v6.11 (2026-12-20): daily spice - new stranger shot on the countdown line: after the crash zoom a hard cut close on him while he
 # slowly lifts a hand to his hood... and stops ('Only N to go').
 # v6.10 (2026-12-19): daily spice - cold open: the very first frames are the stranger's red eyes in the dark (0.7 s, boom),
@@ -34,10 +37,10 @@ import os, math
 import numpy as np
 import engine as E
 import town3d_daily as D
-from town3d_daily import FREE, s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
+from town3d_daily import RES, DAY, FREE, s1, s2, s4, s5, base, henry, henry_tag, ghosts_all, name_labels, MID_CAM, MID_TGT, RES_LOTS, GHOSTS, FAR, STATE, TODAY
 from town_life import alive, cut, PARK, SCHOOL
 from town3d_ep1 import v3, HX, HZ, pop
-from town3d import ez, stick3d
+from town3d import ez, stick3d, project
 from town3d_hype_mystery import SX, SZ, stranger, red_pulse
 from town3d_day_stranger import with_stranger, sc_, e7, e8, e11, note250, FOL, FOLLOW
 
@@ -213,6 +216,68 @@ def s_open(bt, d, tt):       # cold open: the stranger's eyes rush at us, then a
     if bt < COLD: return e7(bt, COLD, tt)
     return s1(bt - COLD, d - COLD, tt)
 
+NEWLOTS = [(i, p) for i, (p, r) in enumerate(zip(RES_LOTS, RES)) if r.get('joined_day') == DAY]
+ARRIVED = len(NEWLOTS)
+def shown(r): return r.get('say_as') or r['name']
+NEW = [(RES_LOTS[i], shown(r)) for i, r in enumerate(RES) if r.get('name') and DAY in (r.get('named_day'), r.get('joined_day'))]
+COLS = ["#2f7cf6", "#e67e22", "#8e44ad", "#16a085", "#c0392b"]
+
+def signs(cam, tgt, near, s=2.0):
+    """Name signs of the named houses in front of the camera; nearest first, signs that would overlap are skipped."""
+    out, boxes = [], []
+    sc = dict(cam=cam, tgt=tgt)
+    for i, ((x, z), q) in enumerate(zip(RES_LOTS, RES)):
+        if not q.get('name'): continue
+        pr = project(sc, (x, 3.6, z))
+        if pr and pr[2] < near: out.append((pr[2], pr[0], pr[1], (x, 3.6, z), i, q))
+    labs = []
+    for dep, px, py, P, i, q in sorted(out, key=lambda t: t[0]):
+        k = max(0.55, min(1.4, 9.0 / dep)) * s; w = (len(shown(q)) * 19 + 50) * k / 2 + 8; h = 36 * k + 6
+        if px < 20 or px > 1060: continue
+        px = min(max(px, w + 16), 1064 - w)            # the sign is kept inside the frame, like tag() does
+        if py < 470 or py > 1500: continue
+        if any(abs(px - x2) < w + w2 and abs(py - y2) < h + h2 for x2, y2, w2, h2 in boxes): continue
+        boxes.append((px, py, w, h)); labs.append((P, shown(q), dict(bg=COLS[i % 5], size=32, s=s)))
+    return labs[::-1]
+
+def s_fly(bt, d, tt):        # flight over the named streets
+    u = bt / d
+    cam = v3((-3.0, 31.0, 46.0), (0.0, 26.0, 33.0), u); tgt = (cam[0], 0.0, cam[2] - 26.0)
+    hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
+    return base(cam, tgt, A=henry('wave', tt), hs=hs, labels=signs(cam, tgt, 60), fog=FAR)
+
+def s_arrive(bt, d, tt):     # every house that joined today pops up, one after the other
+    new = {i: k for k, (i, _) in enumerate(NEWLOTS)}; gap = (d * 0.65) / max(1, ARRIVED)
+    hs = [(x, z, pop(bt, 0.15 + gap * new[i], 0.35) if i in new else 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
+    streets = [round(p[0] / 14) for _, p in NEWLOTS]; st = max(set(streets), key=streets.count)      # the street with most newcomers
+    zs = [p[1] for _, p in NEWLOTS if round(p[0] / 14) == st]; cx, z0, z1 = st * 14, max(zs), min(zs)
+    u = ez(bt / d); cam = v3((cx + 3.0, 27.0, z0 + 27.0), (cx, 23.0, z0 + 20.0), u)
+    labs = [((x, 4.2, z), "NEW", dict(bg="#27ae60", size=32, s=1.9)) for i, (x, z) in NEWLOTS if round(x / 14) == st and bt > 0.3 + gap * new[i]]
+    return base(cam, (cx, 0.0, (z0 * 0.6 + z1 * 0.4)), hs=hs, labels=labs, fog=FAR)
+
+def s_meet(lot, name, k):    # one new neighbor: waves in front of the house with the name sign on it
+    lx, lz = lot; side = 1 if k % 2 == 0 else -1
+    def f(bt, d, tt):
+        u = ez(bt / d)
+        hs = [(x, z, 1.0, 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
+        back = (lz + 2.5) % 14 == 0                # back row: look over the roof of the house in front
+        cy, cz = (12.5, 9.5) if back else (7.5, 11.5)
+        s = base(v3((lx + side * 3.0, cy, lz + cz), (lx + side * 1.6, cy - 1.0, lz + cz - 1.5), u), (lx, 2.2, lz), hs=hs)
+        s['crowd'] = [(stick3d(lx - side * 1.0, lz + 2.2, 0.15 * side, 'cheer' if k % 2 else 'wave', tt + k), (k + 1) % 6)]
+        p = E.ease_out_back(min(1, max(0.01, bt / 0.22)))
+        s['labels'] = [((lx, 3.9, lz), name, dict(bg=COLS[k % 5], size=44, s=2.2 * p))]
+        return s
+    return f
+
+meet = []
+if ARRIVED:
+    meet.append(dict(say=f"{ARRIVED} new {'house' if ARRIVED == 1 else 'houses'} since yesterday!", title=f"+{ARRIVED} NEW {'HOUSE' if ARRIVED == 1 else 'HOUSES'}", scene=s_arrive,
+                     sfx=[("pop", 0.2 + 0.25 * i, 0.35) for i in range(min(ARRIVED, 7))], tension=1, min=2.2))
+for k, (lot, name) in enumerate(NEW[:8]):
+    last = k == len(NEW[:8]) - 1
+    meet.append(dict(say=("Say hi to " if k == 0 else "And " if last else "") + name + "!", title="NEW NEIGHBOR!", scene=s_meet(lot, name, k),
+                     sfx=[("whoosh", 0.0, 0.35), ("ding", 0.12, 0.4)], tension=1, min=0.9))
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
@@ -223,7 +288,8 @@ beats = [
          scene=cut(STREET, PARKS, s_newhouse), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
          "Look how big it's getting!", title=f"POPULATION: {PEOPLE}",
-         scene=cut(SCHOOLS, alive(s_houses, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
+         scene=cut(SCHOOLS, alive(s_fly, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
+    *meet,
     dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=cut(s_watch, e7),
          sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7), ("boom", 1.9, 0.5)], tension=2, pre=0.3, min=3.2),
     dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, e11),
@@ -236,11 +302,11 @@ beats = [
          scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
          sfx=[("whoosh", 0.2, 0.5), ("boom", 0.6, 0.6)], tension=1, min=3.4),
     dict(say="Then write your name in the comments, and we'll put it on your house!", title="WRITE YOUR NAME IN THE COMMENTS",
-         scene=with_comment(cut(alive(s_houses, 'street', 'park'), s_yourhouse)), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5), ("pop", 3.1, 0.5)],
+         scene=with_comment(cut(alive(s_fly, 'street', 'park'), s_yourhouse)), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5), ("pop", 3.1, 0.5)],
          tension=1, post=1.4, min=4.2),
 ]
 if SUBS >= 250:
     raise SystemExit("250 reached: the stranger reveal is a milestone video, not this script")
 
 STORY = dict(D.STORY, slug=f"henry_video_{TODAY['date']}", tag="STICKY TOWN", population=PEOPLE, beats=beats,
-             voices={'n': os.environ.get('HENRY_VOICE', 'am_puck')}, speed=float(os.environ.get('HENRY_SPEED', '1.08')))
+             voices={'n': os.environ.get('HENRY_VOICE', 'am_adam')}, speed=float(os.environ.get('HENRY_SPEED', '1.08')))

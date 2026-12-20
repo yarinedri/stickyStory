@@ -21,6 +21,10 @@ BLOCKS = [(0, 0), (-14, 0), (0, 14), (-14, 14), (14, 14), (-28, 0), (-28, 14), (
 # bigger towns (80+ houses): the rest of the city grid, nearest blocks first
 BLOCKS += sorted([(x, z) for x in range(-42, 43, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
                  key=lambda b: (abs(b[0]) + abs(b[1]), b))
+# 2026-12-20: the map had only 148 lots, so residents after that had no house. New streets (columns left and right of the
+# town), filled one street at a time so one day's newcomers live together. Room for 380 houses (shader limit 384).
+BLOCKS += sorted([(x, z) for x in range(-112, 113, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
+                 key=lambda b: (abs(b[0]), b[0], -b[1]))
 LOT_ORDER = []
 for bx, bz in BLOCKS:
     if (bx, bz) in GHOST_BLOCKS: continue
