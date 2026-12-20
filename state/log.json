@@ -222,6 +222,36 @@
       "residents": 195,
       "new_named": [],
       "note": "count read in Chrome (195, unchanged); 5 newest reels checked, no house requests; Henry v6.10; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-20",
+      "day": 22,
+      "platform": "youtube",
+      "growth": "town3d_day22.mp4",
+      "story": "town_story_younes.mp4",
+      "subscribers": 239,
+      "residents": 232,
+      "new_named": [
+        "ladyskyify",
+        "coole_Tomate",
+        "FatimaNaseri-y7i"
+      ],
+      "video_id": "1zB4cB4Vpkk",
+      "publish": "2026-12-20T13:00+02:00",
+      "via": "Windsor upload_video",
+      "title": "Who moved into Sticky Town? 👀 11 to go #shorts",
+      "note": "count Windsor 239 = Metricool YTEV01 2026-12-19; Henry v6.11 the stranger reaches for his hood; story not uploaded (Windsor 1/day); 3CCwvHOsHAA (day 21) added to PLSWL8NASLy1A; 230+ reached: town-hall 3D model needed before 250"
+    },
+    {
+      "date": "2026-12-20",
+      "day": 22,
+      "platform": "instagram",
+      "growth": "town3d_ig_day22.mp4",
+      "story": "town_story_ig_sarita.mp4",
+      "subscribers": 194,
+      "residents": 194,
+      "new_named": [],
+      "note": "count read in Chrome (195 -> 194, newest unnamed removed); 5 newest reels checked, no house requests; Henry v6.11; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
     }
   ],
   "town": [
