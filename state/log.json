@@ -252,6 +252,38 @@
       "residents": 194,
       "new_named": [],
       "note": "count read in Chrome (195 -> 194, newest unnamed removed); 5 newest reels checked, no house requests; Henry v6.11; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-21",
+      "day": 23,
+      "platform": "youtube",
+      "growth": "town3d_day23.mp4",
+      "story": "town_story_fellaguilar.mp4",
+      "subscribers": 257,
+      "residents": 250,
+      "new_named": [
+        "DavidWeber-d2o",
+        "HumayonHabibzada",
+        "Ken-4cast",
+        "yuikidz7906",
+        "maanjay1434"
+      ],
+      "video_id": "OP9R6X7kqoQ",
+      "publish": "2026-12-21T13:00+02:00",
+      "via": "Windsor upload_video",
+      "title": "We finally saw his face... 😱 Sticky Town hit 250! #shorts",
+      "note": "250 REVEAL video (town3d_reveal.py), rendered before the comments could be read (it shows no names); story not uploaded (Windsor 1/day); 1zB4cB4Vpkk (day 22) added to PLSWL8NASLy1A; town3d_invasion.py does not exist yet: no YouTube growth video from day 24 until it is built"
+    },
+    {
+      "date": "2026-12-21",
+      "day": 23,
+      "platform": "instagram",
+      "growth": "town3d_ig_day23.mp4",
+      "story": "town_story_ig_dhavnn.mp4",
+      "subscribers": 193,
+      "residents": 193,
+      "new_named": [],
+      "note": "count read in Chrome (194 -> 193, newest unnamed removed); 5 newest reels checked, no house requests; Henry v7.1; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
     }
   ],
   "town": [

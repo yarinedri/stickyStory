@@ -334,10 +334,17 @@
       "date": "2026-12-21",
       "subscribers": 257,
       "residents": 250,
-      "new_named": [],
+      "new_named": [
+        "DavidWeber-d2o",
+        "HumayonHabibzada",
+        "Ken-4cast",
+        "yuikidz7906",
+        "maanjay1434"
+      ],
       "video": "town3d_day23.mp4",
-      "source": "Windsor subscriber_count 257 (2026-12-21 ~09:38); Metricool YTEV01 2026-12-20 = 256",
-      "story": "town_story_fellaguilar.mp4"
+      "source": "Windsor subscriber_count 257 (2026-12-21 ~09:38); Metricool YTEV01 2026-12-20 = 256; comments read from Windsor after 10:00",
+      "story": "town_story_fellaguilar.mp4",
+      "reveal": true
     }
   ],
   "residents": [
@@ -931,33 +938,48 @@
     },
     {
       "id": 66,
-      "name": null,
+      "name": "DavidWeber-d2o",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "say_as": "David",
+      "named_day": 23,
+      "source": "YouTube comment 'Can i have a Tiny bakery please i subbed and my name Is David' 2026-12-20T11:25:23Z"
     },
     {
       "id": 67,
-      "name": null,
+      "name": "HumayonHabibzada",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Humayon",
+      "named_day": 23,
+      "source": "YouTube comment 'Can i have an mall im subbed my name is Humayon' 2026-12-20T11:44:07Z"
     },
     {
       "id": 68,
-      "name": null,
+      "name": "Ken-4cast",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Ken",
+      "named_day": 23,
+      "source": "YouTube comment 'I subscribed, so can i get a house thats upside down?' 2026-12-20T12:18:00Z"
     },
     {
       "id": 69,
-      "name": null,
+      "name": "yuikidz7906",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Yuina",
+      "named_day": 23,
+      "source": "YouTube comment 'I subbed, my name is yuina also can my roof be blue' 2026-12-20T12:20:10Z"
     },
     {
       "id": 70,
-      "name": null,
+      "name": "maanjay1434",
       "joined_day": 7,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Nana",
+      "named_day": 23,
+      "source": "YouTube comment 'My name is nana can i have a pink house' 2026-12-20T12:50:27Z"
     },
     {
       "id": 71,
@@ -2043,5 +2065,5 @@
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-19T11:20:19Z"
+  "last_comment_checked": "2026-12-20T12:50:27Z"
 }
