@@ -107,6 +107,7 @@ def build(story, out_path, preview_frames=None):
     pk = np.max(np.abs(narr)) or 1
     narr = narr / pk * 0.92
     def tension(x):
+        if story.get('tension_at'): return story['tension_at'](x)
         for (st, d), b in zip(tl, beats):
             if st <= x < st + d: return b.get('tension', 0)
         return 0

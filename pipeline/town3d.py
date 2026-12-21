@@ -25,6 +25,10 @@ uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
 uniform float parkP; uniform float schoolP; uniform float hallP;   // 0..1: how far each building has risen
 uniform vec4 portal; uniform float portalEyes;       // portal: x, z, radius, open 0..1; eyes: how many red eyes look out
+uniform float cast2;                                 // 1 = the 2026-12-21 characters (clothes, real faces, outline); 0 = the old stickmen
+uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 0-5): mouth open, smile, brow (+angry), eye open | look x, y, badge, hair style
+uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
+float gC=1e9;                                        // distance to the nearest character (for the outline)
 uniform float bCap;                                  // B wears a pink cap (Instagram Henry)
 uniform float night; uniform vec4 glowP; uniform vec4 crack; uniform float bDark;
 out vec4 frag;
@@ -87,6 +91,90 @@ vec2 figure(vec3 p, vec3 J[14], float vis, float bodyMat, bool cap){
     res=opU(res, vec2(min(cd,br), bodyMat>15.5?19.:8.));
   }
   return res;
+}
+
+// ---- characters v2: part ids 110 + 8*f + (0 head, 1 top, 2 trousers, 3 hat/hair, 4 shoes, 5 hands, 6 sole/white)
+float sdEll(vec3 p, vec3 r){ float k0=length(p/r), k1=length(p/(r*r)); return k0*(k0-1.)/k1; }
+vec2 figure2(vec3 p, vec3 J[14], int f){
+  float k=length(J[1]-J[2])/0.74; float bb=length(p-J[2]-vec3(0.,0.12*k,0.))-1.45*k;
+  if(bb>0.4) return vec2(bb,0.);
+  float id=110.+8.*float(f); vec3 fw=J[13]; vec3 up=normalize(J[0]-J[1]); vec3 sd=normalize(cross(up,fw)); up=cross(fw,sd);
+  vec3 fl=normalize(vec3(fw.x,0.,fw.z)+vec3(1e-4,0.,0.)); vec3 sf=vec3(fl.z,0.,-fl.x);
+  vec3 ch=mix(J[2],J[1],0.72);
+  // hoodie: soft barrel body, sleeves, cuffs, hood roll around the neck
+  vec3 q=p-ch; vec3 lq=vec3(dot(q,sf),q.y,dot(q,fl));
+  float top=sdRC(p,J[2]+vec3(0.,0.02*k,0.),ch,0.185*k,0.2*k);
+  top=smin(top,sdCap(p,J[3]+(J[6]-J[3])*0.12,J[6]+(J[3]-J[6])*0.12,0.105*k),0.09*k);
+  float sl=min(min(sdRC(p,J[3],J[4],0.092*k,0.078*k),sdRC(p,J[4],J[5],0.078*k,0.07*k)),min(sdRC(p,J[6],J[7],0.092*k,0.078*k),sdRC(p,J[7],J[8],0.078*k,0.07*k)));
+  top=smin(top,sl,0.035*k);
+  vec2 res=vec2(top,id+1.);
+  { vec3 nq=p-mix(J[1],J[0],0.12); float h=dot(nq,up); float ring=length(vec2(length(nq-up*h)-0.125*k,h))-0.055*k; res.x=smin(res.x,ring,0.02*k); }
+  float hd=min(length(p-J[5]-(J[5]-J[4])*0.12),length(p-J[8]-(J[8]-J[7])*0.12))-0.082*k; res=opU(res,vec2(hd,id+5.));
+  float lg=min(min(sdRC(p,J[2],J[9],0.125*k,0.098*k),sdRC(p,J[9],J[10],0.098*k,0.085*k)),min(sdRC(p,J[2],J[11],0.125*k,0.098*k),sdRC(p,J[11],J[12],0.098*k,0.085*k)));
+  res=opU(res,vec2(lg,id+2.));
+  for(int s=0;s<2;s++){ vec3 a=s==0?J[10]:J[12]; vec3 c=p-a-fl*0.07*k-vec3(0.,0.03*k,0.); vec3 l=vec3(dot(c,sf),c.y,dot(c,fl));
+    float sh=sdEll(l,vec3(0.105,0.095,0.185)*k); sh=max(sh,-(l.y+0.05*k)); res=opU(res,vec2(sh,id+4.));
+    res=opU(res,vec2(sdRBox(l+vec3(0.,0.06*k,0.),vec3(0.1,0.028,0.18)*k,0.025*k),id+6.)); }
+  // head: slightly wide, with ears; hat or hair
+  vec3 hp=p-J[0]; vec3 h=vec3(dot(hp,sd),dot(hp,up),dot(hp,fw))/k;
+  float head=sdEll(h,vec3(0.335,0.33,0.32)); head=smin(head,sdEll(h-vec3(0.,-0.13,0.03),vec3(0.27,0.2,0.26)),0.08);
+  head=min(head,sdEll(vec3(abs(h.x)-0.335,h.y+0.02,h.z),vec3(0.05,0.08,0.06)));
+  res=opU(res,vec2(head*k,id));
+  float st=fLk[f].w;
+  if(st<0.5){ // cap: worn high, so the eyes are free
+    float dome=max(sdEll(h-vec3(0.,0.03,-0.015),vec3(0.365,0.36,0.36)),-(h.y-0.2+0.12*h.z));
+    vec3 b=h-vec3(0.,0.195,0.29); b.y-=0.32*b.z-0.35*b.x*b.x; float br=max(sdEll(vec3(b.x,b.y*0.3,b.z),vec3(0.265,0.2,0.18)),abs(b.y)-0.018)-0.006;
+    res=opU(res,vec2(min(dome,br)*0.8*k,id+3.)); res=opU(res,vec2((length(h-vec3(0.,0.39,-0.015))-0.035)*k,id+3.));
+  } else {
+    float hr=max(sdEll(h-vec3(0.,0.035,-0.03),vec3(0.37,0.36,0.355)),-(h.y-0.2+0.75*min(max(h.z,-0.25),0.02)));
+    if(st<1.5){ hr=smin(hr,sdEll(h-vec3(0.06,0.315,0.17),vec3(0.24,0.09,0.13)),0.05); }                                  // short with a quiff
+    else if(st<2.5){ hr=min(hr,sdEll(h-vec3(0.,-0.12,-0.2),vec3(0.34,0.38,0.17))); hr=smin(hr,sdEll(h-vec3(-0.08,0.29,0.18),vec3(0.24,0.085,0.1)),0.05); }  // long
+    else if(st>3.5){ // the stranger: a pointed hood and a long cloak
+      hr=sdEll(h-vec3(0.,0.02,-0.06),vec3(0.44,0.47,0.44)); hr=smin(hr,sdEll(h-vec3(0.,0.42,-0.16),vec3(0.16,0.2,0.2)),0.12); hr=max(hr,-sdEll(h-vec3(0.,-0.03,0.36),vec3(0.31,0.35,0.42)));
+      float ck=sdRC(p,vec3(J[2].x,J[2].y-0.62*k,J[2].z),ch+vec3(0.,0.05*k,0.),0.36*k,0.215*k); float an=atan(dot(p-J[2],sf),dot(p-J[2],fl)); ck+=0.018*k*sin(an*9.)*clamp((ch.y-p.y)/k,0.,1.);
+      res=opU(res,vec2(max(ck,-(p.y-J[2].y+0.8*k)),id+1.)); }
+    else { hr=min(hr,length(h-vec3(0.,0.42,-0.1))-0.15); }                                                         // bun
+    res=opU(res,vec2(hr*0.85*k,id+3.));
+  }
+  gC=min(gC,res.x); return res;
+}
+vec3 toon2(float m, vec3 p, out float sp, out float glow){
+  sp=0.12; glow=0.; int f=int((m-109.5)/8.); int part=int(m-110.+0.5)-8*f;
+  vec3 J0,J1,J2,F; if(f==0){ J0=JA[0]; J1=JA[1]; J2=JA[2]; F=JA[13]; } else if(f==1){ J0=JB[0]; J1=JB[1]; J2=JB[2]; F=JB[13]; } else { int o=(f-2)*14; J0=JC[o]; J1=JC[o+1]; J2=JC[o+2]; F=JC[o+13]; }
+  float k=length(J1-J2)/0.74; bool dark=((f==1)&&(p.y<bDark*3.4))||fLk[f].w>3.5;
+  vec3 col=part==5?fCol[f*5]:part==6?vec3(0.95):fCol[f*5+(part==0?0:part)];
+  vec3 fl=normalize(vec3(F.x,0.,F.z)+vec3(1e-4,0.,0.)); vec3 sf=vec3(fl.z,0.,-fl.x);
+  if(part==1){ vec3 c=p-mix(J2,J1,0.6); vec2 u=vec2(dot(c,sf),dot(c,normalize(J1-J2)))/k; float front=dot(c,fl);
+    float bd=fLk[f].z; if(front>0.05*k){
+      if(bd>0.5&&bd<1.5){ vec2 t=u-vec2(-0.01,0.02); if(t.x>-0.055&&abs(t.y)<0.075*(1.-(t.x+0.055)/0.125)&&t.x<0.07) col=vec3(0.98); }            // red town: a triangle
+      if(bd>1.5){ float rr=length(u-vec2(0.,0.02)); if(abs(rr-0.07)<0.017||rr<0.026) col=vec3(0.98); }                                              // pink town: a ring
+      if(abs(u.x)<0.006&&u.y<-0.12) col*=0.7; }
+    if(bd>1.5&&!(col.r>0.97&&col.g>0.97)) col=mix(vec3(0.42,0.12,0.8),vec3(0.98,0.22,0.42),smoothstep(-0.35,0.3,(p.y-J1.y)/k+0.25));
+    if(fract(u.y*1.)<0.) col*=0.9; }
+  if(part==0){
+    vec3 up=normalize(J0-J1); vec3 sd=normalize(cross(up,F)); up=cross(F,sd); vec3 h=vec3(dot(p-J0,sd),dot(p-J0,up),dot(p-J0,F))/k;
+    vec4 e=fEx[f]; vec2 lk=fLk[f].xy; float aa=0.006;
+    if(h.z>0.05){
+      col=mix(col,col*vec3(1.05,0.72,0.68),0.55*(1.-smoothstep(0.02,0.075,length((vec2(abs(h.x)-0.2,h.y+0.115))*vec2(0.9,1.3)))));      // cheeks
+      vec2 c=vec2(abs(h.x)-0.118,h.y-0.015); float sx=sign(h.x); float eo=clamp(e.w,0.04,1.35);
+      float ew=length(c/vec2(0.082,0.1*eo))-1.; float lid=1.-smoothstep(-0.02,0.1,ew);
+      vec3 ec=vec3(0.99); vec2 pu=vec2(h.x-sx*0.118,h.y-0.015)-lk*vec2(0.032,0.035)-vec2(-sx*0.01,0.);
+      float pr=0.05*mix(1.,0.72,smoothstep(1.05,1.3,eo)); ec=mix(ec,vec3(0.03,0.025,0.03),1.-smoothstep(pr-aa,pr+aa,length(pu)));
+      ec=mix(ec,vec3(1.),1.-smoothstep(0.012,0.02,length(pu-vec2(0.018,0.022))));
+      if(dark){ ec=vec3(1.,0.03,0.02); glow=lid; }
+      float rim=(1.-smoothstep(0.05,0.2,ew))-lid; col=mix(col,vec3(0.05,0.035,0.04),clamp(rim,0.,1.)*0.9); col=mix(col,ec,lid);
+      // brows: + = angry (inner end down), - = worried
+      vec2 b=vec2(abs(h.x)-0.12,h.y-0.147-0.03*max(eo-1.,0.)*3.); b.y-=e.z*0.36*b.x; float bw=max(abs(b.x)-0.078,abs(b.y+1.8*b.x*b.x)-0.019);
+      if(!dark) col=mix(col,vec3(0.1,0.06,0.04),1.-smoothstep(-aa,aa,bw));
+      // mouth: a curve that opens while he talks
+      vec2 mo=vec2(h.x,h.y+0.15); float w=0.085-0.02*e.x+0.02*abs(e.y); float cv=e.y*2.6*(mo.x*mo.x-0.35*w*w); float op=0.006+0.06*e.x;
+      float md=max(abs(mo.x)-w,0.)+max(abs(mo.y-cv+0.3*op)-op*sqrt(max(0.,1.-mo.x*mo.x/(w*w))),0.);
+      if(!dark){ float mm=1.-smoothstep(0.002,0.009,md); vec3 mc=vec3(0.22,0.03,0.05); if(e.x>0.18){ if(mo.y-cv>op*0.25) mc=vec3(0.97); if(mo.y-cv<-op*0.75) mc=vec3(0.88,0.3,0.34); } col=mix(col,mc,mm); }
+    }
+  }
+  if(part==4) sp=0.35;
+  if(dark&&glow<0.01) col=fLk[f].w>3.5?(part==0?vec3(0.004):vec3(0.035,0.032,0.05)):vec3(0.012);
+  return col;
 }
 
 vec2 house(vec3 p, vec4 h, int i){
@@ -343,7 +431,7 @@ vec2 dog(vec3 p, vec4 g){
   return vec2(d,99.);
 }
 vec2 map(vec3 p){
-  vec2 r=vec2(p.y,1.);
+  vec2 r=vec2(p.y,1.); gC=1e9;
   r=opU(r, trees(p));
   // a whole block whose box is farther than the nearest surface so far can't win: skip its houses
   for(int b=0;b<64;b++){ if(b>=nB) break;
@@ -355,11 +443,14 @@ vec2 map(vec3 p){
   r=opU(r, school(p));
   r=opU(r, townhall(p));
   r=opU(r, portalSD(p));
+  if(cast2>0.5){ if(visA>0.5) r=opU(r,figure2(p,JA,0)); if(visB>0.5) r=opU(r,figure2(p,JB,1)); }
+  else {
   r=opU(r, figure(p,JA,visA,6.,true));
-  r=opU(r, figure(p,JB,visB,16.,bCap>0.5));
+  r=opU(r, figure(p,JB,visB,16.,bCap>0.5)); }
   for(int k=0;k<6;k++){ if(crowdI[k].x<0.5) continue;
     float cb=length(p-JC[k*14+2])-1.6; if(cb>0.4){ r=opU(r,vec2(cb,0.)); continue; }
     vec3 J[14]; for(int j=0;j<14;j++) J[j]=JC[k*14+j];
+    if(cast2>0.5) r=opU(r,figure2(p,J,k+2)); else
     r=opU(r, figure(p,J,1.,80.+2.*crowdI[k].y,false)); }
   for(int i=0;i<8;i++){ if(i>=nCar) break; r=opU(r,car(p,cars[i])); }
   for(int i=0;i<4;i++){ if(i>=nDog) break; r=opU(r,dog(p,dogs[i])); }
@@ -486,19 +577,20 @@ void main(){
   vec3 fw=normalize(camTgt-camPos); vec3 rt=normalize(cross(fw,vec3(0.,1.,0.))); vec3 up=cross(rt,fw);
   vec3 rd=normalize(uv.x*rt+uv.y*up+fl*fw);
   vec3 ro=camPos;
-  float t=0.05, m=-1.;
-  for(int i=0;i<220;i++){ vec2 h=map(ro+rd*t); if(h.x<0.0012*t){ m=h.y; break; } t+=h.x*0.9; if(t>tmax) break; }
+  float t=0.05, m=-1., ol=1e9, olt=0.;
+  for(int i=0;i<220;i++){ vec2 h=map(ro+rd*t); if(gC/t<ol){ ol=gC/t; olt=t; } if(h.x<0.0012*t){ m=h.y; break; } t+=h.x*0.9; if(t>tmax) break; }
   vec3 col;
   if(m<0.){ col=sky(rd); }
   else {
-    vec3 p=ro+rd*t; vec3 n=nrm(p); float sp; vec3 alb=albedo(m,p,sp);
+    vec3 p=ro+rd*t; vec3 n=nrm(p); float sp; float eg=0.; vec3 alb=m>109.5?toon2(m,p,sp,eg):albedo(m,p,sp);
     float dif=clamp(dot(n,SUN),0.,1.);
     float sh=dif>0.001?shadow(p+n*0.01,SUN):0.;
     float a=ao(p,n);
     vec3 lin=dif*sh*vec3(1.3,1.17,1.0)*1.25;
     lin+=(0.55+0.45*n.y)*vec3(0.5,0.64,0.9)*0.55*a;
     lin+=clamp(dot(n,normalize(vec3(-SUN.x,0.,-SUN.z))),0.,1.)*vec3(0.4,0.35,0.25)*0.22*a;
-    lin*=mix(1.,0.07,night);
+    if(m>109.5) lin=mix(lin,vec3(1.45,1.38,1.3),mod(m-109.5,8.)<1.?0.55:0.22);     // characters get their own soft fill light
+    lin*=mix(1.,m>109.5?0.2:0.07,night);
     lin+=night*(0.55+0.45*n.y)*vec3(0.22,0.28,0.55)*0.28*a;
     if(glowP.w>0.){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=glowP.w*vec3(1.,0.12,0.06)*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.12); }
     if(portal.w>0.01){ vec3 gv=vec3(portal.x,portal.z+0.35,portal.y)-p; float gd=length(gv); lin+=portal.w*vec3(1.,0.18,0.75)*1.5*(0.4+0.6*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.05); }
@@ -515,6 +607,8 @@ void main(){
           float e=1.-smoothstep(0.085,0.12,length(f*vec2(1.,0.62)/vec2(1.,1.))); col=mix(col,vec3(6.,0.08,0.03),e*bl); } }
     }
     if(m>17.5 && m<18.5) col=vec3(6.,0.06,0.03);
+    if(eg>0.01) col=mix(col,vec3(6.,0.06,0.03),eg);
+    if(m>117.5 && m<125.5 && bDark>0.01 && bDark<0.99) col+=vec3(5.,1.1,0.2)*(1.-smoothstep(0.,0.13,abs(p.y-bDark*3.4)));
     if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55;
     if(m<1.5 && crack.w>0.){ vec2 q=p.xz-crack.xz; float rr=length(q); float ang=atan(q.y,q.x);
       float ray=abs(sin(ang*4.+noise(q*0.45)*3.5)); float wd=0.16*clamp(1.-rr/crack.w,0.,1.);
@@ -527,6 +621,7 @@ void main(){
     float fog=1.-exp(-fogk*t*t);
     col=mix(col, sky(rd)*0.95, fog);
   }
+  if(cast2>0.5 && m<109.5){ float lw=clamp(0.011/max(olt,0.5),0.0011,0.0034); col=mix(col,vec3(0.012,0.01,0.018),(1.-smoothstep(lw*0.75,lw,ol))*0.95); }     // crisp dark outline
   col*=0.6*mix(1.,0.72,night); col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);
   col=pow(clamp(col,0.,1.), vec3(1./2.2));
   col=clamp(mix(vec3(dot(col,vec3(0.299,0.587,0.114))), col, 1.3),0.,1.);
@@ -557,6 +652,8 @@ def house_blocks(hs):
         rng.append((float(i), float(i + len(g)), 3.65 * float(max(h[2] for h in g)), 0.0)); i += len(g)
     return hs, blk, rng
 
+CAST_DEF = [(0.98, 0.8, 0.64), (0.3, 0.6, 0.9), (0.2, 0.25, 0.4), (0.25, 0.15, 0.1), (0.9, 0.9, 0.92)]     # skin, top, trousers, hat/hair, shoes
+
 class GL:
     def __init__(self):
         self.ctx = moderngl.create_standalone_context()
@@ -564,7 +661,12 @@ class GL:
         vbo = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes())
         self.vao = self.ctx.simple_vertex_array(self.prog, vbo, 'in_pos')
         self.fbo = self.ctx.simple_framebuffer((W, H), components=4)
-        self.set('res', (float(W), float(H)))
+        self.ss = int(os.environ.get('SSAA', '1'))              # 2 = draw at double size and average: clean edges
+        self.set('res', (float(W * self.ss), float(H * self.ss)))
+        if self.ss > 1:
+            self.big = self.ctx.texture((W * self.ss, H * self.ss), 4); self.big.filter = (moderngl.LINEAR, moderngl.LINEAR); self.bigfbo = self.ctx.framebuffer([self.big])
+            self.down = self.ctx.program(vertex_shader=VS, fragment_shader='#version 330\nuniform sampler2D t; uniform vec2 r; out vec4 o; void main(){ o=texture(t,gl_FragCoord.xy/r); }')
+            self.down['r'].value = (float(W), float(H)); self.vao2 = self.ctx.simple_vertex_array(self.down, vbo, 'in_pos')
         self.set('hcol', HOUSE_COLS)
 
     def set(self, k, v):
@@ -608,8 +710,18 @@ class GL:
         self.set('nDog', len(ds)); self.set('dogs', [tuple(map(float, x)) for x in ds] + [(0.0, 0.0, 0.0, 0.0)] * (4 - len(ds)))
         ls = sc.get('lots', [])[:16]
         self.set('nL', len(ls)); self.set('lots', [tuple(map(float, l)) for l in ls] + [(0.0, 0.0, 0.0, 0.0)] * (16 - len(ls)))
-        self.fbo.use(); self.fbo.clear()
-        self.vao.render(moderngl.TRIANGLE_STRIP)
+        cast = sc.get('cast')
+        self.set('cast2', 1.0 if cast else 0.0)
+        if cast:                                               # cast: up to 8 dicts for A, B, crowd 0-5
+            dv = dict(ex=(0, 0.4, 0, 1), look=(0, 0), badge=0, hair=0, cols=CAST_DEF); cc = [dict(dv, **(cast[i] or {})) if i < len(cast) else dv for i in range(8)]
+            self.set('fEx', [tuple(map(float, x['ex'])) for x in cc]); self.set('fLk', [(float(x['look'][0]), float(x['look'][1]), float(x['badge']), float(x['hair'])) for x in cc])
+            self.set('fCol', [tuple(map(float, c)) for x in cc for c in x['cols']])
+        if self.ss > 1:
+            self.bigfbo.use(); self.bigfbo.clear(); self.vao.render(moderngl.TRIANGLE_STRIP)
+            self.fbo.use(); self.big.use(0); self.vao2.render(moderngl.TRIANGLE_STRIP)
+        else:
+            self.fbo.use(); self.fbo.clear()
+            self.vao.render(moderngl.TRIANGLE_STRIP)
         data = self.fbo.read(components=4)
         img = np.frombuffer(data, np.uint8).reshape(H, W, 4)[::-1]
         return img
