@@ -19,29 +19,35 @@ def built(n): return [g for g in GOALS if n >= g['followers']]
 def nxt(n): return next((g for g in GOALS if n < g['followers']), GOALS[-1])
 
 # ---------------------------------------------------------------- the two towns
-def make_town(home_block, side, n, park_block):
+HALL_BLOCK = (14, -14)                # where the renderer draws the real 3D town hall (YouTube side)
+YT_HALL = YT >= next(g['followers'] for g in GOALS if g['name'] == 'townhall')
+
+def make_town(home_block, side, n, park_block, hall_block=None):
     hx, hz = home_block
     house0 = (hx - 2.5, hz + 2.5)
     henry_at = (house0[0], house0[1] + 2.05)
     cols = [-42, -28, -14] if side < 0 else [14, 28, 42]
-    blocks = [(x, z) for x in cols for z in (-42, -28, -14, 0, 14, 28) if (x, z) != park_block]
+    blocks = [(x, z) for x in cols for z in (-42, -28, -14, 0, 14, 28) if (x, z) not in (park_block, hall_block)]
     blocks.sort(key=lambda b: (abs(b[0] - hx) + abs(b[1] - hz), -b[1]))
     four = ((-2.5, 2.5), (2.5, 2.5), (-2.5, -2.5), (2.5, -2.5))
     nine = [(ox, oz) for oz in (3.2, 0.0, -3.2) for ox in (-3.2, 0.0, 3.2)]
     sixteen = [(ox, oz) for oz in (3.6, 1.2, -1.2, -3.6) for ox in (-3.6, -1.2, 1.2, 3.6)]
     pack = n > len(blocks) * 4 - 1          # big town: 9 smaller houses per block (home block stays 4 big lots)
     dense = n > 3 + (len(blocks) - 1) * 9   # very big town: 16 tiny houses per block
-    small_lay, small_sc = (sixteen, 0.45) if dense else (nine, 0.6)
+    huge = n > 3 + (len(blocks) - 1) * 16   # 25 mini houses per block
+    twentyfive = [(ox, oz) for oz in (3.8, 1.9, 0.0, -1.9, -3.8) for ox in (-3.8, -1.9, 0.0, 1.9, 3.8)]
+    small_lay, small_sc = (twentyfive, 0.36) if huge else (sixteen, 0.45) if dense else (nine, 0.6)
     lots = []
     for bx, bz in blocks:
         small = pack and (bx, bz) != home_block
         for ox, oz in (small_lay if small else four):
             lots.append((bx + ox, bz + oz, small_sc if small else 1.0))
     lots.remove((house0[0], house0[1], 1.0))
+    assert n <= len(lots), f'no room for {n} houses'
     return dict(house0=house0, henry=henry_at, lots=lots[:n], free=[l[:2] for l in lots[n:n + 6]], park=park_block, n=n)
 
 IGT = make_town((-28, 0), -1, IG, (-14, 0))
-YTT = make_town((28, 0), 1, YT, (14, 0))
+YTT = make_town((28, 0), 1, YT, (14, 0), HALL_BLOCK if YT_HALL else None)
 
 def houses_for(T, k0, popfrom=None, bt=0.0, step=0.04):
     out = [(T['house0'][0], T['house0'][1], 1.0, k0)]
@@ -65,7 +71,7 @@ def tagB(a=1.0, s=1.6): return ((YTT['henry'][0], 2.7, YTT['henry'][1]), "YOUTUB
 
 def scene(cam, tgt, A=None, B=None, hs=None, labels=None, gh=None, fog=FAR, lots=None, arrow=None):
     return dict(cam=cam, tgt=tgt, A=A, B=B, houses=hs or [], lots=lots or [], labels=labels or [],
-                ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
+                build=dict(townhall=1.0 if YT_HALL else 0.0), ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
 
 def all_houses(): return houses_for(IGT, 0) + houses_for(YTT, 3)
 
@@ -103,7 +109,7 @@ def s_race(bt, d, tt):     # rise from YouTube Henry to the wide view of both to
     cam = (_lerp(c0[0], WIDE_CAM[0], u), logy(c0[1], WIDE_CAM[1], u), _lerp(c0[2], WIDE_CAM[2], u))
     gh, gl = both_ghosts()
     labs = [((-28, 6, 0), "INSTAGRAM TOWN", dict(bg=IG_COL, size=40, s=2.6, a=max(0, u * 2 - 1))),
-            ((28, 6, 0), "YOUTUBE TOWN", dict(bg=YT_COL, size=40, s=2.6, a=max(0, u * 2 - 1)))]
+            ((20, 6, 0), "YOUTUBE TOWN", dict(bg=YT_COL, size=40, s=2.6, a=max(0, u * 2 - 1)))]
     return scene(cam, v3(t0, WIDE_TGT, u), A=henryA('wave', tt), B=henryB('wave', tt), hs=all_houses(),
                  gh=[dict(g, a=g['a'] * max(0, u * 2 - 1)) for g in gh], labels=labs,
                  fog=math.exp(_lerp(math.log(NEAR), math.log(WFOG), u)))
@@ -119,9 +125,10 @@ def s_yt_town(bt, d, tt):
     c, g = town_cam(YTT)
     gh, gl = both_ghosts()
     hs = houses_for(IGT, 0) + houses_for(YTT, 3, popfrom=0.2, bt=bt, step=min(0.06, (d * 0.6) / max(1, YT)))
-    lots = [(x, z, 1.0, 0.0) for (x, z) in YTT['free']]
+    lots = [(x, z, 1.0, 0.0) for (x, z) in YTT['free']] if YT < 68 else []
+    hall = ((HALL_BLOCK[0], 9.5, HALL_BLOCK[1] - 1.6), "TOWN HALL BUILT!", dict(bg="#27ae60", size=32, s=2.0))
     return scene(c, g, A=henryA('stand', tt), B=henryB('shrug' if bt > d * 0.6 else 'stand', tt), hs=hs, gh=gh,
-                 labels=[gl[1], tagB(s=1.5)], lots=lots)
+                 labels=[hall if YT_HALL and bt > d * 0.45 else gl[1], tagB(s=1.5)], lots=lots)
 
 def s_wide(bt, d, tt, poseA='cheer', poseB='stand', zoom=0.0):
     u = ez(bt / d)
@@ -176,9 +183,9 @@ ig_line += f"... and a brand new {ig_built[-1]['label'].lower()}!" if ig_built e
 yt_line = f"YouTube Henry has {YT}" + (f"... and a {yt_built[-1]['label'].lower()}!" if yt_built else ". Can he catch up?")
 
 beats = [
-    dict(say="Meet Instagram Henry...", title="RACER #1", title_col="#ffffff", title_box=IG_COL,
+    dict(say="Meet Instagram Henry...", title="RACER #1", title_y=1450, title_col="#ffffff", title_box=IG_COL,
          scene=s_ig_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.7),
-    dict(say="and YouTube Henry!", title="RACER #2", title_col="#ffffff", title_box=YT_COL,
+    dict(say="and YouTube Henry!", title="RACER #2", title_y=1450, title_col="#ffffff", title_box=YT_COL,
          scene=s_yt_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.5),
     dict(say="They're in a race! Every new follower builds a house in their town.", title="1 FOLLOWER = 1 HOUSE",
          scene=s_race, sfx=[("whoosh", 0.0, 0.6)], tension=1, min=3.4),

@@ -1,5 +1,6 @@
 """Sticky Town 3D renderer: GPU ray-marched 3D stickmen/houses (moderngl) + cairo overlays + render.py audio/captions."""
 import os, sys, math
+import itertools
 import numpy as np
 import cairo, moderngl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,8 @@ uniform float visA; uniform float visB;
 uniform vec3 JC[84]; uniform vec4 crowdI[6];        // townsfolk: 6 extra stickmen (x: visible, y: colour 0-5)
 uniform vec4 cars[8]; uniform int nCar;             // x, z, heading, colour 0-3
 uniform vec4 dogs[4]; uniform int nDog;             // x, z, heading, walk phase
-uniform vec4 houses[384]; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
+uniform vec4 houses[640]; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
+uniform vec4 hblk[64]; uniform vec4 hrng[64]; uniform int nB;     // houses grouped by city block: box centre/half size (x,z), then first/last house and height
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
@@ -343,7 +345,11 @@ vec2 dog(vec3 p, vec4 g){
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.);
   r=opU(r, trees(p));
-  for(int i=0;i<384;i++){ if(i>=nH) break; if(houses[i].z>0.01) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
+  // a whole block whose box is farther than the nearest surface so far can't win: skip its houses
+  for(int b=0;b<64;b++){ if(b>=nB) break;
+    if(sdBox(p-vec3(hblk[b].x,0.5*hrng[b].z,hblk[b].y),vec3(hblk[b].z,0.5*hrng[b].z+0.25,hblk[b].w))>r.x) continue;
+    int e=int(hrng[b].y+0.5);
+    for(int i=int(hrng[b].x+0.5);i<e;i++) r=opU(r,house(p,houses[i],int(houses[i].w+0.5)%16)); }
   for(int i=0;i<16;i++){ if(i>=nL) break; if(lots[i].z>0.01) r=opU(r,lotSign(p,lots[i])); }
   r=opU(r, park(p));
   r=opU(r, school(p));
@@ -537,6 +543,20 @@ HOUSE_COLS = [(0.98, 0.86, 0.55), (0.55, 0.75, 0.96), (0.96, 0.62, 0.62), (0.66,
               (0.99, 0.72, 0.46), (0.6, 0.9, 0.9), (0.96, 0.95, 0.74), (0.9, 0.6, 0.8), (0.7, 0.8, 0.98),
               (0.8, 0.92, 0.55), (0.98, 0.8, 0.7), (0.62, 0.9, 0.78), (0.9, 0.82, 0.62), (0.75, 0.75, 0.95), (0.95, 0.7, 0.55)]
 
+def house_blocks(hs):
+    """Sort houses by 14-unit city block. Returns houses, block boxes (cx, cz, half x, half z), ranges (first, end, height, 0)."""
+    hs = sorted((h for h in hs if h[2] > 0.01), key=lambda h: (round(h[0] / 14), round(h[1] / 14)))
+    groups = [list(g) for _, g in itertools.groupby(hs, key=lambda h: (round(h[0] / 14), round(h[1] / 14)))]
+    if len(groups) > 64:
+        k = math.ceil(len(hs) / 64); groups = [hs[i:i + k] for i in range(0, len(hs), k)]
+    blk, rng, i = [], [], 0
+    for g in groups:
+        x0 = min(h[0] - 1.75 * h[2] for h in g); x1 = max(h[0] + 1.75 * h[2] for h in g)
+        z0 = min(h[1] - 1.55 * h[2] for h in g); z1 = max(h[1] + 1.55 * h[2] for h in g)
+        blk.append((float(x0 + x1) / 2, float(z0 + z1) / 2, float(x1 - x0) / 2, float(z1 - z0) / 2))
+        rng.append((float(i), float(i + len(g)), 3.65 * float(max(h[2] for h in g)), 0.0)); i += len(g)
+    return hs, blk, rng
+
 class GL:
     def __init__(self):
         self.ctx = moderngl.create_standalone_context()
@@ -564,7 +584,7 @@ class GL:
                 self.set(vk, 0.0); self.set('J' + key, [(0.0, -50.0, 0.0)] * 14)
             else:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
-        hs = sc.get('houses', [])[:384]
+        hs = sc.get('houses', [])[:640]
         mx = max([abs(h[0]) for h in hs] + [abs(l[0]) for l in sc.get('lots', [])[:16]] + [0.0])
         self.set('roadX', max(49.4, 14 * round(mx / 14) + 7.4))
         # houses that can't be in the picture (or throw a shadow into it) are not sent to the GPU: close-ups render much faster
@@ -573,8 +593,9 @@ class GL:
         def near(h):
             v = np.array([h[0], 1.5, h[1]]) - cm; dp = v @ fw
             return dp > -16 and abs(v @ rt) < max(dp, 0) * tn + 16
-        hs = [h for h in hs if near(h)]
-        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (384 - len(hs)))
+        hs, blk, rng = house_blocks([h for h in hs if near(h)])
+        self.set('nB', len(blk)); self.set('hblk', blk + [(0.0,) * 4] * (64 - len(blk))); self.set('hrng', rng + [(0.0,) * 4] * (64 - len(rng)))
+        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (640 - len(hs)))
         cr = sc.get('crowd', [])[:6]
         jc = []; ci = []
         for k in range(6):
