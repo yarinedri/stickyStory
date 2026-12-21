@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v7.1 (2026-12-21): daily spice - hidden clue: in the happy park shot (line 2) the stranger already stands behind the fountain,
+# watching us; nobody in the park notices him.
 # v7 (2026-12-20, approved by the user): follower names are back on the houses (s_fly: flight over the streets with name signs),
 # a quick scene right after 'Look how big' shows every new house popping up and then each new named neighbor at their own
 # house (MEET beats, built from the state file), narrator am_adam. Only people who commented a name get a name sign.
@@ -83,6 +85,13 @@ def s_park(bt, d, tt):       # orbit the park: people stroll, the dog runs circl
     a = 0.9 + 0.5 * ez(bt / d)
     cam = (PARK[0] + 13.5 * math.cos(a), 5.8, PARK[1] + 13.5 * math.sin(a))
     return base(cam, (PARK[0], 0.8, PARK[1]))
+
+def s_park_clue(bt, d, tt):  # the same sunny park... but the hooded stranger stands behind the fountain and stares at the camera
+    s = s_park(bt, d, tt)
+    x, z = PARK[0] + 5.6 * math.cos(1.2 + math.pi), PARK[1] + 5.6 * math.sin(1.2 + math.pi)
+    s['B'] = stick3d(x, z, math.atan2(s['cam'][0] - x, s['cam'][2] - z), 'stand', tt, s=1.3); s['bdark'] = 1.0
+    s['tgt'] = (PARK[0], 2.0, PARK[1])       # look a bit higher so his head stays below the title
+    return s
 
 def s_school(bt, d, tt):     # kids running in front of the school
     u = ez(bt / d)
@@ -285,7 +294,7 @@ SCHOOLS = alive(s_school, 'school')
 beats = [
     dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=s_open, sfx=[("boom", 0.0, 0.6), ("pop", 0.75, 0.4)], tension=1, pre=0.6, min=2.5),
     dict(say=f"Here, every new {FOL1} gets their own house!", title=f"1 {FOL1.upper()} = 1 HOUSE",
-         scene=cut(STREET, PARKS, s_newhouse), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
+         scene=cut(STREET, alive(s_park_clue, 'park'), s_newhouse), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
          "Look how big it's getting!", title=f"POPULATION: {PEOPLE}",
          scene=cut(SCHOOLS, alive(s_fly, 'street', 'park')), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),

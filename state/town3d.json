@@ -328,6 +328,16 @@
       "video": "town3d_day22.mp4",
       "source": "Windsor subscriber_count 239, same as Metricool YTEV01 2026-12-19 = 239; comments read from Windsor",
       "story": "town_story_younes.mp4"
+    },
+    {
+      "day": 23,
+      "date": "2026-12-21",
+      "subscribers": 257,
+      "residents": 250,
+      "new_named": [],
+      "video": "town3d_day23.mp4",
+      "source": "Windsor subscriber_count 257 (2026-12-21 ~09:38); Metricool YTEV01 2026-12-20 = 256",
+      "story": "town_story_fellaguilar.mp4"
     }
   ],
   "residents": [
@@ -467,7 +477,7 @@
       "id": 15,
       "name": "FELLAGUILAR",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 4,
       "source": "YouTube comment 'Hi can I join tlsticky town my name is bob' 2026-12-02T12:59:58Z",
       "say_as": "Fell Aguilar"
@@ -1919,6 +1929,114 @@
       "id": 232,
       "name": null,
       "joined_day": 22,
+      "story_told": false
+    },
+    {
+      "id": 233,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 234,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 235,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 236,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 237,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 238,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 239,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 240,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 241,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 242,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 243,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 244,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 245,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 246,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 247,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 248,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 249,
+      "name": null,
+      "joined_day": 23,
+      "story_told": false
+    },
+    {
+      "id": 250,
+      "name": null,
+      "joined_day": 23,
       "story_told": false
     }
   ],

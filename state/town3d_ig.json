@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-20T09:40:00+02:00",
+  "last_comment_checked": "2026-12-21T09:37:00+02:00",
   "days": [
     {
       "day": 3,
@@ -332,6 +332,16 @@
       "video": "town3d_ig_day22.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-20 ~09:40 Israel; 5 newest reels checked, newest is 7 days old, no house requests",
       "story": "town_story_ig_sarita.mp4"
+    },
+    {
+      "day": 23,
+      "date": "2026-12-21",
+      "subscribers": 193,
+      "residents": 193,
+      "new_named": [],
+      "video": "town3d_ig_day23.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-21 ~09:40 Israel (Metricool IGEV01 2026-12-20 = 193); 5 newest reels checked, newest is 9 days old, no house requests",
+      "story": "town_story_ig_dhavnn.mp4"
     }
   ],
   "residents": [
@@ -781,7 +791,7 @@
       "id": 48,
       "name": "Dhavnn",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 5,
       "source": "Instagram comment on reel DggBNMRylIa (read in Chrome 2026-12-04)",
       "ig_user": "dhavnn_naiker",
@@ -1805,12 +1815,6 @@
       "name": null,
       "joined_day": 8,
       "id": 193,
-      "story_told": false
-    },
-    {
-      "id": 194,
-      "name": null,
-      "joined_day": 9,
       "story_told": false
     }
   ],
