@@ -882,6 +882,11 @@ def hud(c, pop):
 def draw_frame3d(c, story, b, bt, dur, tt, chars):
     sc = b['scene'](bt, dur, tt)
     img = gl().render(sc, tt)
+    if sc.get('mix'):                                  # two worlds in one picture: dict(old=scene, circle=(x, y, r) | x=split) - new inside / right, old outside / left
+        m = sc['mix']; img = np.array(img); yy, xx = np.ogrid[:H, :W]
+        dd = (m['circle'][2] - np.hypot(xx - m['circle'][0], yy - m['circle'][1])) if 'circle' in m else np.broadcast_to((xx - m['x']) + 14.0 * np.sin(yy * 0.012 + tt * 9), (H, W))
+        old = gl().render(m['old'], tt); k = np.clip(dd / 6.0 + 0.5, 0, 1)[..., None]; g = np.exp(-(dd / m.get('edge', 34.0)) ** 2)[..., None]
+        img = np.clip(old[:, :, :3] * (1 - k) + img[:, :, :3] * k + g * np.array([255, 130, 245]) * 1.0, 0, 255).astype(np.uint8)
     surf = c.get_target(); surf.flush()
     buf = np.ndarray((H, surf.get_stride() // 4, 4), np.uint8, buffer=surf.get_data())
     buf[:, :W, 0] = img[:, :, 2]; buf[:, :W, 1] = img[:, :, 1]; buf[:, :W, 2] = img[:, :, 0]; buf[:, :W, 3] = 255

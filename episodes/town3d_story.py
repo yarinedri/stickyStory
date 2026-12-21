@@ -3,90 +3,12 @@
 # story (the stranger -> the note -> it is Instagram Henry -> the portal), drama, keep people watching.
 # Narration: narration/<name>.wav + .json (word times, tools/narration_align.py + narration_tighten.py). SSAA=2 for the final render.
 # Run: STICKY_STATE=../state/town3d.json SSAA=2 python town3d.py town3d_story out.mp4 [frame list]
-import os, json, math, wave
-import numpy as np
-import engine as E
-import town3d as T
-import town3d_daily as D
-from town3d import stick3d, ez, project
-from town3d_daily import base, RES, RES_LOTS, FAR, NEAR, TODAY, STATE, DAY
-import town3d_henry_parts as PARTS
+import os
+os.environ.setdefault('NARRATION', 'story_day{day}')
+from story_kit import *
 
-E.FPS = int(os.environ.get('FPS', 30))
-HERE = os.path.dirname(os.path.abspath(__file__)); NAME = os.environ.get('NARRATION', f'story_day{DAY}')
-LEAD = 0.12
-NARR = dict(wav=os.path.join(HERE, '..', 'narration', NAME + '.wav'), json=os.path.join(HERE, '..', 'narration', NAME + '.json'), lead=LEAD, tail=0.75)
-WORDS = [(a + LEAD, z + LEAD, w) for ch in json.load(open(NARR['json'], encoding='utf-8')) for a, z, w in ch]
-TEXT = [w.lower().strip('.,!?:') for _, _, w in WORDS]; END = WORDS[-1][1] + NARR['tail']
-def at(ph, n=0):
-    p = ph.lower().split(); hit = [i for i in range(len(TEXT)) if TEXT[i:i + len(p)] == p]
-    if len(hit) <= n: raise SystemExit(f"narration has no '{ph}'")
-    return WORDS[hit[n]][0]
-with wave.open(NARR['wav'], 'rb') as _w: _y = np.abs(np.frombuffer(_w.readframes(_w.getnframes()), np.int16) / 32768.0); _sr = _w.getframerate()
-_k = _sr // 100; _e = _y[:len(_y) // _k * _k].reshape(-1, _k).mean(1); _e = np.convolve(_e, np.ones(5) / 5, 'same'); _e = np.clip(_e / np.percentile(_e, 92), 0, 1.1)
 T_IG0, T_IG1 = at('because at five hundred') - 0.05, at('then he rips') - 0.08
-def talk(t, who='h'):                    # mouth opening from the loudness of the voice
-    ig = T_IG0 <= t < T_IG1
-    return float(np.interp((t - LEAD) * 100, np.arange(len(_e)), _e)) if ig == (who == 'ig') else 0.0
-
-# ---------------------------------------------------------------- cast
-def L(*c): return [tuple(x) for x in c]
-WHITE = (0.95, 0.95, 0.97)
-HEN = L((1.0, 0.74, 0.54), (0.88, 0.08, 0.08), (0.14, 0.24, 0.5), (1.0, 0.7, 0.04), WHITE)
-INS = L((1.0, 0.74, 0.54), (0.8, 0.2, 0.6), (0.1, 0.08, 0.16), (1.0, 0.16, 0.52), WHITE)
-FOLK = [(L((0.5, 0.31, 0.2), (0.12, 0.66, 0.42), (0.74, 0.58, 0.38), (0.05, 0.035, 0.035), WHITE), 1), (L((1.0, 0.76, 0.6), (0.98, 0.5, 0.7), (0.26, 0.32, 0.6), (0.8, 0.4, 0.08), WHITE), 2),
-        (L((0.86, 0.6, 0.42), (0.2, 0.45, 0.95), (0.18, 0.18, 0.24), (0.14, 0.07, 0.04), (0.9, 0.2, 0.15)), 3), (L((0.95, 0.7, 0.52), (0.98, 0.62, 0.1), (0.2, 0.3, 0.25), (0.3, 0.14, 0.05), WHITE), 1)]
-def blink(t, k=0): return 0.08 if ((t + k * 1.37) % 3.1) < 0.11 else 1.0
-def henry(t, mouth=0.0, smile=0.3, brow=0.0, eye=1.0, look=(0, 0)): return dict(cols=HEN, badge=1, ex=(mouth, smile, brow, eye * blink(t)), look=look)
-def insta(t, mouth=0.0, smile=0.6, brow=0.5, eye=0.9, look=(0, 0)): return dict(cols=INS, badge=2, ex=(mouth, smile, brow, eye * blink(t, 1)), look=look)
-def hooded(eye=0.8): return dict(cols=INS, hair=4, ex=(0, 0, 0, eye))
-def folk(i, t, mouth=0.0, smile=0.6, brow=0.0, eye=1.0): c, h = FOLK[i % 4]; return dict(cols=c, hair=h, ex=(mouth, smile, brow, eye * blink(t, i + 2)))
-
-_POSE = T.POSE
-T.POSE = stick3d.__globals__['POSE'] = lambda n, t: n if isinstance(n, dict) else _POSE(n, t)
-def mix(a, b, u):
-    u = max(0.0, min(1.0, u)); return {k: tuple(x + (y - x) * u for x, y in zip(a[k], b[k])) if isinstance(a[k], tuple) else a[k] + (b[k] - a[k]) * u for k in a}
-def pose(n, t):
-    s = _POSE('stand', t)
-    if n == 'talk': s.update(aL=(0.35 + 0.2 * math.sin(t * 3.1), 0.3, 1.1 + 0.4 * math.sin(t * 4.3 + 1), 0.35), aR=(0.3 + 0.22 * math.sin(t * 2.7 + 2), 0.3, 1.0 + 0.45 * math.sin(t * 3.7), 0.35), tilt=0.07 * math.sin(t * 2.3))
-    elif n == 'shock': s.update(lean=-0.14, aL=(0.7, 0.75, 1.7, 1.2), aR=(0.7, 0.75, 1.7, 1.2), bob=0.015 * abs(math.sin(t * 17)))
-    elif n == 'hold': s.update(aR=(1.15, 0.12, 1.45, 0.05))
-    elif n == 'arms': s.update(aL=(0.2, 1.9, 0.1, 2.2), aR=(0.2, 1.9, 0.1, 2.2), lean=-0.1)
-    elif n == 'hips': s.update(aL=(-0.25, 0.75, 0.55, -0.45), aR=(-0.25, 0.75, 0.55, -0.45), lean=-0.04)
-    elif n == 'fists': s.update(aL=(0.15, 0.35, 1.5, 0.05), aR=(0.15, 0.35, 1.5, 0.05), lean=0.08, lL=(0.12, 0.16, 0.1, 0.12), lR=(-0.12, 0.16, -0.14, 0.12))
-    elif n == 'present': s.update(aL=(0.5, 1.0, 0.7, 1.3), aR=(0.15, 0.2, 0.3, 0.2))
-    elif n == 'cover': s.update(aL=(0.9, 0.25, 2.3, -0.2), aR=(0.9, 0.25, 2.3, -0.2), lean=-0.16)
-    elif n == 'hood': s.update(aR=(0.55, 1.25, 1.0, 2.75))
-    else: s = _POSE(n, t)
-    return s
-def walk(dist, body, speed=1.6):         # legs driven by the distance walked: no sliding feet
-    s, c = math.sin(dist * 3.55), math.cos(dist * 3.55); p = dict(body); a = min(1.3, 0.5 + speed * 0.2)
-    p.update(lL=(-0.5 * s * a, 0.05, (-0.5 * s - 0.75 * max(0, c)) * a, 0.04), lR=(0.5 * s * a, 0.05, (0.5 * s - 0.75 * max(0, -c)) * a, 0.04), bob=0.045 * abs(c), lean=p['lean'] + min(0.22, 0.03 * speed))
-    if speed > 2.5: p.update(aL=(0.9 * s, 0.2, 0.9 * s + 1.4, 0.1), aR=(-0.9 * s, 0.2, -0.9 * s + 1.4, 0.1))
-    return p
-def face(a, b): return math.atan2(b[0] - a[0], b[1] - a[1])
-
-# ---------------------------------------------------------------- places
-def lot(n): return next(p for p, r in zip(RES_LOTS, RES) if r['name'] == n)
-KEN, YUI = lot('Ken-4cast'), lot('yuikidz7906')
-PX, PZ, PR = 0.0, -14.0, 2.6
-PLZ = (14.0, -9.9)                       # the plaza in front of the town hall
-HS = [((x, z), 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
-def grow(t, a, d=0.75):
-    if t <= a: return 0.0
-    u = min(1.0, (t - a) / d); return 1 - math.exp(-6 * u) * math.cos(9 * u) * (1 - u)
-def sc(cam, tgt, night=0.0, hall=1.0, portal=0.0, eyes=0.0, pop=None, fl=1.1, fog=NEAR * 0.5, shake=0.0, t=0.0, extra=None, pr=PR, **k):
-    cam = np.array(cam, float) + np.array([0.018 * math.sin(t * 1.9) + shake * math.sin(t * 53), 0.018 * math.sin(t * 2.3 + 1) + shake * math.sin(t * 47), 0.0])
-    s = base(tuple(cam), tuple(tgt), hs=[(x, z, (pop or {}).get((x, z), 1.0), i) for (x, z), i in HS] + (extra or []), fog=fog)
-    s['lots'] = []; s['build'] = dict(s['build'], townhall=hall); s['night'] = night; s['fl'] = fl; s['bdark'] = 0.0
-    if portal > 0: s['portal'] = (PX, PZ, pr, portal); s['portal_eyes'] = eyes
-    s['cast'] = [None] * 8; s['crowd'] = []; s.update(k); return s
-def A(s, J, c): s['A'] = J; s['cast'][0] = c
-def B(s, J, c, dark=0.0): s['B'] = J; s['cast'][1] = c; s['bdark'] = dark
-def C(s, J, c): s['cast'][2 + len(s['crowd'])] = c; s['crowd'].append((J, 0))
-def lerp(a, b, u): return tuple(x + (y - x) * u for x, y in zip(a, b))
-def sign(P, txt, col, a=1.0, s=1.6): return ((P[0], P[1], P[2]), txt, dict(bg=col, size=44, s=s, a=max(0.0, min(1.0, a))))
-def out(u): return 1 - (1 - max(0.0, min(1.0, u))) ** 3
+IG_LINES.append((T_IG0, T_IG1))
 
 # ---------------------------------------------------------------- the shots: f(u 0..1, seconds in the shot, t)
 def s_hook(u, b, t):                     # he stands in the middle of the dark road; we rush at him
@@ -127,8 +49,6 @@ def s_note(u, b, t):                     # over Henry's shoulder: the hand comes
     J = stick3d(g[0], g[1], 0.0, mix(pose('stand', t), pose('hold', t), ez(b / 0.45)), t, s=1.15); B(s, J, hooded(0.8))
     A(s, stick3d(h[0] - 0.55, h[1], math.pi - 0.25, pose('stand', t), t), henry(t, 0, -0.4, -0.7, 1.15)); s['glow'] = (7.0, 0.5, -7.4, 0.45)
     pr = project(s, tuple(J[8])); s['overlay'] = lambda c, q, bt, tt: note(c, bt, t, pr[:2]); return s
-def crowd5(s, t, z, xs, pz, sm=0.9, mouth=0.7, brow=0.0, fc=0.0):
-    for i, x in enumerate(xs): C(s, stick3d(x, z + 0.25 * (i % 2), fc + 0.1 * math.sin(i * 2.1), pose(pz, t + i * 0.23), t + i * 0.23, s=(1.0, 0.96, 1.03, 0.98)[i % 4]), folk(i, t, mouth * (0.6 + 0.4 * math.sin(t * 9 + i)), sm, brow))
 def s_250(u, b, t):                      # the party on the plaza
     s = sc(lerp((8.6, 1.3, -4.9), (13.0, 2.6, -4.2), ez(u) * 0.7 + 0.3 * u), lerp((13.4, 2.6, -11.0), (14.0, 2.9, -11.5), u), t=t, fl=0.95, overlay=PARTS.confetti(-0.7))
     A(s, stick3d(14.0, -9.2, -0.15, pose('cheer', t), t), henry(t, 0.9, 1.0, -0.1, 1.1)); crowd5(s, t, -10.2, (12.2, 15.8, 11.1, 16.9), 'cheer'); return s
@@ -199,36 +119,11 @@ SHOTS = [(0.0, s_hook, 0), (at('and it was the worst') - 0.05, s_mistake, 0), (a
          (at("it's the henry") - 0.03, s_insta, 0), (at("he's got his") - 0.03, s_town, 1), (at("and he's been") - 0.03, s_count, 1), (at("and i'm like") - 0.03, s_why, 1), (T_SMILE - 0.03, s_smile, 0), (T_PORTAL - 0.05, s_rip, 1),
          (at('walks in') - 0.25, s_walkin, 0), (at('and last night') - 0.03, s_night, 0), (T_SOME - 0.03, s_scared, 0), (at('looked back') - 0.03, s_look, 0), (at('so right now') - 0.03, s_wide, 1),
          (at("if you've already") - 0.03, s_lock, 1), (T_YOU - 0.03, s_you, 1), (at('because when that') - 0.03, s_open, 1), (at('i am not') - 0.12, s_team, 0)]
-BND = [s[0] for s in SHOTS] + [END + 0.05]; WH, WO = 0.13, 0.2
-def blur_x(c, w):                        # whip-pan motion blur (horizontal box blur of the finished 3D picture)
-    q = c.get_target(); q.flush(); a = np.ndarray((E.H, q.get_stride() // 4, 4), np.uint8, buffer=q.get_data()); x = a[:, ::2, :3].astype(np.float32); w = max(1, int(w) // 2)
-    p = np.pad(x, ((0, 0), (w + 1, w), (0, 0)), 'edge').cumsum(1); a[:, :, :3] = np.repeat((p[:, 2 * w + 1:] - p[:, :-2 * w - 1]) / (2 * w + 1), 2, axis=1)[:, :a.shape[1]].astype(np.uint8); q.mark_dirty()
-def shot(bt, d, tt):
-    t = tt; i = max(k for k in range(len(SHOTS)) if BND[k] <= t + 1e-6); a, z = BND[i], BND[i + 1]
-    s = SHOTS[i][1](min(1.0, (t - a) / (z - a)), t - a, t); yaw = 0.0
-    if i + 1 < len(SHOTS) and SHOTS[i + 1][2] and z - t < WH: v = 1 - (z - t) / WH; yaw = 0.75 * v * v
-    if SHOTS[i][2] and t - a < WO: v = 1 - (t - a) / WO; yaw = -0.7 * v * v * v
-    if yaw:
-        cx, cy, cz = s['cam']; dx, dy, dz = (s['tgt'][k] - s['cam'][k] for k in range(3)); co, si = math.cos(yaw), math.sin(yaw); s['tgt'] = (cx + dx * co - dz * si, cy + dy, cz + dx * si + dz * co)
-        prev = s.get('overlay'); s['labels'] = []
-        def ov(c, q, b_, t_):
-            if prev: prev(c, q, b_, t_)
-            blur_x(c, 420 * abs(yaw))
-        s['overlay'] = ov
-    return s
-
-T_CNT = at('two hundred and fifty')
-def hud(c, story):
-    n = 250 if T_CNT <= hud.t < at('so right now') else TODAY['subscribers'] if hud.t >= at('so right now') else None
-    if n is None: return
-    E.rrect(c, 690, 92, 350, 56, 14); E.src(c, (0.05, 0.05, 0.07, 0.85)); c.fill(); E.text(c, f"{n} / 500", 865, 120, 32, "#ff5fd2")
-hud.t = 0.0
-def timed(bt, d, tt): hud.t = tt; return shot(bt, d, tt)
+BND = [s[0] for s in SHOTS] + [END]
 FX = [("boom", 0.05, 0.6), ("riser", 0.2, 0.3), ("pop", BND[2] + 0.15, 0.5), ("ding", BND[2] + 0.6, 0.35)] + [("pop", BND[3] + 0.2 + 0.25 * i, 0.3) for i in range(5)] + \
      [("heartbeat", BND[4] + 0.2, 0.7), ("boom", BND[5], 0.5), ("whoosh", T_NOTE - 0.4, 0.5), ("ding", BND[7] + 0.1, 0.4), ("heartbeat", BND[8], 0.8), ("riser", BND[8] - 0.2, 0.6), ("boom", T_ME, 0.95), ("boing", BND[10] + 0.1, 0.35),
       ("boom", BND[11], 0.4)] + [("tick", BND[13] + 0.7, 0.5), ("heartbeat", T_IG0, 0.7), ("boom", T_PORTAL + 0.4, 1.0), ("whoosh", T_PORTAL + 0.35, 0.8), ("hiss", BND[17] + 0.9, 0.5), ("heartbeat", BND[18], 0.8), ("riser", BND[19] - 0.4, 0.5),
-      ("boom", BND[20], 0.8), ("door", BND[22] + 1.25, 0.8), ("knock", BND[22] + 0.1, 0.25), ("pop", at('tell me your name'), 0.5), ("riser", BND[24], 0.7), ("boom", BND[25] + 0.05, 0.8)] + \
-     [("whoosh", BND[i] - 0.22, 0.45) for i, s in enumerate(SHOTS) if s[2]]
-beats = [dict(say=[], scene=timed, tension=2, sfx=FX)]
+      ("boom", BND[20], 0.8), ("door", BND[22] + 1.25, 0.8), ("knock", BND[22] + 0.1, 0.25), ("pop", at('tell me your name'), 0.5), ("riser", BND[24], 0.7), ("boom", BND[25] + 0.05, 0.8)]
 def tens(x): return 0 if BND[2] <= x < BND[4] or BND[7] <= x < BND[8] else 1 if x < 1 or BND[10] <= x < BND[15] or BND[21] <= x < BND[24] else 2
-STORY = dict(D.STORY, slug='town3d_story', mood='thriller', tag='STICKY TOWN', beats=beats, narration=NARR, tail=0.0, hud_fn=hud, music_gain=0.5, tension_at=tens, voices={'n': 'am_adam'}, speed=1.0)
+hud.steps = [(at('two hundred and fifty'), 250), (at('so right now'), TODAY['subscribers'])]
+STORY = story(SHOTS, FX, 'town3d_story', tens)
