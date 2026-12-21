@@ -84,6 +84,16 @@ def build(story, out_path, preview_frames=None):
         dur = max(b.get('min', 1.0), cur - t + b.get('post', 0.18))
         tl.append((t, dur))
         t += dur
+    if story.get('narration'):       # one ready recording for the whole video (expressive voice): dict(wav, json) with word times; one beat
+        na = story['narration']; lead = na.get('lead', 0.15)
+        with wave.open(na['wav'], 'rb') as wf:
+            assert wf.getframerate() == SR and wf.getnchannels() == 1 and wf.getsampwidth() == 2, 'narration must be 48 kHz mono 16 bit'
+            y = np.frombuffer(wf.readframes(wf.getnframes()), np.int16) / 32768.0
+        narr_segments = [(lead, y)]; caption_words = []
+        for ch in json.load(open(na['json'], encoding='utf-8')):
+            cw = [w_[2].upper() for w_ in ch]
+            for j, (a, z, _) in enumerate(ch): caption_words.append(dict(t0=a + lead, t1=z + lead, words=cw, idx=j))
+        tl = [(0.0, lead + len(y) / SR + na.get('tail', 0.8))]; t = tl[0][1]
     total = t + story.get('tail', 0.6)
     # extend last caption gaps
     for i, cw in enumerate(caption_words):
