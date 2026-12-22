@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v7.2 (2026-12-22): daily spice - town-life moment in the opening: right after the cold open two neighbors and a dog pop up beside
+# Henry and wave too, so the first sunny shot already shows a town full of people.
 # v7.1 (2026-12-21): daily spice - hidden clue: in the happy park shot (line 2) the stranger already stands behind the fountain,
 # watching us; nobody in the park notices him.
 # v7 (2026-12-20, approved by the user): follower names are back on the houses (s_fly: flight over the streets with name signs),
@@ -223,7 +225,13 @@ def s_yourhouse(bt, d, tt):  # payoff of the comment: your own house springs up,
 COLD = 0.7
 def s_open(bt, d, tt):       # cold open: the stranger's eyes rush at us, then a hard cut to sunny Henry
     if bt < COLD: return e7(bt, COLD, tt)
-    return s1(bt - COLD, d - COLD, tt)
+    t = bt - COLD; s = s1(t, d - COLD, tt)
+    u = ez(t / (d - COLD)); s['cam'] = v3((HX + 0.35, 1.9, HZ + 4.8), (HX + 0.1, 2.2, HZ + 8.2), u); s['tgt'] = (HX + 0.05, 1.75, HZ)   # pull back to make room
+    k1, k2 = pop(t, 0.35, 0.35), pop(t, 0.6, 0.35)     # neighbors jump in on both sides, the dog last
+    s['crowd'] = [(stick3d(HX + x, HZ - 0.35, 0.0, 'cheer' if t > t0 + 0.5 else 'wave', tt + i, s=max(0.01, k)), col)
+                  for i, (x, k, t0, col) in enumerate(((-1.05, k1, 0.35, 2), (1.1, k2, 0.6, 5))) if k > 0.02]
+    if t > 0.8: s['dogs'] = [(HX + 0.75, HZ + 1.0, 0.5, tt * 8)]
+    return s
 
 NEWLOTS = [(i, p) for i, (p, r) in enumerate(zip(RES_LOTS, RES)) if r.get('joined_day') == DAY]
 ARRIVED = len(NEWLOTS)
