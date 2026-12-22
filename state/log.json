@@ -284,6 +284,36 @@
       "residents": 193,
       "new_named": [],
       "note": "count read in Chrome (194 -> 193, newest unnamed removed); 5 newest reels checked, no house requests; Henry v7.1; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-22",
+      "day": 24,
+      "platform": "youtube",
+      "growth": "town3d_day24.mp4",
+      "story": "town_story_catlover.mp4",
+      "subscribers": 265,
+      "residents": 258,
+      "new_named": [
+        "saundriemackintosh8140",
+        "Weldanmarie",
+        "Cassy-q8n"
+      ],
+      "video_id": "0nb8ga_uNQI",
+      "publish": "2026-12-22T13:00+02:00",
+      "via": "Windsor upload_video",
+      "title": "Why does Sticky Town look different?! 😱 #shorts",
+      "note": "episode \"upgrade\" (first of the new house style); next is \"story\"; story video not uploaded (Windsor 1/day); OP9R6X7kqoQ (day 23) added to PLSWL8NASLy1A"
+    },
+    {
+      "date": "2026-12-22",
+      "day": 24,
+      "platform": "instagram",
+      "growth": "town3d_ig_day24.mp4",
+      "story": "town_story_ig_dwayne.mp4",
+      "subscribers": 193,
+      "residents": 193,
+      "new_named": [],
+      "note": "count read in Chrome (unchanged); 5 newest reels checked, no house requests; Henry v7.2; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
     }
   ],
   "town": [
