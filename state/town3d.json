@@ -360,6 +360,16 @@
       "source": "YouTube Studio dashboard 265, read in Chrome 2026-12-22 ~09:45 Israel (Windsor quota used up until 10:00); Metricool YTEV01 2026-12-21 = 261; comments read from Windsor after 10:00",
       "story": "town_story_catlover.mp4",
       "episode": "upgrade"
+    },
+    {
+      "day": 25,
+      "date": "2026-12-23",
+      "subscribers": 274,
+      "residents": 267,
+      "new_named": [],
+      "video": "town3d_day25.mp4",
+      "source": "YouTube Studio dashboard 274, read in Chrome 2026-12-23 ~09:40 Israel (Windsor quota used up); Metricool YTEV01 2026-12-22 = 274; comments read from Windsor, no house requests",
+      "story": "town_story_ladyskyify.mp4"
     }
   ],
   "residents": [
@@ -928,7 +938,7 @@
       "id": 63,
       "name": "ladyskyify",
       "joined_day": 7,
-      "story_told": false,
+      "story_told": true,
       "named_day": 22,
       "say_as": "Marc",
       "source": "YouTube comment 'My name is Marc' 2026-12-19T11:13:55Z"
@@ -2132,10 +2142,64 @@
       "name": null,
       "joined_day": 24,
       "story_told": false
+    },
+    {
+      "id": 259,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 260,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 261,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 262,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 263,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 264,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 265,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 266,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
+    },
+    {
+      "id": 267,
+      "name": null,
+      "joined_day": 25,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-21T18:50:58Z"
+  "last_comment_checked": "2026-12-22T11:38:26Z"
 }

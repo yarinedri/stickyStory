@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-22T09:42:00+02:00",
+  "last_comment_checked": "2026-12-23T09:45:00+02:00",
   "days": [
     {
       "day": 3,
@@ -352,6 +352,16 @@
       "video": "town3d_ig_day24.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-22 ~09:40 Israel; 5 newest reels checked, newest is 10 days old, no house requests",
       "story": "town_story_ig_dwayne.mp4"
+    },
+    {
+      "day": 25,
+      "date": "2026-12-23",
+      "subscribers": 191,
+      "residents": 191,
+      "new_named": [],
+      "video": "town3d_ig_day25.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-23 ~09:45 Israel; 5 newest reels checked, newest is 11 days old, no house requests",
+      "story": "town_story_ig_hazel.mp4"
     }
   ],
   "residents": [
@@ -690,7 +700,7 @@
       "id": 36,
       "name": "Hazel",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "hazel._supermacy",
       "source": "Instagram comment on reel DgcaG1ZhzGI (read in Chrome 2026-12-02)"
@@ -1813,18 +1823,6 @@
       "name": null,
       "joined_day": 8,
       "id": 191,
-      "story_told": false
-    },
-    {
-      "name": null,
-      "joined_day": 8,
-      "id": 192,
-      "story_told": false
-    },
-    {
-      "name": null,
-      "joined_day": 8,
-      "id": 193,
       "story_told": false
     }
   ],

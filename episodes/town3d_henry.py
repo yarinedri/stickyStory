@@ -1,4 +1,6 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v7.3 (2026-12-23): daily spice - new stranger shot on 'Nobody knows who he is!': after the staring crowd, one brave kid waves at him...
+# and the stranger slowly lifts a hand and waves back.
 # v7.2 (2026-12-22): daily spice - town-life moment in the opening: right after the cold open two neighbors and a dog pop up beside
 # Henry and wave too, so the first sunny shot already shows a town full of people.
 # v7.1 (2026-12-21): daily spice - hidden clue: in the happy park shot (line 2) the stranger already stands behind the fountain,
@@ -158,6 +160,16 @@ def s_stare(bt, d, tt):      # townsfolk stand in a half circle around the stran
     s['crowd'] = crowd; s['dogs'] = [(dx, dz, math.atan2(SX - dx, SZ - dz), tt * 3)]
     return s
 
+def s_waveback(bt, d, tt):   # one kid waves at the stranger... and he slowly waves back
+    u = ez(bt / d); k = ez((bt - 0.35) / 0.55); F = -0.6
+    ux, uz = math.sin(F), math.cos(F); rx, rz = math.cos(F), -math.sin(F)      # toward the kid / to the side
+    s = with_stranger(lambda *_: base(v3((SX + 7.6 * ux + 1.9 * rx, 2.0, SZ + 7.6 * uz + 1.9 * rz), (SX + 6.4 * ux + 1.4 * rx, 2.0, SZ + 6.4 * uz + 1.4 * rz), u), (SX, 1.75, SZ)))(bt, d, tt)
+    a, b = stranger(tt), stranger(tt, pose='wave')
+    s['B'] = [None if p is None else np.array(p, float) * (1 - k) + np.array(q, float) * k for p, q in zip(a, b)]
+    x, z = SX + 3.0 * ux + 0.05 * rx, SZ + 3.0 * uz + 0.05 * rz
+    s['crowd'] = [(stick3d(x, z, F + math.pi, 'wave', tt, s=0.68), 3)]
+    return s
+
 def s_watch(bt, d, tt):      # night, over the stranger's shoulder: he is silently watching the whole town
     u = ez(bt / d); F = -0.75                    # toward Henry's house
     r, side = 5.6 - 1.2 * u, 0.65
@@ -309,7 +321,7 @@ beats = [
     *meet,
     dict(say="But a few days ago... someone strange moved in.", title="SOMEONE STRANGE MOVED IN", scene=cut(s_watch, e7),
          sfx=[("boom", 0.2, 0.6), ("heartbeat", 0.8, 0.7), ("boom", 1.9, 0.5)], tension=2, pre=0.3, min=3.2),
-    dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, e11),
+    dict(say="Nobody knows who he is!", title="WHO IS HE?", scene=cut(s_stare, s_waveback),
          sfx=[("hiss", 0.2, 0.5), ("boom", 1.4, 0.5)], tension=2, min=2.8),
     dict(say=f"He left one note. At 250 {FOL}... we see his face!", title="250 = WE SEE HIS FACE", scene=s_note,
          sfx=[("scratch", 0.3, 0.5)], tension=2, min=4.0),
