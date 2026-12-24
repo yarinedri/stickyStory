@@ -340,6 +340,34 @@
       "residents": 191,
       "new_named": [],
       "note": "count read in Chrome (193 -> 191, 2 newest unnamed removed); 5 newest reels checked, no house requests; Henry v7.3; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting 13:30 / 21:30"
+    },
+    {
+      "date": "2026-12-24",
+      "day": 26,
+      "platform": "youtube",
+      "growth": "town3d_day26.mp4",
+      "story": "town_story_jensen.mp4",
+      "subscribers": 285,
+      "residents": 278,
+      "new_named": [
+        "AlexBorja-he6kr"
+      ],
+      "video_id": "LgTi5AL-nE4",
+      "publish": "2026-12-24, public at once ~15:15 (run started 14:29, after the 13:00 slot)",
+      "via": "Windsor upload_video",
+      "title": "I tried to close the portal... then it KNOCKED 😱 #shorts",
+      "note": "new episode town3d_story_2026_12_24; new story facts: boards do not hold the portal, the eyes shut when a house light goes on; story video not uploaded (Windsor 1/day); jJDFEOsTQag (day 25) added to PLSWL8NASLy1A"
+    },
+    {
+      "date": "2026-12-24",
+      "day": 26,
+      "platform": "instagram",
+      "growth": "town3d_ig_day26.mp4",
+      "story": "town_story_ig_larry.mp4",
+      "subscribers": 189,
+      "residents": 189,
+      "new_named": [],
+      "note": "count read in Chrome (191 -> 189, 2 newest unnamed removed); 5 newest reels checked, no house requests; Henry v7.4; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting"
     }
   ],
   "town": [
