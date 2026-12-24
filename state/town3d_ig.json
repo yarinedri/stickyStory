@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-23T09:45:00+02:00",
+  "last_comment_checked": "2026-12-24T14:35:00+02:00",
   "days": [
     {
       "day": 3,
@@ -362,6 +362,16 @@
       "video": "town3d_ig_day25.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-23 ~09:45 Israel; 5 newest reels checked, newest is 11 days old, no house requests",
       "story": "town_story_ig_hazel.mp4"
+    },
+    {
+      "day": 26,
+      "date": "2026-12-24",
+      "subscribers": 189,
+      "residents": 189,
+      "new_named": [],
+      "video": "town3d_ig_day26.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-24 ~14:35 Israel (Metricool IGEV01 2026-12-23 = 189); 5 newest reels checked, newest is 12 days old, no house requests",
+      "story": "town_story_ig_larry.mp4"
     }
   ],
   "residents": [
@@ -470,7 +480,7 @@
       "id": 11,
       "name": "Larry",
       "joined_day": 3,
-      "story_told": false,
+      "story_told": true,
       "named_day": 3,
       "ig_user": "m.u.s.t.a.f.a2543",
       "source": "Instagram comment on reel DgZ8G2FJ_9p (read in Chrome 2026-12-02)"
@@ -1811,18 +1821,6 @@
       "name": null,
       "joined_day": 8,
       "id": 189,
-      "story_told": false
-    },
-    {
-      "name": null,
-      "joined_day": 8,
-      "id": 190,
-      "story_told": false
-    },
-    {
-      "name": null,
-      "joined_day": 8,
-      "id": 191,
       "story_told": false
     }
   ],
