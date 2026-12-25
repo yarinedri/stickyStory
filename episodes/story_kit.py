@@ -68,7 +68,7 @@ def face(a, b): return math.atan2(b[0] - a[0], b[1] - a[1])
 
 # ---------------------------------------------------------------- places
 def lot(n): return next(p for p, r in zip(RES_LOTS, RES) if r['name'] == n)
-KEN, YUI = lot('Ken-4cast'), lot('yuikidz7906')
+KEN, YUI = (lot('Ken-4cast'), lot('yuikidz7906')) if STATE.get('platform') != 'instagram' else ((-16.5, -25.5), (-11.5, -25.5))     # the Instagram town has other people
 PX, PZ, PR = 0.0, -14.0, 2.6
 PLZ = (14.0, -9.9)                       # the plaza in front of the town hall
 HS = [((x, z), 1 + i) for i, (x, z) in enumerate(RES_LOTS)]
