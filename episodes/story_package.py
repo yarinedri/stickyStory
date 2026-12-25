@@ -64,7 +64,7 @@ def p_funny(u, b, t):                    # sunny. she rolls her eyes
     s = S_(lerp((-15.7, 1.65, -19.9), (-16.1, 1.72, -20.4), u), (-16.5, 1.72, -22.6), t=t, fl=1.08); B_(s, stick3d(-16.5, -22.6, 0.05, mix(pose('hips', t), pose('shrug', t), ez((t - at("it's sunny")) / 0.25)), t), maya(t, talk(t), 0.5, 0.4, 0.85, (0.7 * math.sin(t * 4), 0.9))); return s
 def p_walk(u, b, t):                     # she walks, the umbrella over her shoulder; the bus passes
     z = -21.6; x = -10.5 + 1.7 * b; J = stick3d(x, z, math.pi / 2, dict(walk(1.7 * b, pose('stand', t), 1.7), aR=(0.5, 0.3, 2.5, 0.1)), t); h = hold(J)
-    s = S_((x + 3.9, 1.25, z + 1.9), (x - 0.4, 1.5, z), t=t, fl=0.9, props=[(h[0], h[1], h[2], UMB, 0, 0.9, 0), (x - 13 + 12.0 * b, 0, z - 0.2 + 1.9, BUS, math.pi / 2, 0.9, 0)]); B_(s, J, maya(t, talk(t), 0.7, 0.0, 1.0)); return s
+    s = S_((x + 3.9, 1.25, z + 1.9), (x - 0.4, 1.5, z), t=t, fl=0.9, props=[(h[0], h[1], h[2], UMB, 0, 0.9, 0), (x - 12.5 + 2.6 * b, 0, z + 0.9, BUS, math.pi / 2, 0.9, 0)]); B_(s, J, maya(t, talk(t), 0.7, 0.0, 1.0)); return s
 T_SKY = at('the sky just')
 def p_sky(u, b, t):                      # the storm breaks in one second
     k = ez((t - T_SKY - 0.1) / 0.25); x = -4.0 + 1.3 * b; z = -21.4; J = stick3d(x, z, 0.45, dict(walk(1.3 * b, pose('stand', t), 1.3), aR=(0.75, 0.3, 2.35, 0.1)), t); h = hold(J)
