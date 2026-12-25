@@ -384,6 +384,18 @@
       "source": "Windsor subscriber_count 285 (2026-12-24 ~14:35, after the 13:00 slot); Metricool YTEV01 2026-12-23 = 283; comments read from Windsor",
       "story": "town_story_jensen.mp4",
       "episode": "story_2026_12_24"
+    },
+    {
+      "day": 27,
+      "date": "2026-12-25",
+      "subscribers": 285,
+      "residents": 278,
+      "new_named": [
+        "user-nh1zj6dr2j"
+      ],
+      "video": "town3d_day27.mp4",
+      "source": "YouTube Studio dashboard 285, read in Chrome 2026-12-25 ~09:37 and ~09:54 Israel; Windsor 285 at 10:00 (cached copy); Metricool YTEV01 2026-12-24 = 286; comments read in YouTube Studio",
+      "story": "town_story_david.mp4"
     }
   ],
   "residents": [
@@ -979,7 +991,7 @@
       "id": 66,
       "name": "DavidWeber-d2o",
       "joined_day": 7,
-      "story_told": false,
+      "story_told": true,
       "say_as": "David",
       "named_day": 23,
       "source": "YouTube comment 'Can i have a Tiny bakery please i subbed and my name Is David' 2026-12-20T11:25:23Z"
@@ -1058,9 +1070,12 @@
     },
     {
       "id": 75,
-      "name": null,
+      "name": "user-nh1zj6dr2j",
       "joined_day": 10,
-      "story_told": false
+      "story_told": false,
+      "say_as": "Ryan",
+      "named_day": 27,
+      "source": "YouTube comment 'Ryan' 2026-12-24T19:44:26Z"
     },
     {
       "id": 76,
@@ -2284,5 +2299,5 @@
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-23T12:43:55Z"
+  "last_comment_checked": "2026-12-24T19:44:26Z"
 }

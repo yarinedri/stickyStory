@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-24T14:35:00+02:00",
+  "last_comment_checked": "2026-12-25T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -372,6 +372,16 @@
       "video": "town3d_ig_day26.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-24 ~14:35 Israel (Metricool IGEV01 2026-12-23 = 189); 5 newest reels checked, newest is 12 days old, no house requests",
       "story": "town_story_ig_larry.mp4"
+    },
+    {
+      "day": 27,
+      "date": "2026-12-25",
+      "subscribers": 189,
+      "residents": 189,
+      "new_named": [],
+      "video": "town3d_ig_day27.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-25 ~09:40 Israel (Metricool IGEV01 2026-12-24 = 189); 5 newest reels checked, newest is 13 days old, no house requests",
+      "story": "town_story_ig_juliana.mp4"
     }
   ],
   "residents": [
@@ -1251,7 +1261,7 @@
       "id": 95,
       "name": "Juliana",
       "joined_day": 4,
-      "story_told": false,
+      "story_told": true,
       "ig_user": "strawberry.berry123",
       "named_day": 9,
       "source": "Instagram comment on reel DgnV2svATV1 (read in Chrome 2026-12-07)"

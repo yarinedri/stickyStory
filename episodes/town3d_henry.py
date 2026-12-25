@@ -1,4 +1,7 @@
 # HANRY_VIDEO - Henry's "state of the town" episode (3D), same animation as the latest growth episode.
+# v8 (user, 2026-12-25): every video opens with "In this town, every new follower adds a house!", then "Here's what happened so far" (short recap).
+# v7.5 (2026-12-25): daily spice - Christmas hats: Henry and the two neighbors who jump in wear Santa hats in the opening, and so does the
+# stranger when he slides out behind Henry ('find out who he is').
 # v7.4 (2026-12-24): daily spice - first snow: it snows over the whole town in the sunny shots (opening, street, park, school, flight,
 # new houses, ending); the stranger's shots stay clear and dark.
 # v7.3 (2026-12-23): daily spice - new stranger shot on 'Nobody knows who he is!': after the staring crowd, one brave kid waves at him...
@@ -314,7 +317,7 @@ FLAKES = [(_r.uniform(0, E.W), _r.uniform(0, E.H), k, _r.uniform(0, 6.28)) for k
 def snow(scene):             # snowflakes in front of the 3D picture, below the comment box and the bar; near flakes are bigger and faster
     def f(bt, d, tt):
         s = scene(bt, d, tt); prev = s.get('overlay')
-        if scene is s_open and bt < COLD: return s                  # the cold open stays dark
+        if getattr(scene, 'cold', False) and bt < COLD: return s     # the cold open stays dark
         def ov(c, sc, bt_, tt_):
             for x, y, k, ph in FLAKES:
                 E.circle(c, (x + 26 * math.sin(tt * 1.3 + ph) + 45 * k * tt) % E.W, (y + (120 + 420 * k) * tt) % E.H, 2.5 + 7.5 * k, (1, 1, 1, 0.55 + 0.4 * k))
@@ -322,14 +325,37 @@ def snow(scene):             # snowflakes in front of the 3D picture, below the 
         s['overlay'] = ov; return s
     return f
 
+def santa(scene, keys):      # Santa hats (2D, glued to the 3D heads); keys: which figures get one, farthest first ('B', 'crowd', 'A')
+    def f(bt, d, tt):
+        s = scene(bt, d, tt); prev = s.get('overlay')
+        if scene is s_open and bt < COLD: return s
+        J = [j for k in keys for j in (s.get(k) and ([q[0] for q in s['crowd']] if k == 'crowd' else [s[k]]) or [])]
+        def ov(c, sc, bt_, tt_):
+            for j in J:
+                a, n = project(sc, j[0]), project(sc, j[1])
+                if not a or not n: continue
+                r = math.hypot(a[0] - n[0], a[1] - n[1]) * 0.80; ang = math.atan2(a[0] - n[0], n[1] - a[1])
+                if r < 6: continue
+                w = 0.12 * math.sin(tt_ * 6 + a[0] * 0.01)
+                c.save(); c.translate(a[0], a[1]); c.rotate(ang); c.scale(r, r)
+                c.move_to(-0.92, -0.62); c.curve_to(-0.8, -1.5, -0.2, -2.0, 0.25, -1.95); c.curve_to(0.9, -1.9, 1.25, -1.5, 1.38 + w, -0.95); c.curve_to(1.1, -1.25, 0.95, -1.2, 0.92, -0.62); c.close_path()
+                E.src(c, (0.86, 0.07, 0.09)); c.fill_preserve(); E.src(c, (0.08, 0.02, 0.03)); c.set_line_width(0.06); c.stroke()
+                for x, y, q in ((1.38 + w, -0.85, 0.24),): E.circle(c, x, y, q + 0.05, (0.08, 0.02, 0.03)); E.circle(c, x, y, q, (1, 1, 1))
+                E.rrect(c, -1.1, -0.86, 2.2, 0.42, 0.21); E.src(c, (1, 1, 1)); c.fill_preserve(); E.src(c, (0.08, 0.02, 0.03)); c.set_line_width(0.06); c.stroke()
+                c.restore()
+            if prev: prev(c, sc, bt_, tt_)
+        s['overlay'] = ov; return s
+    f.cold = scene is s_open; return f
+
 STREET = alive(s_street, 'street')
 PARKS = alive(s_park, 'park')
 SCHOOLS = alive(s_school, 'school')
 
 beats = [
-    dict(say="Welcome to Sticky Town!", title="WHO MOVED IN?", scene=snow(s_open), sfx=[("boom", 0.0, 0.6), ("pop", 0.75, 0.4)], tension=1, pre=0.6, min=2.5),
-    dict(say=f"Here, every new {FOL1} gets their own house!", title=f"1 {FOL1.upper()} = 1 HOUSE",
-         scene=snow(cut(STREET, alive(s_park_clue, 'park'), s_newhouse)), sfx=[("whoosh", 0.0, 0.5), ("pop", 2.4, 0.5)], tension=1, min=3.3),
+    dict(say=f"In this town, every new {FOL1} adds a house!", title=f"1 {FOL1.upper()} = 1 HOUSE", scene=cut(snow(santa(s_open, ('crowd', 'A'))), snow(s_newhouse)),
+         sfx=[("boom", 0.0, 0.6), ("pop", 0.75, 0.4), ("pop", 2.2, 0.6)], tension=1, min=3.9),
+    dict(say="Here's what happened so far. It all started with one little house.", title="THE STORY SO FAR",
+         scene=snow(cut(STREET, alive(s_park_clue, 'park'))), sfx=[("whoosh", 0.0, 0.5)], tension=1, min=3.3),
     dict(say="Look how big it's getting! We even built a school!" if any(b['name'] == 'school' for b in BUILT) else
          "Look how big it's getting!", title=f"POPULATION: {PEOPLE}",
          scene=snow(cut(SCHOOLS, alive(s_fly, 'street', 'park'))), sfx=[("ding", 0.2, 0.5)], tension=1, min=3.0),
@@ -343,7 +369,7 @@ beats = [
     dict(say=f"We're at {SUBS}. Only {250 - SUBS} to go!", title=f"{SUBS} / 250", scene=with_bar(cut(alive(with_stranger(s_dive), 'park'), s_hood)),
          sfx=[("heartbeat", 1.4, 0.6)], tension=2, min=2.9),
     dict(say=f"{FOLLOW} to get your house... and find out who he is!", title=f"{FOLLOW.upper()} + SEE WHO HE IS",
-         scene=cut(s_behind, alive(with_stranger(s_end), 'street', 'park')),
+         scene=cut(santa(s_behind, ('B', 'A')), alive(with_stranger(s_end), 'street', 'park')),
          sfx=[("whoosh", 0.2, 0.5), ("boom", 0.6, 0.6)], tension=1, min=3.4),
     dict(say="Then write your name in the comments, and we'll put it on your house!", title="WRITE YOUR NAME IN THE COMMENTS",
          scene=with_comment(snow(cut(alive(s_fly, 'street', 'park'), s_yourhouse))), sfx=[("pop", 0.3, 0.4), ("ding", 2.4, 0.5), ("pop", 3.1, 0.5)],

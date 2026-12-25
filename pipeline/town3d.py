@@ -30,6 +30,7 @@ uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 
 uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
 float gC=1e9;                                        // distance to the nearest character (for the outline)
 uniform float bCap;                                  // B wears a pink cap (Instagram Henry)
+uniform float xmas; uniform vec2 wOut;             // Christmas lights on the roofs 0..1; blackout ring around the portal: dark from radius y (inner) to x (outer)
 uniform float night; uniform vec4 glowP; uniform vec4 crack; uniform float bDark;
 out vec4 frag;
 const vec3 SUN = normalize(vec3(0.55, 0.75, 0.45));
@@ -609,7 +610,15 @@ void main(){
     if(m>17.5 && m<18.5) col=vec3(6.,0.06,0.03);
     if(eg>0.01) col=mix(col,vec3(6.,0.06,0.03),eg);
     if(m>117.5 && m<125.5 && bDark>0.01 && bDark<0.99) col+=vec3(5.,1.1,0.2)*(1.-smoothstep(0.,0.13,abs(p.y-bDark*3.4)));
-    if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55;
+    float wr=length(p.xz-vec2(0.,-14.)); float wl=(wr<wOut.x&&wr>=wOut.y)?0.:1.;
+    if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55*wl;
+    if(xmas>0.01){ col+=alb*xmas*wl*night*vec3(1.,0.62,0.34)*0.16*a;
+      if(m>39.5 && m<55.5){ vec2 c0=mod(p.xz+7.,14.)-7.; vec2 lh=c0-sign(c0)*2.5; float y=p.y-1.97; vec2 bq=vec2(9.); float id=0.;
+        float sl=(abs(lh.x)*1.15+y*1.5-1.725)/1.89;
+        if(abs(lh.y)>1.2 && sl>-0.2){ float w=abs(lh.x)*3.6; id=floor(w)+(lh.x>0.?20.:0.); bq=vec2((fract(w)-0.5)/2.86,sl+0.045); }
+        else if(y<0.3 && abs(lh.x)>1.1){ float w=lh.y*3.2; id=floor(w)+50.; bq=vec2((fract(w)-0.5)/3.2,y-0.1); }
+        float bd2=dot(bq,bq); float ci=mod(id+100.,4.); vec3 bc=ci<0.5?vec3(1.,0.12,0.08):ci<1.5?vec3(1.,0.72,0.12):ci<2.5?vec3(0.12,1.,0.25):vec3(0.2,0.45,1.);
+        col+=xmas*wl*bc*(5.*(1.-smoothstep(0.0036,0.0064,bd2))+0.7*exp(-bd2/0.014))*(0.8+0.2*sin(time*5.+id*2.1)); } }
     if(m<1.5 && crack.w>0.){ vec2 q=p.xz-crack.xz; float rr=length(q); float ang=atan(q.y,q.x);
       float ray=abs(sin(ang*4.+noise(q*0.45)*3.5)); float wd=0.16*clamp(1.-rr/crack.w,0.,1.);
       float cm=(1.-smoothstep(wd*0.6,wd,ray))*step(0.3,rr);
@@ -676,6 +685,7 @@ class GL:
     def render(self, sc, tt):
         bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0))); self.set('hallP', float(bd.get('townhall', 0.0)))
         self.set('portal', tuple(map(float, sc.get('portal', (0, 0, 0, 0))))); self.set('portalEyes', float(sc.get('portal_eyes', 0.0))); self.set('bCap', float(sc.get('bcap', 0.0)))
+        self.set('xmas', float(sc.get('xmas', 0.0))); self.set('wOut', tuple(map(float, sc.get('wout', (0, 0)))))
         self.set('night', float(sc.get('night', 0.0))); self.set('glowP', tuple(map(float, sc.get('glow', (0, 0, 0, 0)))))
         self.set('crack', tuple(map(float, sc.get('crack', (0, 0, 0, 0))))); self.set('bDark', float(sc.get('bdark', 0.0)))
         self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
