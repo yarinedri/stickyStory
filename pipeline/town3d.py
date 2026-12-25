@@ -18,13 +18,14 @@ uniform float visA; uniform float visB;
 uniform vec3 JC[84]; uniform vec4 crowdI[6];        // townsfolk: 6 extra stickmen (x: visible, y: colour 0-5)
 uniform vec4 cars[8]; uniform int nCar;             // x, z, heading, colour 0-3
 uniform vec4 dogs[4]; uniform int nDog;             // x, z, heading, walk phase
-uniform vec4 houses[640]; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
+layout(std140) uniform HouseBlock { vec4 houses[640]; }; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
 uniform vec4 hblk[64]; uniform vec4 hrng[64]; uniform int nB;     // houses grouped by city block: box centre/half size (x,z), then first/last house and height
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
 uniform float parkP; uniform float schoolP; uniform float hallP;   // 0..1: how far each building has risen
 uniform vec4 portal; uniform float portalEyes;       // portal: x, z, radius, open 0..1; eyes: how many red eyes look out
+uniform vec4 prp[6]; uniform vec4 prq[6];             // story props: x,y,z,type (1 box, 2 umbrella, 3 sandwich, 4 bus, 5 bench, 6 pen) | heading, scale, open 0..1, colour 0..3
 uniform float cast2;                                 // 1 = the 2026-12-21 characters (clothes, real faces, outline); 0 = the old stickmen
 uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 0-5): mouth open, smile, brow (+angry), eye open | look x, y, badge, hair style
 uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
@@ -431,6 +432,34 @@ vec2 dog(vec3 p, vec4 g){
   d=min(d,sdCap(q,vec3(-0.07,0.72,0.34),vec3(-0.11,0.6,0.28),0.035));
   return vec2(d,99.);
 }
+vec2 storyProp(vec3 p, vec4 a, vec4 b){
+  float big=a.w<3.5?1.3:a.w<4.5?4.2:a.w<5.5?1.7:0.7; vec3 q=p-a.xyz; float bb=length(q-vec3(0.,a.w>3.5&&a.w<4.5?1.2:0.4,0.)*b.y)-big*b.y; if(bb>0.4) return vec2(bb,0.);
+  float c=cos(b.x), s=sin(b.x); q.xz=mat2(c,s,-s,c)*q.xz; q/=b.y; vec2 r=vec2(1e9,0.); float id=200.+10.*a.w;
+  if(a.w<1.5){ vec3 k=q-vec3(0.,0.2,0.); float o=sdRBox(k,vec3(0.3,0.2,0.24),0.012); if(b.z>0.02) o=max(o,-sdBox(k-vec3(0.,0.06,0.),vec3(0.27,0.2,0.21))); r=vec2(o,id);
+    r=opU(r,vec2(sdBox(k,vec3(0.045,b.z>0.02?0.:0.2035,0.2435)),id+1.)); r=opU(r,vec2(sdBox(k-vec3(0.13,0.03,0.24),vec3(0.09,0.06,0.006)),id+2.));
+    if(b.z>0.02) for(int i=0;i<2;i++){ float sg=i==0?1.:-1.; float an=1.9*b.z; vec3 f=k-vec3(sg*0.3,0.2,0.); f.xy=mat2(cos(an),sg*-sin(an),sg*sin(an),cos(an))*f.xy; r=opU(r,vec2(sdBox(f+vec3(sg*0.14,0.,0.),vec3(0.14,0.008,0.23)),id)); } }
+  else if(a.w<2.5){ vec3 k=q-vec3(0.,0.85,0.); float an=atan(k.z,k.x); float sc=0.05*abs(sin(an*4.)); float sh=abs(length(k*vec3(1.,1.45,1.)+vec3(0.,0.32,0.))-0.86)-0.012; sh=max(sh,-(k.y+0.02+sc)); r=vec2(sh*0.7,id);
+    r=opU(r,vec2(sdCap(q,vec3(0.,-0.12,0.),vec3(0.,1.5,0.),0.016),id+1.)); r=opU(r,vec2(sdCap(q,vec3(0.,-0.14,0.),vec3(0.,0.06,0.),0.036),id+2.)); }
+  else if(a.w<3.5){ vec3 k=q-vec3(0.,0.09,0.); r=vec2(sdRBox(k-vec3(0.,0.07,0.),vec3(0.2,0.035,0.17),0.03),id); r=opU(r,vec2(sdRBox(k+vec3(0.,0.06,0.),vec3(0.2,0.03,0.17),0.03),id));
+    r=opU(r,vec2(sdRBox(k-vec3(0.,0.02,0.),vec3(0.215+0.012*sin(k.z*50.),0.012,0.185+0.012*sin(k.x*50.)),0.01),id+1.)); r=opU(r,vec2(sdRBox(k+vec3(0.,0.015,0.),vec3(0.2,0.014,0.175),0.01),id+2.)); }
+  else if(a.w<4.5){ r=vec2(sdRBox(q-vec3(0.,1.45,0.),vec3(1.05,1.05,3.1),0.22),id); r=opU(r,vec2(sdBox(q-vec3(0.,1.05,0.),vec3(1.065,0.05,3.0)),id+2.));
+    { float wz=q.z-clamp(floor(q.z/0.95+0.5),-2.,2.)*0.95; r=opU(r,vec2(sdRBox(vec3(abs(q.x)-1.03,q.y-1.75,wz),vec3(0.035,0.38,0.38),0.03),id+1.)); }
+    r=opU(r,vec2(sdRBox(q-vec3(0.,1.75,3.08),vec3(0.85,0.45,0.04),0.03),id+1.)); r=opU(r,vec2(sdRBox(q-vec3(0.,2.28,3.1),vec3(0.55,0.11,0.03),0.02),id+2.));
+    vec3 w=vec3(abs(q.x)-0.92,q.y-0.42,abs(q.z)-1.95); r=opU(r,vec2(max(length(w.yz)-0.42,abs(w.x)-0.17),id+2.)); r=opU(r,vec2(max(length(w.yz)-0.2,abs(w.x)-0.18),id+4.));
+    r=opU(r,vec2(length(vec3(abs(q.x)-0.7,q.y-0.85,q.z-3.12))-0.13,id+3.)); }
+  else if(a.w<5.5){ r=vec2(sdRBox(vec3(q.x,q.y-0.5,mod(q.z+0.3,0.2)-0.1),vec3(1.1,0.03,0.08),0.01),id); r.x=max(r.x,abs(q.z)-0.3); r=opU(r,vec2(max(sdRBox(vec3(q.x,mod(q.y-0.7,0.22)-0.11,q.z+0.34),vec3(1.1,0.085,0.025),0.01),abs(q.y-0.92)-0.23),id)); r=opU(r,vec2(sdBox(vec3(abs(q.x)-0.9,q.y-0.27,q.z),vec3(0.04,0.27,0.28)),id+1.)); r=opU(r,vec2(sdBox(vec3(abs(q.x)-0.9,q.y-0.75,q.z+0.36),vec3(0.04,0.45,0.03)),id+1.)); }
+  else { r=vec2(sdCap(q,vec3(-0.2,0.03,0.),vec3(0.17,0.03,0.),0.026),id); r=opU(r,vec2(sdRC(q,vec3(0.17,0.03,0.),vec3(0.25,0.03,0.),0.024,0.004),id+1.)); }
+  r.x*=b.y; return r;
+}
+vec3 propCol(float m, vec3 p, out float sp){
+  int t=int((m-199.5)/10.), k=int(m-200.+0.5)-10*t; sp=0.15; vec3 pal[4]=vec3[4](vec3(0.92,0.12,0.14),vec3(0.98,0.72,0.08),vec3(0.15,0.42,0.95),vec3(0.55,0.25,0.85));
+  if(t==1) return k==0?vec3(0.72,0.5,0.29)*(0.93+0.1*noise(p.xy*40.)):k==1?vec3(0.88,0.74,0.5):vec3(0.97);
+  if(t==2) return k==0?pal[0]:k==1?vec3(0.6):vec3(0.25,0.14,0.07);
+  if(t==3) return k==0?vec3(0.93,0.72,0.42):k==1?vec3(0.36,0.75,0.2):vec3(0.9,0.25,0.18);
+  if(t==4){ if(k==1){ sp=0.9; return vec3(0.2,0.3,0.38);} if(k==2) return vec3(0.06); if(k==3) return vec3(1.4,1.3,0.9); if(k==4) return vec3(0.7); sp=0.5; return pal[2]; }
+  if(t==5) return k==0?vec3(0.6,0.36,0.17)*(0.85+0.2*noise(vec2(p.x*3.,p.y*30.))):vec3(0.15);
+  sp=0.6; return k==0?pal[2]:vec3(0.9);
+}
 vec2 map(vec3 p){
   vec2 r=vec2(p.y,1.); gC=1e9;
   r=opU(r, trees(p));
@@ -455,6 +484,7 @@ vec2 map(vec3 p){
     r=opU(r, figure(p,J,1.,80.+2.*crowdI[k].y,false)); }
   for(int i=0;i<8;i++){ if(i>=nCar) break; r=opU(r,car(p,cars[i])); }
   for(int i=0;i<4;i++){ if(i>=nDog) break; r=opU(r,dog(p,dogs[i])); }
+  for(int i=0;i<6;i++){ if(prp[i].w<0.5) break; vec2 sp=storyProp(p,prp[i],prq[i]); r=opU(r,sp); if(sp.y>199.5) gC=min(gC,sp.x); }
   return r;
 }
 vec3 nrm(vec3 p){ const vec2 k=vec2(1.,-1.); float e=0.0015;
@@ -583,14 +613,14 @@ void main(){
   vec3 col;
   if(m<0.){ col=sky(rd); }
   else {
-    vec3 p=ro+rd*t; vec3 n=nrm(p); float sp; float eg=0.; vec3 alb=m>109.5?toon2(m,p,sp,eg):albedo(m,p,sp);
+    vec3 p=ro+rd*t; vec3 n=nrm(p); float sp; float eg=0.; vec3 alb=m>199.5?propCol(m,p,sp):m>109.5?toon2(m,p,sp,eg):albedo(m,p,sp);
     float dif=clamp(dot(n,SUN),0.,1.);
     float sh=dif>0.001?shadow(p+n*0.01,SUN):0.;
     float a=ao(p,n);
     vec3 lin=dif*sh*vec3(1.3,1.17,1.0)*1.25;
     lin+=(0.55+0.45*n.y)*vec3(0.5,0.64,0.9)*0.55*a;
     lin+=clamp(dot(n,normalize(vec3(-SUN.x,0.,-SUN.z))),0.,1.)*vec3(0.4,0.35,0.25)*0.22*a;
-    if(m>109.5) lin=mix(lin,vec3(1.45,1.38,1.3),mod(m-109.5,8.)<1.?0.55:0.22);     // characters get their own soft fill light
+    if(m>109.5) lin=mix(lin,vec3(1.45,1.38,1.3),m<199.5&&mod(m-109.5,8.)<1.?0.55:0.22);     // characters get their own soft fill light
     lin*=mix(1.,m>109.5?0.2:0.07,night);
     lin+=night*(0.55+0.45*n.y)*vec3(0.22,0.28,0.55)*0.28*a;
     if(glowP.w>0.){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=glowP.w*vec3(1.,0.12,0.06)*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.12); }
@@ -667,6 +697,7 @@ class GL:
     def __init__(self):
         self.ctx = moderngl.create_standalone_context()
         self.prog = self.ctx.program(vertex_shader=VS, fragment_shader=FS)
+        self.prog['HouseBlock'].binding = 0; self.hbuf = self.ctx.buffer(reserve=640 * 16)      # own memory: the uniform registers are full
         vbo = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes())
         self.vao = self.ctx.simple_vertex_array(self.prog, vbo, 'in_pos')
         self.fbo = self.ctx.simple_framebuffer((W, H), components=4)
@@ -707,7 +738,7 @@ class GL:
             return dp > -16 and abs(v @ rt) < max(dp, 0) * tn + 16
         hs, blk, rng = house_blocks([h for h in hs if near(h)])
         self.set('nB', len(blk)); self.set('hblk', blk + [(0.0,) * 4] * (64 - len(blk))); self.set('hrng', rng + [(0.0,) * 4] * (64 - len(rng)))
-        self.set('nH', len(hs)); self.set('houses', [tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (640 - len(hs)))
+        self.set('nH', len(hs)); self.hbuf.write(np.array([tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (640 - len(hs)), 'f4').tobytes()); self.hbuf.bind_to_uniform_block(0)
         cr = sc.get('crowd', [])[:6]
         jc = []; ci = []
         for k in range(6):
@@ -720,6 +751,8 @@ class GL:
         self.set('nDog', len(ds)); self.set('dogs', [tuple(map(float, x)) for x in ds] + [(0.0, 0.0, 0.0, 0.0)] * (4 - len(ds)))
         ls = sc.get('lots', [])[:16]
         self.set('nL', len(ls)); self.set('lots', [tuple(map(float, l)) for l in ls] + [(0.0, 0.0, 0.0, 0.0)] * (16 - len(ls)))
+        pl = [tuple(map(float, x)) for x in sc.get('props', [])[:6]]      # props: (x, y, z, type, heading, scale, open)
+        self.set('prp', [x[:4] for x in pl] + [(0.0, 0.0, 0.0, 0.0)] * (6 - len(pl))); self.set('prq', [((x[4:] + (0.0, 1.0, 0.0, 0.0)[len(x) - 4:]) + (0.0,) * 4)[:4] for x in pl] + [(0.0, 1.0, 0.0, 0.0)] * (6 - len(pl)))
         cast = sc.get('cast')
         self.set('cast2', 1.0 if cast else 0.0)
         if cast:                                               # cast: up to 8 dicts for A, B, crowd 0-5
