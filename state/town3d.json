@@ -397,6 +397,16 @@
       "source": "YouTube Studio dashboard 285, read in Chrome 2026-12-25 ~09:37 and ~09:54 Israel; Windsor 285 at 10:00 (cached copy); Metricool YTEV01 2026-12-24 = 286; comments read in YouTube Studio",
       "story": "town_story_david.mp4",
       "episode": "story_2026_12_25"
+    },
+    {
+      "day": 28,
+      "date": "2026-12-26",
+      "subscribers": 289,
+      "residents": 282,
+      "new_named": [],
+      "video": "town3d_day28.mp4",
+      "source": "YouTube Studio dashboard 289, read in Chrome 2026-12-26 ~09:40 Israel (Windsor quota used up); Metricool YTEV01 2026-12-25 = 286; comments read in YouTube Studio, no new names",
+      "episode": "story_2026_12_26"
     }
   ],
   "residents": [
@@ -2294,6 +2304,30 @@
       "id": 278,
       "name": null,
       "joined_day": 26,
+      "story_told": false
+    },
+    {
+      "id": 279,
+      "name": null,
+      "joined_day": 28,
+      "story_told": false
+    },
+    {
+      "id": 280,
+      "name": null,
+      "joined_day": 28,
+      "story_told": false
+    },
+    {
+      "id": 281,
+      "name": null,
+      "joined_day": 28,
+      "story_told": false
+    },
+    {
+      "id": 282,
+      "name": null,
+      "joined_day": 28,
       "story_told": false
     }
   ],
