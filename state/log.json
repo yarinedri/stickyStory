@@ -392,6 +392,26 @@
       "residents": 189,
       "new_named": [],
       "note": "count read in Chrome (unchanged); 5 newest reels checked, no house requests; Henry v8; NOT scheduled: Chrome file_upload refused E:\\tmp\\ss\\ig-upload (session not allowed to read it); copies there for manual posting"
+    },
+    {
+      "date": "2026-12-26",
+      "day": 28,
+      "platform": "youtube",
+      "growth": "town3d_day28.mp4",
+      "subscribers": 289,
+      "residents": 282,
+      "new_named": [],
+      "note": "YouTube Studio 289; rivalry hook + \"Not Henry\" chapter (open ending: one neighbor too many); uploaded Ozkinh-aU8k private, publish 2026-12-26 13:00"
+    },
+    {
+      "date": "2026-12-26",
+      "day": 28,
+      "platform": "instagram",
+      "growth": "town3d_ig_day28.mp4",
+      "subscribers": 189,
+      "residents": 189,
+      "new_named": [],
+      "note": "count read in Chrome; \"Count this\" cardboard chapter, stands alone; Metricool post 486494628 for 2026-12-26 13:30 (PENDING). Chapter 1 (town3d_ig_story_hood) failed on 2026-12-25: Metricool account limit, not published"
     }
   ],
   "town": [
