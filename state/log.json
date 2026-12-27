@@ -412,6 +412,29 @@
       "residents": 189,
       "new_named": [],
       "note": "count read in Chrome; \"Count this\" cardboard chapter, stands alone; Metricool post 486494628 for 2026-12-26 13:30 (PENDING). Chapter 1 (town3d_ig_story_hood) failed on 2026-12-25: Metricool account limit, not published"
+    },
+    {
+      "date": "2026-12-27",
+      "day": 29,
+      "platform": "youtube",
+      "growth": "town3d_day29.mp4",
+      "subscribers": 332,
+      "residents": 325,
+      "new_named": [
+        "A120388",
+        "Thesaddestpurson"
+      ],
+      "note": "YouTube Studio 332; rivalry hook + stolen house chapter (stuck in the portal, lands upside down; open ending: somebody pulls the rope back); uploaded woSVlMNlzQM private, publish 2026-12-27 13:00; map extended to x = 168 (room for 500+ houses)"
+    },
+    {
+      "date": "2026-12-27",
+      "day": 29,
+      "platform": "instagram",
+      "growth": "town3d_ig_day29.mp4",
+      "subscribers": 189,
+      "residents": 189,
+      "new_named": [],
+      "note": "count read in Chrome; \"five hoods\" chapter, stands alone; Metricool post 487897034 for 2026-12-27 13:30 (PENDING). The 2026-12-26 post failed: Metricool account limit, not published"
     }
   ],
   "town": [
