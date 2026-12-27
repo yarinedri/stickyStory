@@ -31,6 +31,8 @@ uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 
 uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
 float gC=1e9;                                        // distance to the nearest character (for the outline)
 uniform float bCap;                                  // B wears a pink cap (Instagram Henry)
+uniform vec4 flyP; uniform vec4 flyR;               // one loose house: x, y, z of its middle, scale | yaw, pitch, roll, colour index
+uniform vec4 rope[8]; uniform int nR;               // a 3D rope: points, w = thickness
 uniform float xmas; uniform vec2 wOut;             // Christmas lights on the roofs 0..1; blackout ring around the portal: dark from radius y (inner) to x (outer)
 uniform float night; uniform vec4 glowP; uniform vec4 crack; uniform float bDark;
 out vec4 frag;
@@ -143,7 +145,7 @@ vec2 figure2(vec3 p, vec3 J[14], int f){
 vec3 toon2(float m, vec3 p, out float sp, out float glow){
   sp=0.12; glow=0.; int f=int((m-109.5)/8.); int part=int(m-110.+0.5)-8*f;
   vec3 J0,J1,J2,F; if(f==0){ J0=JA[0]; J1=JA[1]; J2=JA[2]; F=JA[13]; } else if(f==1){ J0=JB[0]; J1=JB[1]; J2=JB[2]; F=JB[13]; } else { int o=(f-2)*14; J0=JC[o]; J1=JC[o+1]; J2=JC[o+2]; F=JC[o+13]; }
-  float k=length(J1-J2)/0.74; bool dark=((f==1)&&(p.y<bDark*3.4))||fLk[f].w>3.5;
+  float k=length(J1-J2)/0.74; bool hd=fLk[f].w>3.5&&fLk[f].w<4.5; bool dark=((f==1)&&(p.y<bDark*3.4))||hd;
   vec3 col=part==5?fCol[f*5]:part==6?vec3(0.95):fCol[f*5+(part==0?0:part)];
   vec3 fl=normalize(vec3(F.x,0.,F.z)+vec3(1e-4,0.,0.)); vec3 sf=vec3(fl.z,0.,-fl.x);
   if(part==1){ vec3 c=p-mix(J2,J1,0.6); vec2 u=vec2(dot(c,sf),dot(c,normalize(J1-J2)))/k; float front=dot(c,fl);
@@ -175,7 +177,7 @@ vec3 toon2(float m, vec3 p, out float sp, out float glow){
     }
   }
   if(part==4) sp=0.35;
-  if(dark&&glow<0.01) col=fLk[f].w>3.5?(part==0?vec3(0.004):vec3(0.035,0.032,0.05)):vec3(0.012);
+  if(dark&&glow<0.01) col=hd?(part==0?vec3(0.004):vec3(0.035,0.032,0.05)):vec3(0.012);
   return col;
 }
 
@@ -193,6 +195,13 @@ vec2 house(vec3 p, vec4 h, int i){
   r=opU(r, vec2(sdBox(q-vec3(0.,0.04,1.25),vec3(0.42,0.04,0.22)), 5.));
   r.x*=s; return r;
 }
+vec2 flyHouse(vec3 p){
+  if(flyP.w<0.01) return vec2(1e9,0.);
+  vec3 q=p-flyP.xyz; float bb=length(q)-3.1*flyP.w; if(bb>0.4) return vec2(bb,0.);
+  float a=flyR.x, c=cos(a), s=sin(a); q.xz=mat2(c,s,-s,c)*q.xz; a=flyR.y; c=cos(a); s=sin(a); q.yz=mat2(c,-s,s,c)*q.yz; a=flyR.z; c=cos(a); s=sin(a); q.xy=mat2(c,-s,s,c)*q.xy;
+  return house(q+vec3(0.,1.7*flyP.w,0.),vec4(0.,0.,flyP.w,0.),int(flyR.w+0.5)%16);
+}
+float ropeSD(vec3 p){ float d=1e9; for(int i=0;i<7;i++){ if(i>=nR-1) break; d=min(d,sdCap(p,rope[i].xyz,rope[i+1].xyz,rope[i].w)); } return d; }
 vec2 lotSign(vec3 p, vec4 l){
   float s=l.z; vec3 q=(p-vec3(l.x+1.15,0.,l.y+1.05))/s;
   float bb=sdBox(q-vec3(0.,0.8,0.),vec3(0.6,0.9,0.2)); if(bb>0.3) return vec2(bb*s,0.);
@@ -473,6 +482,7 @@ vec2 map(vec3 p){
   r=opU(r, school(p));
   r=opU(r, townhall(p));
   r=opU(r, portalSD(p));
+  r=opU(r, flyHouse(p)); if(nR>1){ float rd=ropeSD(p); r=opU(r, vec2(rd,65.)); }
   if(cast2>0.5){ if(visA>0.5) r=opU(r,figure2(p,JA,0)); if(visB>0.5) r=opU(r,figure2(p,JB,1)); }
   else {
   r=opU(r, figure(p,JA,visA,6.,true));
@@ -716,6 +726,8 @@ class GL:
     def render(self, sc, tt):
         bd = sc.get('build', {}); self.set('parkP', float(bd.get('park', 0.0))); self.set('schoolP', float(bd.get('school', 0.0))); self.set('hallP', float(bd.get('townhall', 0.0)))
         self.set('portal', tuple(map(float, sc.get('portal', (0, 0, 0, 0))))); self.set('portalEyes', float(sc.get('portal_eyes', 0.0))); self.set('bCap', float(sc.get('bcap', 0.0)))
+        self.set('flyP', tuple(map(float, sc.get('fly', (0, 0, 0, 0))))); self.set('flyR', tuple(map(float, sc.get('fly_rot', (0, 0, 0, 0)))))
+        rp = [tuple(map(float, x)) for x in sc.get('rope', [])[:8]]; self.set('nR', len(rp)); self.set('rope', rp + [(0.0,) * 4] * (8 - len(rp)))
         self.set('xmas', float(sc.get('xmas', 0.0))); self.set('wOut', tuple(map(float, sc.get('wout', (0, 0)))))
         self.set('night', float(sc.get('night', 0.0))); self.set('glowP', tuple(map(float, sc.get('glow', (0, 0, 0, 0)))))
         self.set('crack', tuple(map(float, sc.get('crack', (0, 0, 0, 0))))); self.set('bDark', float(sc.get('bdark', 0.0)))

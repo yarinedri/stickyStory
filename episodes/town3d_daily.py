@@ -22,8 +22,8 @@ BLOCKS = [(0, 0), (-14, 0), (0, 14), (-14, 14), (14, 14), (-28, 0), (-28, 14), (
 BLOCKS += sorted([(x, z) for x in range(-42, 43, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
                  key=lambda b: (abs(b[0]) + abs(b[1]), b))
 # 2026-12-20: the map had only 148 lots, so residents after that had no house. New streets (columns left and right of the
-# town), filled one street at a time so one day's newcomers live together. Room for 380 houses (shader limit 384).
-BLOCKS += sorted([(x, z) for x in range(-112, 113, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
+# town), filled one street at a time so one day's newcomers live together. Since 2026-12-27 the columns go to x = 168: room for all of 500+ (shader limit 640).
+BLOCKS += sorted([(x, z) for x in range(-168, 169, 14) for z in range(-42, 29, 14) if (x, z) not in BLOCKS],
                  key=lambda b: (abs(b[0]), b[0], -b[1]))
 LOT_ORDER = []
 for bx, bz in BLOCKS:
