@@ -52,5 +52,11 @@
   "fact": "Sharks appeared ~450 million years ago, before the first trees (~385 million years ago), and survived the dinosaur-ending extinction.",
   "week": 4,
   "date": "2026-12-12"
+ },
+ {
+  "id": 9,
+  "slug": "cantdo",
+  "fact": "Three try-it-now body facts: humming stops with mouth and nose closed (humming needs air to leave); with the middle finger tucked under, most people cannot lift the ring finger (linked tendons); a foot circling clockwise reverses when the same-side hand draws a 6 (most people).",
+  "status": "waiting for the user (not published yet)"
  }
 ]
