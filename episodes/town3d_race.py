@@ -70,7 +70,8 @@ def tagA(a=1.0, s=1.6): return ((IGT['henry'][0], 2.7, IGT['henry'][1]), "INSTAG
 def tagB(a=1.0, s=1.6): return ((YTT['henry'][0], 2.7, YTT['henry'][1]), "YOUTUBE HENRY", dict(bg=YT_COL, size=34, s=s, a=a))
 
 def scene(cam, tgt, A=None, B=None, hs=None, labels=None, gh=None, fog=FAR, lots=None, arrow=None):
-    return dict(cam=cam, tgt=tgt, A=A, B=B, houses=hs or [], lots=lots or [], labels=labels or [],
+    return dict(cam=cam, tgt=tgt, A=B, B=A,   # the renderer puts the yellow cap on A: that is YouTube Henry, like in the daily videos
+                houses=hs or [], lots=lots or [], labels=labels or [],
                 build=dict(townhall=1.0 if YT_HALL else 0.0), ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
 
 def all_houses(): return houses_for(IGT, 0) + houses_for(YTT, 3)
@@ -178,29 +179,29 @@ lead = abs(IG - YT)
 leader, trailer = ("Instagram", "YouTube") if IG >= YT else ("YouTube", "Instagram")
 ig_built = built(IG); yt_built = built(YT)
 
-ig_line = f"Instagram Henry has {IG} followers. That's {IG} houses"
-ig_line += f"... and a brand new {ig_built[-1]['label'].lower()}!" if ig_built else "!"
-yt_line = f"YouTube Henry has {YT}" + (f"... and a {yt_built[-1]['label'].lower()}!" if yt_built else ". Can he catch up?")
+def bl(b): return b[-1]['label'].lower()
+yt_line = f"I have {YT} houses" + (f"... and a {bl(yt_built)}!" if yt_built else "!")
+ig_line = f"He has {IG} houses" + (f"... and a {bl(ig_built)}!" if ig_built else "!")
+reaction = "It's a tie!" if not lead else f"I'm winning by {lead}!" if YT > IG else f"He's winning by {lead}!"
 
+# Opening (user, 2026-12-25): the rivalry in the first seconds, then the rule, then the real score. YouTube Henry tells it.
 beats = [
-    dict(say="Meet Instagram Henry...", title="RACER #1", title_y=1450, title_col="#ffffff", title_box=IG_COL,
-         scene=s_ig_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.7),
-    dict(say="and YouTube Henry!", title="RACER #2", title_y=1450, title_col="#ffffff", title_box=YT_COL,
-         scene=s_yt_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.5),
-    dict(say="They're in a race! Every new follower builds a house in their town.", title="1 FOLLOWER = 1 HOUSE",
-         scene=s_race, sfx=[("whoosh", 0.0, 0.6)], tension=1, min=3.4),
-    dict(say=ig_line, title=f"INSTAGRAM: {IG}", title_col="#ffffff", title_box=IG_COL, scene=s_ig_town,
-         sfx=[("pop", 0.3, 0.5), ("ding", 2.4, 0.5)], tension=1, min=3.6),
+    dict(say="Hey, I'm Henry.", scene=s_yt_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.2),
+    dict(say="And that guy? That's also Henry.", scene=s_ig_hi, sfx=[("pop", 0.1, 0.4)], tension=0, min=1.8),
+    dict(say="And we're at war! Every subscriber builds me a house. Every Instagram follower builds him one.",
+         title="1 FOLLOWER = 1 HOUSE", title_size=62, scene=s_race, sfx=[("whoosh", 0.0, 0.6)], tension=1, min=3.4),
+    dict(say=f"And right now? {YT} to {IG}. {reaction}",
+         title=f"{leader.upper()} LEADS BY {lead}" if lead else "IT'S A TIE!", title_size=66, scene=s_lead,
+         sfx=[("ding", 0.2, 0.5)], tension=2, drop=True, min=2.4),
     dict(say=yt_line, title=f"YOUTUBE: {YT}", title_col="#ffffff", title_box=YT_COL, scene=s_yt_town,
          sfx=[("pop", 0.3, 0.5)], tension=1, min=2.8),
-    dict(say=f"Right now, {leader} is winning by {lead}!" if lead else "Right now, it's a tie!",
-         title=f"{leader.upper()} LEADS BY {lead}" if lead else "IT'S A TIE!", scene=s_lead,
-         sfx=[("ding", 0.2, 0.5)], tension=2, drop=True, min=2.4),
+    dict(say=ig_line, title=f"INSTAGRAM: {IG}", title_col="#ffffff", title_box=IG_COL, scene=s_ig_town,
+         sfx=[("pop", 0.3, 0.5), ("ding", 2.4, 0.5)], tension=1, min=3.2),
     dict(say="So... who will build the most beautiful town?", title="WHO BUILDS THE BEST TOWN?", scene=s_best,
          tension=2, min=2.8),
     # posted on YouTube only: the audience is Team YouTube
-    dict(say="Come on, help YouTube Henry catch up!" if IG >= YT else "YouTube Henry is winning! Help him stay ahead!",
-         title="TEAM YOUTUBE!", title_col="#ffffff", title_box=YT_COL, scene=s_team, tension=1, min=3.2),
+    dict(say="Come on, help me catch up!" if IG > YT else "Help me stay ahead!" if YT > IG else "Help me take the lead!",
+         title="TEAM YOUTUBE!", title_col="#ffffff", title_box=YT_COL, scene=s_team, tension=1, min=2.6),
     dict(say="Subscribe, and write your name in the comments to get your own house!", title="SUBSCRIBE + COMMENT!",
          scene=s_cta, sfx=[("whoosh", 0.4, 0.6)], tension=1, post=1.2, min=4.0),
 ]
