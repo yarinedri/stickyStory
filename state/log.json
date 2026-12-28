@@ -851,6 +851,36 @@
       "residents": 197,
       "new_named": [],
       "note": "count read in Chrome ~09:40 (199 -> 197, 2 newest unnamed removed); 7 reels checked, no house requests; Henry v6.5; NOT scheduled: Chrome file_upload refused the file (folder not shared with the session), compressed copies in E:\\tmp\\ss\\ig-upload for manual posting"
+    },
+    {
+      "date": "2026-12-28",
+      "day": 30,
+      "platform": "youtube",
+      "growth": "town3d_day30.mp4",
+      "subscribers": 337,
+      "residents": 330,
+      "new_named": [],
+      "note": "YouTube Studio 337; rivalry hook + \"Not a school\" chapter (one tiny sign hides a whole school; open ending: a sign he did not write on his own door, NOT EMPTY); Well-damn-lol renamed to Geogroraphy at their request; UPLOAD PENDING"
+    },
+    {
+      "date": "2026-12-28",
+      "day": 30,
+      "platform": "instagram",
+      "growth": "town3d_ig_day30.mp4",
+      "subscribers": 247,
+      "residents": 247,
+      "new_named": [
+        "amymaclean12",
+        "Brielle",
+        "Rose",
+        "Catalina",
+        "Theophil",
+        "Rhys",
+        "Derion",
+        "Faith",
+        "Caroline"
+      ],
+      "note": "count read in Chrome (189 -> 247); \"one step\" chapter, stands alone; waiting for the user to pick the file in the built-in browser (E:\\tmp\\ss\\ig-upload)"
     }
   ]
 }

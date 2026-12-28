@@ -420,6 +420,16 @@
       "video": "town3d_day29.mp4",
       "source": "YouTube Studio dashboard 332, read in Chrome 2026-12-27 ~09:37 Israel (Windsor quota used up); Metricool YTEV01 2026-12-26 = 324; comments read in YouTube Studio",
       "episode": "story_2026_12_27"
+    },
+    {
+      "day": 30,
+      "date": "2026-12-28",
+      "subscribers": 337,
+      "residents": 330,
+      "new_named": [],
+      "video": "town3d_day30.mp4",
+      "source": "YouTube Studio dashboard 337, read in Chrome 2026-12-28 ~09:43 Israel (Windsor quota used up); Metricool YTEV01 2026-12-27 = 337; comments read in YouTube Studio: no new names, Well-damn-lol renamed to Geogroraphy at their request",
+      "episode": "story_2026_12_28"
     }
   ],
   "residents": [
@@ -539,12 +549,15 @@
     },
     {
       "id": 13,
-      "name": "Well-damn-lol",
+      "name": "Geogroraphy",
       "joined_day": 3,
       "story_told": false,
       "named_day": 4,
       "source": "YouTube comment 'Can i have a house my name is damn' 2026-12-02T12:34:52Z",
-      "say_as": "Well damn lol"
+      "say_as": "Geogroraphy",
+      "former_name": "Well-damn-lol",
+      "renamed_day": 30,
+      "rename_source": "YouTube comment 'Hey its me well-damn-lol i changed my name ... could i change my name in sticky town?' 2026-12-27 ~23:50 Israel (read in Studio)"
     },
     {
       "id": 14,
@@ -2606,10 +2619,40 @@
       "name": null,
       "joined_day": 29,
       "story_told": false
+    },
+    {
+      "id": 326,
+      "name": null,
+      "joined_day": 30,
+      "story_told": false
+    },
+    {
+      "id": 327,
+      "name": null,
+      "joined_day": 30,
+      "story_told": false
+    },
+    {
+      "id": 328,
+      "name": null,
+      "joined_day": 30,
+      "story_told": false
+    },
+    {
+      "id": 329,
+      "name": null,
+      "joined_day": 30,
+      "story_told": false
+    },
+    {
+      "id": 330,
+      "name": null,
+      "joined_day": 30,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-27T09:38:00+02:00"
+  "last_comment_checked": "2026-12-28T09:44:00+02:00"
 }
