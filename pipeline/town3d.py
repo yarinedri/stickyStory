@@ -488,7 +488,7 @@ vec2 map(vec3 p){
   r=opU(r, figure(p,JA,visA,6.,true));
   r=opU(r, figure(p,JB,visB,16.,bCap>0.5)); }
   for(int k=0;k<6;k++){ if(crowdI[k].x<0.5) continue;
-    float cb=length(p-JC[k*14+2])-1.6; if(cb>0.4){ r=opU(r,vec2(cb,0.)); continue; }
+    float cb=length(p-JC[k*14+2])-1.6*max(1.,length(JC[k*14+1]-JC[k*14+2])/0.74); if(cb>0.4){ r=opU(r,vec2(cb,0.)); continue; }
     vec3 J[14]; for(int j=0;j<14;j++) J[j]=JC[k*14+j];
     if(cast2>0.5) r=opU(r,figure2(p,J,k+2)); else
     r=opU(r, figure(p,J,1.,80.+2.*crowdI[k].y,false)); }
