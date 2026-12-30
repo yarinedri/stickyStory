@@ -443,6 +443,16 @@
       "video": "town3d_day31.mp4",
       "source": "YouTube Studio dashboard 368, read in Chrome 2026-12-29 ~09:39 Israel (Windsor quota used up); Metricool YTEV01 2026-12-28 = 361; comments read in YouTube Studio; Cassy-q8n (already a resident) says his name is Andrew and asked to be in a video",
       "episode": "story_2026_12_29"
+    },
+    {
+      "day": 32,
+      "date": "2026-12-30",
+      "subscribers": 391,
+      "residents": 384,
+      "new_named": [],
+      "video": "town3d_day32.mp4",
+      "source": "YouTube Studio dashboard 391, read in Chrome 2026-12-30 ~09:41 Israel (Windsor quota used up); Metricool YTEV01 2026-12-29 = 387; comments read in YouTube Studio: no new names",
+      "episode": "story_2026_12_30"
     }
   ],
   "residents": [
@@ -2854,10 +2864,148 @@
       "name": null,
       "joined_day": 31,
       "story_told": false
+    },
+    {
+      "id": 362,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 363,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 364,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 365,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 366,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 367,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 368,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 369,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 370,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 371,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 372,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 373,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 374,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 375,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 376,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 377,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 378,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 379,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 380,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 381,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 382,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 383,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 384,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-29T09:42:00+02:00"
+  "last_comment_checked": "2026-12-30T09:44:00+02:00"
 }

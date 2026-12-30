@@ -25,7 +25,7 @@ uniform vec4 lots[16]; uniform int nL;
 uniform float fogk; uniform float tmax;
 uniform float parkP; uniform float schoolP; uniform float hallP;   // 0..1: how far each building has risen
 uniform vec4 portal; uniform float portalEyes;       // portal: x, z, radius, open 0..1; eyes: how many red eyes look out
-uniform vec4 prp[6]; uniform vec4 prq[6];             // story props: x,y,z,type (1 box, 2 umbrella, 3 sandwich, 4 bus, 5 bench, 6 pen) | heading, scale, open 0..1, colour 0..3
+uniform vec4 prp[6]; uniform vec4 prq[6];             // story props: x,y,z,type (1 box, 2 umbrella, 3 sandwich, 4 bus, 5 bench, 6 pen, 7 red button, 8 laptop) | heading, scale, open 0..1, colour 0..3
 uniform float cast2;                                 // 1 = the 2026-12-21 characters (clothes, real faces, outline); 0 = the old stickmen
 uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 0-5): mouth open, smile, brow (+angry), eye open | look x, y, badge, hair style
 uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
@@ -442,7 +442,7 @@ vec2 dog(vec3 p, vec4 g){
   return vec2(d,99.);
 }
 vec2 storyProp(vec3 p, vec4 a, vec4 b){
-  float big=a.w<3.5?1.3:a.w<4.5?4.2:a.w<5.5?1.7:0.7; vec3 q=p-a.xyz; float bb=length(q-vec3(0.,a.w>3.5&&a.w<4.5?1.2:0.4,0.)*b.y)-big*b.y; if(bb>0.4) return vec2(bb,0.);
+  float big=a.w>6.5?1.15:a.w<3.5?1.3:a.w<4.5?4.2:a.w<5.5?1.7:0.7; vec3 q=p-a.xyz; float bb=length(q-vec3(0.,a.w>3.5&&a.w<4.5?1.2:0.4,0.)*b.y)-big*b.y; if(bb>0.4) return vec2(bb,0.);
   float c=cos(b.x), s=sin(b.x); q.xz=mat2(c,s,-s,c)*q.xz; q/=b.y; vec2 r=vec2(1e9,0.); float id=200.+10.*a.w;
   if(a.w<1.5){ vec3 k=q-vec3(0.,0.2,0.); float o=sdRBox(k,vec3(0.3,0.2,0.24),0.012); if(b.z>0.02) o=max(o,-sdBox(k-vec3(0.,0.06,0.),vec3(0.27,0.2,0.21))); r=vec2(o,id);
     r=opU(r,vec2(sdBox(k,vec3(0.045,b.z>0.02?0.:0.2035,0.2435)),id+1.)); r=opU(r,vec2(sdBox(k-vec3(0.13,0.03,0.24),vec3(0.09,0.06,0.006)),id+2.));
@@ -457,6 +457,10 @@ vec2 storyProp(vec3 p, vec4 a, vec4 b){
     vec3 w=vec3(abs(q.x)-0.92,q.y-0.42,abs(q.z)-1.95); r=opU(r,vec2(max(length(w.yz)-0.42,abs(w.x)-0.17),id+2.)); r=opU(r,vec2(max(length(w.yz)-0.2,abs(w.x)-0.18),id+4.));
     r=opU(r,vec2(length(vec3(abs(q.x)-0.7,q.y-0.85,q.z-3.12))-0.13,id+3.)); }
   else if(a.w<5.5){ r=vec2(sdRBox(vec3(q.x,q.y-0.5,mod(q.z+0.3,0.2)-0.1),vec3(1.1,0.03,0.08),0.01),id); r.x=max(r.x,abs(q.z)-0.3); r=opU(r,vec2(max(sdRBox(vec3(q.x,mod(q.y-0.7,0.22)-0.11,q.z+0.34),vec3(1.1,0.085,0.025),0.01),abs(q.y-0.92)-0.23),id)); r=opU(r,vec2(sdBox(vec3(abs(q.x)-0.9,q.y-0.27,q.z),vec3(0.04,0.27,0.28)),id+1.)); r=opU(r,vec2(sdBox(vec3(abs(q.x)-0.9,q.y-0.75,q.z+0.36),vec3(0.04,0.45,0.03)),id+1.)); }
+  else if(a.w>7.5){ r=vec2(sdRBox(q-vec3(0.,0.015,0.),vec3(0.27,0.012,0.18),0.008),id); r=opU(r,vec2(sdBox(q-vec3(0.,0.03,0.02),vec3(0.23,0.004,0.11)),id+1.));      // 8: laptop, screen side = +z
+    vec3 k=q-vec3(0.,0.03,-0.18); k.yz=mat2(0.966,0.259,-0.259,0.966)*k.yz; k.y-=0.18; r=opU(r,vec2(sdRBox(k,vec3(0.27,0.18,0.006),0.008),id)); r=opU(r,vec2(sdBox(k-vec3(0.,0.,0.013),vec3(0.245,0.155,0.003)),id+2.)); r=opU(r,vec2(max(length(k.xy)-0.045,abs(k.z+0.014)-0.003),id+2.)); }
+  else if(a.w>6.5){ r=vec2(sdRBox(q-vec3(0.,0.33,0.),vec3(0.40,0.33,0.40),0.03),id); r=opU(r,vec2(max(length(q.xz)-0.36,abs(q.y-0.70)-0.05),id+1.));        // 7: big red button, open = pressed 0..1
+    vec3 k=q-vec3(0.,0.74-0.10*b.z,0.); r=opU(r,vec2(max(length(vec2(max(length(k.xz)-0.22,0.),k.y*0.75))-0.09,-k.y-0.12),id+2.)); }
   else { r=vec2(sdCap(q,vec3(-0.2,0.03,0.),vec3(0.17,0.03,0.),0.026),id); r=opU(r,vec2(sdRC(q,vec3(0.17,0.03,0.),vec3(0.25,0.03,0.),0.024,0.004),id+1.)); }
   r.x*=b.y; return r;
 }
@@ -467,6 +471,8 @@ vec3 propCol(float m, vec3 p, out float sp){
   if(t==3) return k==0?vec3(0.93,0.72,0.42):k==1?vec3(0.36,0.75,0.2):vec3(0.9,0.25,0.18);
   if(t==4){ if(k==1){ sp=0.9; return vec3(0.2,0.3,0.38);} if(k==2) return vec3(0.06); if(k==3) return vec3(1.4,1.3,0.9); if(k==4) return vec3(0.7); sp=0.5; return pal[2]; }
   if(t==5) return k==0?vec3(0.6,0.36,0.17)*(0.85+0.2*noise(vec2(p.x*3.,p.y*30.))):vec3(0.15);
+  if(t==7){ if(k==0){ float st=step(0.5,fract((p.x+p.y+p.z)*2.2)); return p.y<0.12||p.y>0.56?vec3(0.13,0.13,0.15):mix(vec3(0.12),vec3(1.0,0.74,0.05),st); } sp=0.7; return k==1?vec3(0.75,0.77,0.8):vec3(1.0,0.04,0.03); }
+  if(t==8){ sp=0.4; return k==0?vec3(0.13,0.14,0.17):k==1?vec3(0.04)+0.10*step(0.25,fract(p.x*22.)):vec3(0.25,1.9,0.65); }
   sp=0.6; return k==0?pal[2]:vec3(0.9);
 }
 vec2 map(vec3 p){

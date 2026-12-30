@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-29T09:42:00+02:00",
+  "last_comment_checked": "2026-12-30T09:44:00+02:00",
   "days": [
     {
       "day": 3,
@@ -458,6 +458,20 @@
       "video": "town3d_ig_day31.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-29 ~09:41 Israel (Metricool IGEV01 2026-12-28 = 334); 25 house requests on DhfJRJNRWZ7",
       "episode": "ig_reveal"
+    },
+    {
+      "day": 32,
+      "date": "2026-12-30",
+      "subscribers": 340,
+      "residents": 340,
+      "new_named": [
+        "Alfie",
+        "Megan",
+        "Levi"
+      ],
+      "video": "town3d_ig_day32.mp4",
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-30 ~09:44 Israel (Metricool IGEV01 2026-12-29 = 340); 3 new house requests on Dhh16kxxfXf; v3r1m3n (already a resident, Raani) asked to be called Gabriel and to be a hacker",
+      "episode": "ig_story_2026_12_30"
     }
   ],
   "residents": [
@@ -1217,12 +1231,17 @@
     },
     {
       "id": 82,
-      "name": "Raani",
+      "name": "Gabriel",
       "joined_day": 3,
       "story_told": false,
       "ig_user": "v3r1m3n",
       "named_day": 9,
-      "source": "Instagram comment on reel DglGJt_smbh (read in Chrome 2026-12-07)"
+      "source": "Instagram comment on reel DglGJt_smbh (read in Chrome 2026-12-07)",
+      "former_name": "Raani",
+      "say_as": "Gabriel",
+      "renamed_day": 32,
+      "wish": "hacker who can control reality",
+      "rename_source": "Instagram comment 'Gabriel. Also can I be a hacker who can control reality and can I look like my pfp' on reel Dhh16kxxfXf 2026-12-29 (read in Chrome 2026-12-30)"
     },
     {
       "id": 83,
@@ -1693,21 +1712,33 @@
     },
     {
       "id": 131,
-      "name": null,
+      "name": "Alfie",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "ig_user": "alfie_032",
+      "say_as": "Alfie",
+      "source": "Instagram comment 'Alfie' on reel Dhh16kxxfXf 2026-12-29 (19 h before) (read in Chrome 2026-12-30)",
+      "named_day": 32
     },
     {
       "id": 132,
-      "name": null,
+      "name": "Megan",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "ig_user": "imene__eye",
+      "say_as": "Megan",
+      "source": "Instagram comment 'Megan' on reel Dhh16kxxfXf 2026-12-29 (19 h before) (read in Chrome 2026-12-30)",
+      "named_day": 32
     },
     {
       "id": 133,
-      "name": null,
+      "name": "Levi",
       "joined_day": 6,
-      "story_told": false
+      "story_told": false,
+      "ig_user": "dr_doom21314",
+      "say_as": "Levi",
+      "source": "Instagram comment 'Levi' on reel Dhh16kxxfXf 2026-12-29 (19 h before) (read in Chrome 2026-12-30)",
+      "named_day": 32
     },
     {
       "id": 134,
@@ -2913,6 +2944,42 @@
       "id": 334,
       "name": null,
       "joined_day": 31,
+      "story_told": false
+    },
+    {
+      "id": 335,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 336,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 337,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 338,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 339,
+      "name": null,
+      "joined_day": 32,
+      "story_told": false
+    },
+    {
+      "id": 340,
+      "name": null,
+      "joined_day": 32,
       "story_told": false
     }
   ],
