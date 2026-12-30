@@ -930,6 +930,30 @@
         "Alasia"
       ],
       "note": "count read in Chrome (247 -> 334, passed 250); the approved 250 special episode instead of the daily chapter; PUBLISHED 2026-12-29 ~12:17 by hand in the built-in browser (reel Dhh16kxxfXf, the user picked the file, AI label on)"
+    },
+    {
+      "date": "2026-12-30",
+      "day": 32,
+      "platform": "youtube",
+      "growth": "town3d_day32.mp4",
+      "subscribers": 391,
+      "residents": 384,
+      "new_named": [],
+      "note": "YouTube Studio 391; rivalry hook + \"do not press\" chapter (red button, the town shrinks, the stolen house gets big; open ending: Henry is tiny); NOT uploaded yet: Windsor free plan allows 1 upload a week, waiting for the user to pick the file in YouTube Studio"
+    },
+    {
+      "date": "2026-12-30",
+      "day": 32,
+      "platform": "instagram",
+      "growth": "town3d_ig_day32.mp4",
+      "subscribers": 340,
+      "residents": 340,
+      "new_named": [
+        "Alfie",
+        "Megan",
+        "Levi"
+      ],
+      "note": "count read in Chrome (334 -> 340); \"gravity off\" chapter (Gabriel, v3r1m3n, asked to be a hacker who controls reality; open ending: somebody types back from the portal); NOT published yet: waiting for the user to pick the file in the built-in browser"
     }
   ]
 }
