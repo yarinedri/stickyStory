@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2026-12-30T09:44:00+02:00",
+  "last_comment_checked": "2026-12-31T09:40:00+02:00",
   "days": [
     {
       "day": 3,
@@ -472,6 +472,15 @@
       "video": "town3d_ig_day32.mp4",
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-30 ~09:44 Israel (Metricool IGEV01 2026-12-29 = 340); 3 new house requests on Dhh16kxxfXf; v3r1m3n (already a resident, Raani) asked to be called Gabriel and to be a hacker",
       "episode": "ig_story_2026_12_30"
+    },
+    {
+      "day": 33,
+      "date": "2026-12-31",
+      "subscribers": 339,
+      "residents": 339,
+      "new_named": [],
+      "video": null,
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2026-12-31 ~09:40 Israel (Metricool IGEV01 2026-12-30 = 340); comments on the last 3 reels read: no new house requests"
     }
   ],
   "residents": [
@@ -2972,12 +2981,6 @@
     },
     {
       "id": 339,
-      "name": null,
-      "joined_day": 32,
-      "story_told": false
-    },
-    {
-      "id": 340,
       "name": null,
       "joined_day": 32,
       "story_told": false

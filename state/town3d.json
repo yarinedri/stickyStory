@@ -453,6 +453,15 @@
       "video": "town3d_day32.mp4",
       "source": "YouTube Studio dashboard 391, read in Chrome 2026-12-30 ~09:41 Israel (Windsor quota used up); Metricool YTEV01 2026-12-29 = 387; comments read in YouTube Studio: no new names",
       "episode": "story_2026_12_30"
+    },
+    {
+      "day": 33,
+      "date": "2026-12-31",
+      "subscribers": 391,
+      "residents": 384,
+      "new_named": [],
+      "video": null,
+      "source": "YouTube Studio dashboard 391, read in Chrome 2026-12-31 ~09:40 Israel (Windsor quota used up); Metricool YTEV01 2026-12-30 = 391; comments read in YouTube Studio: no new names"
     }
   ],
   "residents": [
@@ -3007,5 +3016,5 @@
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2026-12-30T09:44:00+02:00"
+  "last_comment_checked": "2026-12-31T09:40:00+02:00"
 }
