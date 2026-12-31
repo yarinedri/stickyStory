@@ -26,6 +26,7 @@ uniform float fogk; uniform float tmax;
 uniform float parkP; uniform float schoolP; uniform float hallP;   // 0..1: how far each building has risen
 uniform vec4 portal; uniform float portalEyes;       // portal: x, z, radius, open 0..1; eyes: how many red eyes look out
 uniform vec4 prp[6]; uniform vec4 prq[6];             // story props: x,y,z,type (1 box, 2 umbrella, 3 sandwich, 4 bus, 5 bench, 6 pen, 7 red button, 8 laptop) | heading, scale, open 0..1, colour 0..3
+uniform float winK;                                  // how strongly windows shine at night
 uniform float cast2;                                 // 1 = the 2026-12-21 characters (clothes, real faces, outline); 0 = the old stickmen
 uniform vec4 fEx[8]; uniform vec4 fLk[8];            // per figure (A, B, crowd 0-5): mouth open, smile, brow (+angry), eye open | look x, y, badge, hair style
 uniform vec3 fCol[40];                               // per figure: skin, top, trousers, hat/hair, shoes
@@ -639,7 +640,7 @@ void main(){
     if(m>109.5) lin=mix(lin,vec3(1.45,1.38,1.3),m<199.5&&mod(m-109.5,8.)<1.?0.55:0.22);     // characters get their own soft fill light
     lin*=mix(1.,m>109.5?0.2:0.07,night);
     lin+=night*(0.55+0.45*n.y)*vec3(0.22,0.28,0.55)*0.28*a;
-    if(glowP.w>0.){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=glowP.w*vec3(1.,0.12,0.06)*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.12); }
+    if(abs(glowP.w)>0.001){ vec3 gv=glowP.xyz-p; float gd=length(gv); lin+=abs(glowP.w)*(glowP.w>0.?vec3(1.,0.12,0.06):vec3(1.,0.62,0.27))*(0.35+0.65*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*(glowP.w>0.?0.12:0.16)); }
     if(portal.w>0.01){ vec3 gv=vec3(portal.x,portal.z+0.35,portal.y)-p; float gd=length(gv); lin+=portal.w*vec3(1.,0.18,0.75)*1.5*(0.4+0.6*clamp(dot(n,gv/gd),0.,1.))/(1.+gd*gd*0.05); }
     col=alb*lin;
     // the edge of the darkness burns while it falls off B
@@ -657,7 +658,7 @@ void main(){
     if(eg>0.01) col=mix(col,vec3(6.,0.06,0.03),eg);
     if(m>117.5 && m<125.5 && bDark>0.01 && bDark<0.99) col+=vec3(5.,1.1,0.2)*(1.-smoothstep(0.,0.13,abs(p.y-bDark*3.4)));
     float wr=length(p.xz-vec2(0.,-14.)); float wl=(wr<wOut.x&&wr>=wOut.y)?0.:1.;
-    if(m>3.5 && m<4.5) col+=night*vec3(1.,0.7,0.3)*0.55*wl;
+    if(m>3.5 && m<4.5) col+=night*(winK>0.6?vec3(1.,0.55,0.16):vec3(1.,0.7,0.3))*winK*wl;
     if(xmas>0.01){ col+=alb*xmas*wl*night*vec3(1.,0.62,0.34)*0.16*a;
       if(m>39.5 && m<55.5){ vec2 c0=mod(p.xz+7.,14.)-7.; vec2 lh=c0-sign(c0)*2.5; float y=p.y-1.97; vec2 bq=vec2(9.); float id=0.;
         float sl=(abs(lh.x)*1.15+y*1.5-1.725)/1.89;
@@ -709,13 +710,23 @@ def house_blocks(hs):
 
 CAST_DEF = [(0.98, 0.8, 0.64), (0.3, 0.6, 0.9), (0.2, 0.25, 0.4), (0.25, 0.15, 0.1), (0.9, 0.9, 0.92)]     # skin, top, trousers, hat/hair, shoes
 
+FXAA = """#version 330
+uniform sampler2D t; uniform vec2 r; out vec4 o;
+vec3 S(vec2 p){ vec4 c=texture(t,p/r); if(c.a<0.99) c=texelFetch(t,ivec2(clamp(p+vec2(2.,0.),vec2(0.),r-1.)),0); return c.rgb; }
+float L(vec3 c){ return dot(c,vec3(0.299,0.587,0.114)); }
+void main(){ vec2 p=gl_FragCoord.xy; vec3 m=S(p); float a=L(S(p+vec2(-1,-1))),b=L(S(p+vec2(1,-1))),c=L(S(p+vec2(-1,1))),d=L(S(p+vec2(1,1))),e=L(m);
+  float lo=min(e,min(min(a,b),min(c,d))), hi=max(e,max(max(a,b),max(c,d))); o=vec4(m,1.); if(hi-lo<max(0.02,hi*0.06)) return;
+  vec2 q=vec2((c+d)-(a+b),(a+c)-(b+d));
+  float k=max((a+b+c+d)*0.25*0.125,1./128.), n=1./(min(abs(q.x),abs(q.y))+k); q=clamp(q*n,-6.,6.);
+  vec3 A=0.5*(S(p+q*(1./3.-0.5))+S(p+q*(2./3.-0.5))), B=A*0.5+0.25*(S(p-q*0.5)+S(p+q*0.5)); float l=L(B); o=vec4((l<lo||l>hi)?A:B,1.); }"""
+
 class GL:
     def __init__(self):
-        self.ctx = moderngl.create_standalone_context()
+        self.ctx = moderngl.create_standalone_context(**(dict(backend='egl', libgl='libGL.so.1', libegl='libEGL.so.1') if os.environ.get('GL_EGL') else {}))   # GL_EGL=1: no screen (cloud)
         self.prog = self.ctx.program(vertex_shader=VS, fragment_shader=FS)
         self.prog['HouseBlock'].binding = 0; self.hbuf = self.ctx.buffer(reserve=640 * 16)      # own memory: the uniform registers are full
-        vbo = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes())
-        self.vao = self.ctx.simple_vertex_array(self.prog, vbo, 'in_pos')
+        vbo = self.ctx.buffer(np.array([-1, -1, 3, -1, -1, 3], 'f4').tobytes())
+        self.vbo_ = vbo; self.vao = self.ctx.simple_vertex_array(self.prog, vbo, 'in_pos')
         self.fbo = self.ctx.simple_framebuffer((W, H), components=4)
         self.ss = int(os.environ.get('SSAA', '1'))              # 2 = draw at double size and average: clean edges
         self.set('res', (float(W * self.ss), float(H * self.ss)))
@@ -724,6 +735,28 @@ class GL:
             self.down = self.ctx.program(vertex_shader=VS, fragment_shader='#version 330\nuniform sampler2D t; uniform vec2 r; out vec4 o; void main(){ o=texture(t,gl_FragCoord.xy/r); }')
             self.down['r'].value = (float(W), float(H)); self.vao2 = self.ctx.simple_vertex_array(self.down, vbo, 'in_pos')
         self.set('hcol', HOUSE_COLS)
+
+    def post(self, tt):                                          # smooth edges (FXAA), no undrawn dots along the clip seam, soft light around lamps and windows
+        if getattr(self, 'pt', None) is None or self.pt.size != (W, H):
+            self.pt = self.ctx.texture((W, H), 4); self.pt.filter = (moderngl.LINEAR, moderngl.LINEAR); self.pt.repeat_x = self.pt.repeat_y = False; self.ptf = self.ctx.framebuffer([self.pt])
+            self.fxp = self.ctx.program(vertex_shader=VS, fragment_shader=FXAA); self.fxp['r'].value = (float(W), float(H)); self.fxv = self.ctx.simple_vertex_array(self.fxp, self.vbo_, 'in_pos')
+        self.ptf.use(); self.ptf.clear(0, 0, 0, 0); self.vao.render(moderngl.TRIANGLE_STRIP)
+        self.fbo.use(); self.fbo.clear(0, 0, 0, 0); self.pt.use(0); self.fxv.render(moderngl.TRIANGLE_STRIP)
+        a = np.frombuffer(self.fbo.read(components=4), np.uint8).reshape(H, W, 4)[::-1].copy()
+        y, x = np.nonzero(a[:, :, 3] < 128)                     # the second pass has the same seam
+        if len(y): a[y, x] = a[y, np.minimum(x + 2, W - 1)]
+        from scipy import ndimage as ND                         # tiny black specks (the renderer's rounding): outlines are long, specks are not
+        lu = a[:, :, :3].max(2); lb, n = ND.label(lu < 60, np.ones((3, 3)))
+        for i, q in enumerate(ND.find_objects(lb)):
+            hh, ww = q[0].stop - q[0].start, q[1].stop - q[1].start
+            if hh > 9 or ww > 9: continue
+            y0, y1, x0, x1 = max(0, q[0].start - 4), min(H, q[0].stop + 4), max(0, q[1].start - 4), min(W, q[1].stop + 4); ar = a[y0:y1, x0:x1]; m = ND.binary_dilation(lb[y0:y1, x0:x1] == i + 1, iterations=2); ok = ~m
+            if ok.any() and np.median(lu[y0:y1, x0:x1][ok]) > 62: iy = ND.distance_transform_edt(m, return_distances=False, return_indices=True); ar[:] = ar[iy[0], iy[1]]
+        from PIL import Image, ImageFilter
+        sm = np.asarray(Image.fromarray(a[:, :, :3]).resize((W // 6, H // 6), Image.BOX), np.float32); warm = np.clip((sm[:, :, 0] - 205) / 50, 0, 1) * np.clip((sm[:, :, 0] - sm[:, :, 2] - 60) / 60, 0, 1) * np.clip((sm[:, :, 1] - 120) / 50, 0, 1)
+        g = Image.fromarray((sm * warm[..., None]).astype(np.uint8)); g = np.asarray(g.filter(ImageFilter.GaussianBlur(H / 6 / 90)), np.float32) * 0.35 + np.asarray(g.filter(ImageFilter.GaussianBlur(H / 6 / 28)), np.float32) * 0.45
+        g = np.asarray(Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32); f = a[:, :, :3].astype(np.float32)
+        a[:, :, :3] = np.clip(255 - (255 - f) * (1 - g / 255), 0, 255).astype(np.uint8); return a
 
     def set(self, k, v):
         if k in self.prog:
@@ -737,7 +770,7 @@ class GL:
         self.set('xmas', float(sc.get('xmas', 0.0))); self.set('wOut', tuple(map(float, sc.get('wout', (0, 0)))))
         self.set('night', float(sc.get('night', 0.0))); self.set('glowP', tuple(map(float, sc.get('glow', (0, 0, 0, 0)))))
         self.set('crack', tuple(map(float, sc.get('crack', (0, 0, 0, 0))))); self.set('bDark', float(sc.get('bdark', 0.0)))
-        self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
+        self.set('winK', float(sc.get('win', 0.55))); self.set('time', tt); self.set('fogk', float(sc.get('fog', 0.00016))); self.set('tmax', float(sc.get('tmax', 160.0)))
         self.set('camPos', tuple(sc['cam'])); self.set('camTgt', tuple(sc['tgt'])); self.set('fl', sc.get('fl', 1.35))
         for key, vk in (('A', 'visA'), ('B', 'visB')):
             j = sc.get(key)
@@ -777,6 +810,7 @@ class GL:
             dv = dict(ex=(0, 0.4, 0, 1), look=(0, 0), badge=0, hair=0, cols=CAST_DEF); cc = [dict(dv, **(cast[i] or {})) if i < len(cast) else dv for i in range(8)]
             self.set('fEx', [tuple(map(float, x['ex'])) for x in cc]); self.set('fLk', [(float(x['look'][0]), float(x['look'][1]), float(x['badge']), float(x['hair'])) for x in cc])
             self.set('fCol', [tuple(map(float, c)) for x in cc for c in x['cols']])
+        if sc.get('post') and self.ss == 1: return self.post(tt)
         if self.ss > 1:
             self.bigfbo.use(); self.bigfbo.clear(); self.vao.render(moderngl.TRIANGLE_STRIP)
             self.fbo.use(); self.big.use(0); self.vao2.render(moderngl.TRIANGLE_STRIP)
