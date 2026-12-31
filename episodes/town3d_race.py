@@ -20,7 +20,10 @@ def nxt(n): return next((g for g in GOALS if n < g['followers']), GOALS[-1])
 
 # ---------------------------------------------------------------- the two towns
 HALL_BLOCK = (14, -14)                # where the renderer draws the real 3D town hall (YouTube side)
-YT_HALL = YT >= next(g['followers'] for g in GOALS if g['name'] == 'townhall')
+IG_HALL_BLOCK = (-14, -14)            # Instagram's own hall: drawn when townhall = 2
+HALL_AT = next(g['followers'] for g in GOALS if g['name'] == 'townhall')
+YT_HALL, IG_HALL = YT >= HALL_AT, IG >= HALL_AT
+assert YT_HALL or not IG_HALL, 'the renderer cannot draw only an Instagram hall'
 
 def make_town(home_block, side, n, park_block, hall_block=None):
     hx, hz = home_block
@@ -36,7 +39,9 @@ def make_town(home_block, side, n, park_block, hall_block=None):
     dense = n > 3 + (len(blocks) - 1) * 9   # very big town: 16 tiny houses per block
     huge = n > 3 + (len(blocks) - 1) * 16   # 25 mini houses per block
     twentyfive = [(ox, oz) for oz in (3.8, 1.9, 0.0, -1.9, -3.8) for ox in (-3.8, -1.9, 0.0, 1.9, 3.8)]
-    small_lay, small_sc = (twentyfive, 0.36) if huge else (sixteen, 0.45) if dense else (nine, 0.6)
+    giant = n > 3 + (len(blocks) - 1) * 25  # 36 mini houses per block
+    thirtysix = [(ox, oz) for oz in (3.9, 2.34, 0.78, -0.78, -2.34, -3.9) for ox in (-3.9, -2.34, -0.78, 0.78, 2.34, 3.9)]
+    small_lay, small_sc = (thirtysix, 0.3) if giant else (twentyfive, 0.36) if huge else (sixteen, 0.45) if dense else (nine, 0.6)
     lots = []
     for bx, bz in blocks:
         small = pack and (bx, bz) != home_block
@@ -46,7 +51,7 @@ def make_town(home_block, side, n, park_block, hall_block=None):
     assert n <= len(lots), f'no room for {n} houses'
     return dict(house0=house0, henry=henry_at, lots=lots[:n], free=[l[:2] for l in lots[n:n + 6]], park=park_block, n=n)
 
-IGT = make_town((-28, 0), -1, IG, (-14, 0))
+IGT = make_town((-28, 0), -1, IG, (-14, 0), IG_HALL_BLOCK if IG_HALL else None)
 YTT = make_town((28, 0), 1, YT, (14, 0), HALL_BLOCK if YT_HALL else None)
 
 def houses_for(T, k0, popfrom=None, bt=0.0, step=0.04):
@@ -72,7 +77,7 @@ def tagB(a=1.0, s=1.6): return ((YTT['henry'][0], 2.7, YTT['henry'][1]), "YOUTUB
 def scene(cam, tgt, A=None, B=None, hs=None, labels=None, gh=None, fog=FAR, lots=None, arrow=None):
     return dict(cam=cam, tgt=tgt, A=B, B=A,   # the renderer puts the yellow cap on A: that is YouTube Henry, like in the daily videos
                 houses=hs or [], lots=lots or [], labels=labels or [],
-                build=dict(townhall=1.0 if YT_HALL else 0.0), ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
+                build=dict(townhall=2.0 if IG_HALL else 1.0 if YT_HALL else 0.0), ghosts=gh or [], fog=fog, arrow=arrow, tmax=420.0)
 
 def all_houses(): return houses_for(IGT, 0) + houses_for(YTT, 3)
 
@@ -119,8 +124,9 @@ def s_ig_town(bt, d, tt):  # Instagram houses pop in, park built
     c, g = town_cam(IGT)
     gh, gl = both_ghosts()
     hs = houses_for(IGT, 0, popfrom=0.2, bt=bt, step=min(0.04, (d * 0.6) / max(1, IG))) + houses_for(YTT, 3)
+    hall = ((IG_HALL_BLOCK[0], 9.5, IG_HALL_BLOCK[1] - 1.6), "TOWN HALL BUILT!", dict(bg="#27ae60", size=32, s=2.0))
     return scene(c, g, A=henryA('cheer', tt), B=henryB('stand', tt), hs=hs, gh=gh,
-                 labels=[gl[0], tagA(s=1.5)] if bt > d * 0.55 else [tagA(s=1.5)])
+                 labels=[hall if IG_HALL else gl[0], tagA(s=1.5)] if bt > d * 0.55 else [tagA(s=1.5)])
 
 def s_yt_town(bt, d, tt):
     c, g = town_cam(YTT)

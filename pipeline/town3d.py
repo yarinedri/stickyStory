@@ -18,7 +18,7 @@ uniform float visA; uniform float visB;
 uniform vec3 JC[84]; uniform vec4 crowdI[6];        // townsfolk: 6 extra stickmen (x: visible, y: colour 0-5)
 uniform vec4 cars[8]; uniform int nCar;             // x, z, heading, colour 0-3
 uniform vec4 dogs[4]; uniform int nDog;             // x, z, heading, walk phase
-layout(std140) uniform HouseBlock { vec4 houses[640]; }; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
+layout(std140) uniform HouseBlock { vec4 houses[1024]; }; uniform int nH; uniform float roadX;    // roadX: half width of the street grid
 uniform vec4 hblk[64]; uniform vec4 hrng[64]; uniform int nB;     // houses grouped by city block: box centre/half size (x,z), then first/last house and height
 uniform vec3 hcol[16];
 uniform vec4 lots[16]; uniform int nL;
@@ -367,9 +367,10 @@ const vec3 HALL_C=vec3(14.,0.,-14.);
 float sdCyl(vec3 p, float rr, float h){ return max(length(p.xz)-rr, abs(p.y)-h); }
 vec2 townhall(vec3 p){
   if(hallP<0.001) return vec2(1e9,0.);
+  if(hallP>1.5 && p.x<0.) p.x+=28.;            // hallP 2 = a second hall mirrored at x=-14 (race: both towns have one)
   vec3 q=p-HALL_C-vec3(0.,0.,-1.6);
   float bb=sdBox(q-vec3(0.,4.6,0.),vec3(4.7,5.,3.4)); if(bb>0.5) return vec2(bb,0.);
-  q.y+=(1.-hallP)*9.8;
+  q.y+=(1.-min(hallP,1.))*9.8;
   // stone base and front steps
   vec2 r=vec2(sdBox(q-vec3(0.,0.25,-0.5),vec3(4.3,0.25,2.5)),64.);
   r=opU(r,vec2(sdBox(q-vec3(0.,0.17,2.25),vec3(2.5,0.17,0.35)),64.));
@@ -590,7 +591,7 @@ vec3 albedo(float m, vec3 p, out float sp){
         }
         g=mix(g,sg,smoothstep(0.,0.35,schoolP));
       }
-      vec2 hp2=p.xz-HALL_C.xz;
+      vec2 hp2=p.xz-HALL_C.xz; if(hallP>1.5 && p.x<0.) hp2.x+=28.;
       if(hallP>0.001 && max(abs(hp2.x),abs(hp2.y))<4.85){
         vec3 hg=vec3(0.78,0.75,0.7)*(0.93+0.07*noise(hp2*5.));
         vec2 tl=abs(fract(hp2*0.7)-0.5); if(min(tl.x,tl.y)<0.02) hg*=0.86;
@@ -713,7 +714,7 @@ class GL:
     def __init__(self):
         self.ctx = moderngl.create_standalone_context()
         self.prog = self.ctx.program(vertex_shader=VS, fragment_shader=FS)
-        self.prog['HouseBlock'].binding = 0; self.hbuf = self.ctx.buffer(reserve=640 * 16)      # own memory: the uniform registers are full
+        self.prog['HouseBlock'].binding = 0; self.hbuf = self.ctx.buffer(reserve=1024 * 16)      # own memory: the uniform registers are full
         vbo = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4').tobytes())
         self.vao = self.ctx.simple_vertex_array(self.prog, vbo, 'in_pos')
         self.fbo = self.ctx.simple_framebuffer((W, H), components=4)
@@ -745,7 +746,7 @@ class GL:
                 self.set(vk, 0.0); self.set('J' + key, [(0.0, -50.0, 0.0)] * 14)
             else:
                 self.set(vk, 1.0); self.set('J' + key, [tuple(map(float, x)) for x in j])
-        hs = sc.get('houses', [])[:640]
+        hs = sc.get('houses', [])[:1024]
         mx = max([abs(h[0]) for h in hs] + [abs(l[0]) for l in sc.get('lots', [])[:16]] + [0.0])
         self.set('roadX', max(49.4, 14 * round(mx / 14) + 7.4))
         # houses that can't be in the picture (or throw a shadow into it) are not sent to the GPU: close-ups render much faster
@@ -756,7 +757,7 @@ class GL:
             return dp > -16 and abs(v @ rt) < max(dp, 0) * tn + 16
         hs, blk, rng = house_blocks([h for h in hs if near(h)])
         self.set('nB', len(blk)); self.set('hblk', blk + [(0.0,) * 4] * (64 - len(blk))); self.set('hrng', rng + [(0.0,) * 4] * (64 - len(rng)))
-        self.set('nH', len(hs)); self.hbuf.write(np.array([tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (640 - len(hs)), 'f4').tobytes()); self.hbuf.bind_to_uniform_block(0)
+        self.set('nH', len(hs)); self.hbuf.write(np.array([tuple(map(float, h)) for h in hs] + [(0.0, 0.0, 0.0, 0.0)] * (1024 - len(hs)), 'f4').tobytes()); self.hbuf.bind_to_uniform_block(0)
         cr = sc.get('crowd', [])[:6]
         jc = []; ci = []
         for k in range(6):
