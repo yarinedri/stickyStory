@@ -974,6 +974,26 @@
       "residents": 339,
       "new_named": [],
       "note": "count read in Chrome (340 -> 339, newest unnamed removed); NO VIDEO made: Higgsfield voice credits ran out (0.35 left, about 5 needed per video), no robot voice by rule; day 32 file is still unpublished, waiting for the user"
+    },
+    {
+      "date": "2027-01-01",
+      "day": 34,
+      "platform": "youtube",
+      "growth": null,
+      "subscribers": 390,
+      "residents": 383,
+      "new_named": [],
+      "note": "YouTube Studio 390 (391 -> 390, newest unnamed removed); NO VIDEO made: Higgsfield voice credits still out (0.35 left, about 5 needed per video), no robot voice by rule; day 32 file is still unpublished, waiting for the user"
+    },
+    {
+      "date": "2027-01-01",
+      "day": 34,
+      "platform": "instagram",
+      "growth": null,
+      "subscribers": 339,
+      "residents": 339,
+      "new_named": [],
+      "note": "count read in Chrome 339 (no change); NO VIDEO made: Higgsfield voice credits still out (0.35 left, about 5 needed per video), no robot voice by rule; day 32 file is still unpublished, waiting for the user"
     }
   ]
 }
