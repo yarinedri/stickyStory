@@ -471,6 +471,15 @@
       "new_named": [],
       "video": null,
       "source": "YouTube Studio dashboard 390, read in Chrome 2027-01-01 ~09:37 Israel (Windsor quota used up); Metricool YTEV01 2026-12-31 = 390; comments read through Windsor: no new names (Slixxz-u9y asked for a shout-out, no name or house request)"
+    },
+    {
+      "day": 35,
+      "date": "2027-01-02",
+      "subscribers": 391,
+      "residents": 384,
+      "new_named": [],
+      "video": null,
+      "source": "YouTube Studio dashboard 391, read in Chrome 2027-01-02 ~09:38 Israel (Windsor quota used up); Metricool YTEV01 2027-01-01 = 391; comments read in YouTube Studio: no new names"
     }
   ],
   "residents": [
@@ -3014,10 +3023,16 @@
       "name": null,
       "joined_day": 32,
       "story_told": false
+    },
+    {
+      "id": 384,
+      "name": null,
+      "joined_day": 35,
+      "story_told": false
     }
   ],
   "guest_stories": [
     "CRAZY101"
   ],
-  "last_comment_checked": "2027-01-01T09:37:00+02:00"
+  "last_comment_checked": "2027-01-02T09:38:00+02:00"
 }

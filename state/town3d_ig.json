@@ -31,7 +31,7 @@
     }
   ],
   "guest_stories": [],
-  "last_comment_checked": "2027-01-01T09:37:00+02:00",
+  "last_comment_checked": "2027-01-02T09:38:00+02:00",
   "days": [
     {
       "day": 3,
@@ -490,6 +490,15 @@
       "new_named": [],
       "video": null,
       "source": "instagram.com/stickystory8008 profile, read in Chrome 2027-01-01 ~09:37 Israel (Metricool IGEV01 2026-12-30 = 339); comments on the last 2 reels read: no new house requests"
+    },
+    {
+      "day": 35,
+      "date": "2027-01-02",
+      "subscribers": 338,
+      "residents": 338,
+      "new_named": [],
+      "video": null,
+      "source": "instagram.com/stickystory8008 profile, read in Chrome 2027-01-02 ~09:38 Israel (Metricool IGEV01 2027-01-01 = 338); comments on the last 3 reels read: no new house requests"
     }
   ],
   "residents": [
@@ -2984,12 +2993,6 @@
     },
     {
       "id": 338,
-      "name": null,
-      "joined_day": 32,
-      "story_told": false
-    },
-    {
-      "id": 339,
       "name": null,
       "joined_day": 32,
       "story_told": false
